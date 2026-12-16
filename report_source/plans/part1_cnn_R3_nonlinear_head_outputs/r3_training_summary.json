@@ -1,0 +1,61 @@
+{
+  "status": "R3_HEAD_TRIAL_COMPLETE",
+  "exploratory": true,
+  "plan_sha256": "6ce2fa019783469040e87d198d70bedb4383311a908c7aab786f014d8aa828ed",
+  "epochs_completed": 20,
+  "best_validation_epoch": 10,
+  "stop_reason": "EARLY_STOPPING",
+  "training_head_selected_validation_metrics": {
+    "BCE": 0.6961197498906528,
+    "accuracy": 0.4981481481481482,
+    "F1_up": 0.5718799368088467,
+    "ROC_AUC": 0.5447843309859155
+  },
+  "exported_CNN_cached_validation_metrics": {
+    "BCE": 0.6961197467334468,
+    "accuracy": 0.4981481481481482,
+    "F1_up": 0.5718799368088467,
+    "ROC_AUC": 0.5447843309859155
+  },
+  "max_standardized_vs_folded_probability_difference": 1.2922310749230448e-07,
+  "R1_validation_BCE": 0.6909900382713036,
+  "R3_BCE_below_R1": false,
+  "comparison_decision": "KEEP_R1",
+  "train_images": 3000,
+  "validation_images": 540,
+  "trainable_head_parameters": 16449,
+  "total_CNN_parameters": 11192961,
+  "embedding_dim": 32,
+  "backbone_feature_dim": 512,
+  "validation_zero_embedding_rows": 0,
+  "validation_varying_embedding_dimensions": 32,
+  "backbone_sha256": "83f828d6641059af3df3fc450f47029db556b11a20c341345a59b7286a910ec5",
+  "checkpoint_sha256": "a064ba27ef0c08ba7c8fc7af4fa30d7dafe13bee4f8c8c80eb46fb62aecb2a7a",
+  "model_state_sha256": "fbef7fe8dd33207ca913ed780a7ceae2c74e9bb5396022632cde94a222b25968",
+  "model_source_sha256": "7d43eb6625227096e5428c47ac9a302560d9792046e8fe6c0783d638b4de8142",
+  "dataset_fingerprint": "b38b7e06360420288e2cd52b74289243c248703500c8b013b654f29564581880",
+  "environment": {
+    "training_device": "CPU cached features",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "sklearn": "1.6.1",
+    "numpy": "2.1.3",
+    "CPU_threads": 4
+  },
+  "known_completed_epoch_seconds_excluding_checkpoint_write": 2.119540641999265,
+  "timing_scope": "completed-epoch head fitting and train/validation scoring; excludes setup, checkpoint writes, interrupted partial epochs and export",
+  "backbone_updates": false,
+  "chart_or_backbone_features_regenerated": false,
+  "test_recent_evaluated": false,
+  "Set_B_or_basket_fitted": false,
+  "verification_scope": "all 540 cached validation vectors; scaler folding, unchanged backbone, finite 32-value penultimate features and full checkpoint state reload; no new chart-image replay",
+  "project_rules": {
+    "target_unchanged": true,
+    "Set_A_train_2010_2017": true,
+    "validation_2018": true,
+    "ResNet18_ImageNet_allowed": true,
+    "no_Set_B_or_basket_training": true,
+    "old_outputs_preserved": true
+  },
+  "if_retained": "Fully evaluate the selected CNN on test/recent, report date-bootstrap confidence intervals, timing/size, and separately export the new 32-dimensional basket embeddings. This ZIP is not final project evaluation."
+}

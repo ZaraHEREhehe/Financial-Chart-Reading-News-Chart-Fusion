@@ -1,0 +1,17 @@
+{
+  "status": "PART2_CLEAN_DEMO_COMPLETE",
+  "fixed_inputs_verified": 156,
+  "baseline_retraining_requested": false,
+  "new_BiLSTM_trials_requested": false,
+  "market_refit_requested": false,
+  "bootstrap_recomputed": false,
+  "fresh_efficiency_requested": false,
+  "sentiment_test_replayed": true,
+  "market_test_recent_replayed": true,
+  "historical_bootstrap_evidence_verified": true,
+  "headline_shuffle_replayed": true,
+  "historical_efficiency_evidence_verified": true,
+  "report_and_final_submission_packaging_complete": false,
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130"
+}

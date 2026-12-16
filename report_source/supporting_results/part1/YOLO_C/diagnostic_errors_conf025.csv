@@ -1,0 +1,1282 @@
+sample_id,kind,box_index,class_id,class_name,error_type,observed_explanation
+test_ACGL_20190213,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190228,FN,2,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.97) with confidence 0.171, below 0.25."
+test_ACGL_20190228,FN,8,4,Bullish Engulfing,below_display_confidence,"Bullish Engulfing has an overlapping box (IoU 0.93) with confidence 0.102, below 0.25."
+test_ACGL_20190228,FP,5,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190401,FN,3,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.98) with confidence 0.093, below 0.25."
+test_ACGL_20190401,FN,6,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.97) with confidence 0.192, below 0.25."
+test_ACGL_20190401,FP,5,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190401,FP,6,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190401,FP,7,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190401,FP,9,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190401,FP,10,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190416,FP,0,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190416,FP,4,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190416,FP,5,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190501,FP,7,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190501,FP,8,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190501,FP,9,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190516,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190603,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190618,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190618,FP,10,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190618,FP,11,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190702,FP,3,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190718,FP,4,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190718,FP,6,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190802,FN,2,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.98) with confidence 0.023, below 0.25."
+test_ACGL_20190904,FP,7,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190904,FP,8,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190918,FP,6,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20190918,FP,8,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20191003,FP,6,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20191018,FP,2,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20191104,FP,3,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20191104,FP,4,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20191118,FP,5,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20191118,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20191118,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20191118,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20191204,FN,3,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.92) with confidence 0.241, below 0.25."
+test_ACGL_20191204,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20191204,FP,8,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20191204,FP,9,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20191219,FP,8,3,Marubozu,duplicate_prediction,Extra Marubozu box overlaps a same-class label already assigned to a higher-confidence detection.
+test_ACGL_20200107,FP,7,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200206,FN,9,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.96) with confidence 0.130, below 0.25."
+test_ACGL_20200206,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200224,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200310,FN,0,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.73) with confidence 0.013, below 0.25."
+test_ACGL_20200310,FP,3,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200310,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200310,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200325,FN,2,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.88) with confidence 0.013, below 0.25."
+test_ACGL_20200325,FP,4,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200424,FP,3,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200424,FP,4,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200511,FP,3,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200511,FP,4,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200527,FP,3,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200527,FP,4,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200610,FN,4,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.91) with confidence 0.058, below 0.25."
+test_ACGL_20200610,FP,4,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200713,FN,2,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.96) with confidence 0.017, below 0.25."
+test_ACGL_20200728,FP,3,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200812,FP,6,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200826,FP,6,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200826,FP,7,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200826,FP,8,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200911,FN,0,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.95) with confidence 0.228, below 0.25."
+test_ACGL_20200911,FP,4,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200911,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200928,FP,7,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20200928,FP,8,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20201013,FN,4,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.96) with confidence 0.077, below 0.25."
+test_ACGL_20201013,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20201013,FP,7,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20201013,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20201013,FP,10,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20201027,FP,14,0,Doji,duplicate_prediction,Extra Doji box overlaps a same-class label already assigned to a higher-confidence detection.
+test_ACGL_20201027,FP,16,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20201111,FP,10,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20201127,FP,11,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20201214,FN,8,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.97) with confidence 0.235, below 0.25."
+test_ACGL_20201214,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20201230,FP,10,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20201230,FP,11,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ACGL_20201230,FP,13,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190213,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190213,FP,11,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190228,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190315,FP,10,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190401,FN,5,4,Bullish Engulfing,below_display_confidence,"Bullish Engulfing has an overlapping box (IoU 0.68) with confidence 0.014, below 0.25."
+test_ALL_20190401,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190416,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190416,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190416,FP,10,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190416,FP,11,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190501,FP,4,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190501,FP,5,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190501,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190501,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190516,FP,7,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190516,FP,8,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190603,FP,6,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190618,FP,5,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190702,FP,4,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190718,FN,2,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.97) with confidence 0.196, below 0.25."
+test_ALL_20190718,FN,6,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.95) with confidence 0.143, below 0.25."
+test_ALL_20190802,FN,1,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.95) with confidence 0.083, below 0.25."
+test_ALL_20190802,FN,5,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.93) with confidence 0.018, below 0.25."
+test_ALL_20190802,FN,11,6,Morning Star,no_matching_detection,No Morning Star detection meets both confidence 0.25 and IoU 0.50.
+test_ALL_20190802,FN,12,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.96) with confidence 0.111, below 0.25."
+test_ALL_20190802,FP,8,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190819,FN,5,6,Morning Star,no_matching_detection,No Morning Star detection meets both confidence 0.25 and IoU 0.50.
+test_ALL_20190819,FP,2,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190819,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190819,FP,10,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190819,FP,12,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20190904,FN,1,6,Morning Star,no_matching_detection,No Morning Star detection meets both confidence 0.25 and IoU 0.50.
+test_ALL_20190904,FN,2,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.81) with confidence 0.130, below 0.25."
+test_ALL_20190918,FP,9,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20191003,FN,9,4,Bullish Engulfing,below_display_confidence,"Bullish Engulfing has an overlapping box (IoU 0.98) with confidence 0.147, below 0.25."
+test_ALL_20191003,FP,11,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20191018,FP,17,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20191104,FP,12,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20191104,FP,13,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20191118,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20191118,FP,9,7,Evening Star,duplicate_prediction,Extra Evening Star box overlaps a same-class label already assigned to a higher-confidence detection.
+test_ALL_20191204,FP,3,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20191204,FP,4,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20191204,FP,5,7,Evening Star,duplicate_prediction,Extra Evening Star box overlaps a same-class label already assigned to a higher-confidence detection.
+test_ALL_20191219,FN,2,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.98) with confidence 0.114, below 0.25."
+test_ALL_20200107,FN,1,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.95) with confidence 0.010, below 0.25."
+test_ALL_20200107,FP,4,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200107,FP,6,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200107,FP,7,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200107,FP,8,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200107,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200123,FN,0,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.97) with confidence 0.222, below 0.25."
+test_ALL_20200123,FP,5,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200206,FN,5,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.98) with confidence 0.026, below 0.25."
+test_ALL_20200206,FP,10,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200206,FP,11,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200206,FP,12,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200206,FP,13,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200224,FN,2,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.97) with confidence 0.084, below 0.25."
+test_ALL_20200224,FP,9,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200224,FP,10,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200224,FP,11,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200310,FN,3,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.89) with confidence 0.025, below 0.25."
+test_ALL_20200310,FN,6,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.98) with confidence 0.014, below 0.25."
+test_ALL_20200310,FN,11,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.95) with confidence 0.005, below 0.25."
+test_ALL_20200325,FN,0,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.98) with confidence 0.071, below 0.25."
+test_ALL_20200325,FN,4,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.94) with confidence 0.109, below 0.25."
+test_ALL_20200325,FP,8,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200325,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200408,FP,10,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200408,FP,11,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200424,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200424,FP,11,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200511,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200527,FP,7,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200527,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200610,FN,2,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.96) with confidence 0.030, below 0.25."
+test_ALL_20200610,FP,5,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200625,FN,0,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.90) with confidence 0.076, below 0.25."
+test_ALL_20200625,FP,7,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200625,FP,8,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200625,FP,9,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200713,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200728,FN,3,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.044, below 0.25."
+test_ALL_20200728,FN,7,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.95) with confidence 0.082, below 0.25."
+test_ALL_20200812,FN,3,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.85) with confidence 0.045, below 0.25."
+test_ALL_20200812,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200812,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200812,FP,10,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200826,FN,2,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.96) with confidence 0.139, below 0.25."
+test_ALL_20200826,FN,5,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.51) with confidence 0.015, below 0.25."
+test_ALL_20200826,FN,8,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.74) with confidence 0.038, below 0.25."
+test_ALL_20200826,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200826,FP,11,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200826,FP,13,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200826,FP,14,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200911,FN,0,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.56) with confidence 0.007, below 0.25."
+test_ALL_20200911,FN,3,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.66) with confidence 0.010, below 0.25."
+test_ALL_20200911,FN,12,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.97) with confidence 0.167, below 0.25."
+test_ALL_20200911,FP,10,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200928,FN,6,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.94) with confidence 0.249, below 0.25."
+test_ALL_20200928,FN,7,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.97) with confidence 0.120, below 0.25."
+test_ALL_20200928,FP,8,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20200928,FP,9,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20201013,FN,3,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.98) with confidence 0.026, below 0.25."
+test_ALL_20201013,FN,5,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.94) with confidence 0.098, below 0.25."
+test_ALL_20201027,FN,7,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.95) with confidence 0.034, below 0.25."
+test_ALL_20201027,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20201027,FP,9,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20201111,FN,3,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.98) with confidence 0.137, below 0.25."
+test_ALL_20201111,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20201111,FP,9,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20201127,FN,0,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.93) with confidence 0.075, below 0.25."
+test_ALL_20201127,FP,5,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20201127,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20201127,FP,11,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20201214,FN,6,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.97) with confidence 0.011, below 0.25."
+test_ALL_20201214,FP,4,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20201214,FP,11,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20201230,FN,2,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.96) with confidence 0.095, below 0.25."
+test_ALL_20201230,FP,8,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_ALL_20201230,FP,12,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190213,FN,1,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.96) with confidence 0.060, below 0.25."
+test_FTNT_20190213,FP,2,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190228,FP,4,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190228,FP,5,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190228,FP,6,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190315,FN,5,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.96) with confidence 0.105, below 0.25."
+test_FTNT_20190315,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190315,FP,6,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190401,FN,3,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.95) with confidence 0.045, below 0.25."
+test_FTNT_20190401,FN,8,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.94) with confidence 0.146, below 0.25."
+test_FTNT_20190401,FN,9,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.97) with confidence 0.223, below 0.25."
+test_FTNT_20190401,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190401,FP,8,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190416,FN,0,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.98) with confidence 0.183, below 0.25."
+test_FTNT_20190416,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190501,FN,2,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.98) with confidence 0.201, below 0.25."
+test_FTNT_20190501,FP,10,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190516,FN,1,1,Hammer,wrong_class_overlap,Expected Hammer; an unmatched Doji box overlaps it at IoU 0.95.
+test_FTNT_20190516,FP,0,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190516,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190516,FP,9,0,Doji,wrong_class_overlap,Extra Doji prediction overlaps an unmatched Hammer label.
+test_FTNT_20190603,FN,8,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.96) with confidence 0.012, below 0.25."
+test_FTNT_20190618,FP,5,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190702,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190802,FN,11,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.97) with confidence 0.156, below 0.25."
+test_FTNT_20190802,FP,11,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190819,FP,9,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190819,FP,11,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190904,FP,2,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190918,FP,5,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190918,FP,6,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20190918,FP,7,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20191003,FP,5,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20191003,FP,6,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20191018,FP,6,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20191018,FP,7,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20191018,FP,9,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20191018,FP,10,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20191104,FN,3,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.94) with confidence 0.028, below 0.25."
+test_FTNT_20191104,FP,1,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20191118,FN,2,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.97) with confidence 0.008, below 0.25."
+test_FTNT_20191118,FN,3,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.96) with confidence 0.174, below 0.25."
+test_FTNT_20191118,FN,4,4,Bullish Engulfing,below_display_confidence,"Bullish Engulfing has an overlapping box (IoU 0.97) with confidence 0.053, below 0.25."
+test_FTNT_20191118,FP,1,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20191118,FP,2,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20191204,FN,0,1,Hammer,wrong_class_overlap,Expected Hammer; an unmatched Doji box overlaps it at IoU 0.97.
+test_FTNT_20191204,FN,1,4,Bullish Engulfing,below_display_confidence,"Bullish Engulfing has an overlapping box (IoU 0.90) with confidence 0.053, below 0.25."
+test_FTNT_20191204,FN,4,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.86) with confidence 0.069, below 0.25."
+test_FTNT_20191204,FP,2,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20191204,FP,5,0,Doji,wrong_class_overlap,Extra Doji prediction overlaps an unmatched Hammer label.
+test_FTNT_20191204,FP,6,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20191204,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20191219,FP,5,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200107,FP,7,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200107,FP,10,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200107,FP,11,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200123,FN,6,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.97) with confidence 0.063, below 0.25."
+test_FTNT_20200123,FP,6,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200123,FP,8,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200123,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200123,FP,10,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200123,FP,11,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200206,FN,4,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.91) with confidence 0.064, below 0.25."
+test_FTNT_20200206,FN,5,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.95) with confidence 0.005, below 0.25."
+test_FTNT_20200206,FP,8,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200206,FP,9,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200206,FP,10,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200224,FN,2,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.95) with confidence 0.168, below 0.25."
+test_FTNT_20200224,FN,3,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.036, below 0.25."
+test_FTNT_20200224,FP,13,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200408,FN,2,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.97) with confidence 0.165, below 0.25."
+test_FTNT_20200408,FN,4,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.94) with confidence 0.026, below 0.25."
+test_FTNT_20200408,FP,3,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200408,FP,4,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200424,FN,2,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.94) with confidence 0.033, below 0.25."
+test_FTNT_20200511,FP,3,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200527,FP,2,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200527,FP,3,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200527,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200610,FN,3,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.98) with confidence 0.192, below 0.25."
+test_FTNT_20200610,FP,4,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200625,FP,2,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200625,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200713,FN,11,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.72) with confidence 0.002, below 0.25."
+test_FTNT_20200713,FP,5,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200713,FP,12,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200728,FN,8,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.83) with confidence 0.186, below 0.25."
+test_FTNT_20200728,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200812,FP,11,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200812,FP,12,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200826,FP,11,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200826,FP,12,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200826,FP,13,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200911,FP,10,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200911,FP,12,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200911,FP,13,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200911,FP,14,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200928,FN,6,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.72) with confidence 0.006, below 0.25."
+test_FTNT_20200928,FP,7,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200928,FP,8,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20200928,FP,9,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20201013,FN,2,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.97) with confidence 0.113, below 0.25."
+test_FTNT_20201013,FP,7,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20201013,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20201013,FP,10,0,Doji,duplicate_prediction,Extra Doji box overlaps a same-class label already assigned to a higher-confidence detection.
+test_FTNT_20201027,FN,1,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.78) with confidence 0.171, below 0.25."
+test_FTNT_20201027,FP,7,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20201027,FP,10,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20201111,FP,10,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20201127,FN,6,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.97) with confidence 0.188, below 0.25."
+test_FTNT_20201127,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20201214,FN,4,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.98) with confidence 0.099, below 0.25."
+test_FTNT_20201214,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20201214,FP,7,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20201214,FP,8,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20201214,FP,9,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20201230,FP,5,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20201230,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_FTNT_20201230,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20190213,FN,0,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.96) with confidence 0.041, below 0.25."
+test_JNJ_20190213,FP,4,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20190228,FN,0,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.98) with confidence 0.045, below 0.25."
+test_JNJ_20190228,FP,5,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20190228,FP,6,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20190401,FN,4,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.93) with confidence 0.026, below 0.25."
+test_JNJ_20190416,FN,2,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.82) with confidence 0.007, below 0.25."
+test_JNJ_20190501,FP,3,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20190516,FP,6,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20190618,FN,5,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.95) with confidence 0.020, below 0.25."
+test_JNJ_20190702,FN,2,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.194, below 0.25."
+test_JNJ_20190718,FN,0,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.97) with confidence 0.175, below 0.25."
+test_JNJ_20190718,FN,1,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.97) with confidence 0.184, below 0.25."
+test_JNJ_20190819,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20190918,FP,3,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20190918,FP,5,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20191018,FP,11,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20191104,FP,10,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20191118,FN,3,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.98) with confidence 0.148, below 0.25."
+test_JNJ_20191118,FP,6,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20191118,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20191118,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20191118,FP,10,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20191118,FP,11,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20191204,FP,3,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20191219,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20191219,FP,9,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20191219,FP,10,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200107,FN,7,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.97) with confidence 0.185, below 0.25."
+test_JNJ_20200107,FN,10,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.243, below 0.25."
+test_JNJ_20200107,FN,11,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.98) with confidence 0.115, below 0.25."
+test_JNJ_20200107,FP,9,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200123,FN,3,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.243, below 0.25."
+test_JNJ_20200123,FN,4,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.96) with confidence 0.069, below 0.25."
+test_JNJ_20200123,FN,8,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.95) with confidence 0.051, below 0.25."
+test_JNJ_20200206,FN,1,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.92) with confidence 0.010, below 0.25."
+test_JNJ_20200206,FN,5,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.94) with confidence 0.025, below 0.25."
+test_JNJ_20200206,FN,9,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.89) with confidence 0.008, below 0.25."
+test_JNJ_20200224,FN,2,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.78) with confidence 0.004, below 0.25."
+test_JNJ_20200224,FN,6,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.95) with confidence 0.186, below 0.25."
+test_JNJ_20200224,FP,5,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200224,FP,6,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200310,FN,0,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.86) with confidence 0.039, below 0.25."
+test_JNJ_20200310,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200310,FP,7,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200325,FN,8,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.87) with confidence 0.146, below 0.25."
+test_JNJ_20200325,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200325,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200325,FP,10,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200325,FP,11,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200325,FP,12,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200408,FN,7,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.97) with confidence 0.065, below 0.25."
+test_JNJ_20200408,FP,3,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200408,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200408,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200424,FN,2,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.92) with confidence 0.059, below 0.25."
+test_JNJ_20200424,FN,4,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.98) with confidence 0.048, below 0.25."
+test_JNJ_20200424,FP,4,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200424,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200424,FP,8,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200511,FN,0,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.95) with confidence 0.004, below 0.25."
+test_JNJ_20200511,FP,6,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200527,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200527,FP,8,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200527,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200610,FP,8,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200610,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200610,FP,10,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200610,FP,11,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200625,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200713,FP,13,5,Bearish Engulfing,duplicate_prediction,Extra Bearish Engulfing box overlaps a same-class label already assigned to a higher-confidence detection.
+test_JNJ_20200728,FN,8,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.97) with confidence 0.046, below 0.25."
+test_JNJ_20200812,FP,10,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200826,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20200911,FP,5,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20201013,FP,8,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20201027,FP,9,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20201027,FP,10,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20201111,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20201111,FP,8,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20201127,FN,7,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.78) with confidence 0.018, below 0.25."
+test_JNJ_20201127,FN,8,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.96) with confidence 0.104, below 0.25."
+test_JNJ_20201127,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20201127,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20201214,FN,4,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.93) with confidence 0.081, below 0.25."
+test_JNJ_20201214,FN,5,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.97) with confidence 0.058, below 0.25."
+test_JNJ_20201214,FP,8,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_JNJ_20201230,FN,1,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.98) with confidence 0.172, below 0.25."
+test_JNJ_20201230,FP,9,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190213,FP,3,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190228,FP,2,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190228,FP,6,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190315,FP,1,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190315,FP,4,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190315,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190315,FP,10,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190315,FP,11,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190315,FP,12,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190401,FP,3,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190401,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190401,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190401,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190401,FP,11,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190401,FP,14,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190401,FP,15,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190416,FN,5,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.95) with confidence 0.076, below 0.25."
+test_KEY_20190416,FP,3,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190416,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190416,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190501,FN,2,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.95) with confidence 0.027, below 0.25."
+test_KEY_20190501,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190501,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190501,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190501,FP,9,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190516,FN,4,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.58) with confidence 0.003, below 0.25."
+test_KEY_20190516,FP,4,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190516,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190603,FN,2,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.84) with confidence 0.002, below 0.25."
+test_KEY_20190603,FN,4,2,Shooting Star,wrong_class_overlap,Expected Shooting Star; an unmatched Doji box overlaps it at IoU 0.93.
+test_KEY_20190603,FN,5,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.95) with confidence 0.194, below 0.25."
+test_KEY_20190603,FN,7,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.95) with confidence 0.049, below 0.25."
+test_KEY_20190603,FP,5,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190603,FP,6,0,Doji,wrong_class_overlap,Extra Doji prediction overlaps an unmatched Shooting Star label.
+test_KEY_20190603,FP,7,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190618,FN,1,7,Evening Star,no_matching_detection,No Evening Star detection meets both confidence 0.25 and IoU 0.50.
+test_KEY_20190618,FN,2,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.98) with confidence 0.082, below 0.25."
+test_KEY_20190618,FN,3,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.92) with confidence 0.099, below 0.25."
+test_KEY_20190618,FN,10,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.98) with confidence 0.217, below 0.25."
+test_KEY_20190618,FP,4,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190618,FP,7,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190618,FP,11,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190618,FP,12,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190702,FN,3,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.97) with confidence 0.111, below 0.25."
+test_KEY_20190702,FP,5,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190702,FP,11,6,Morning Star,duplicate_prediction,Extra Morning Star box overlaps a same-class label already assigned to a higher-confidence detection.
+test_KEY_20190702,FP,17,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190718,FN,1,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.85) with confidence 0.143, below 0.25."
+test_KEY_20190718,FP,11,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190802,FN,8,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.97) with confidence 0.119, below 0.25."
+test_KEY_20190802,FP,11,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190802,FP,12,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190819,FP,10,0,Doji,duplicate_prediction,Extra Doji box overlaps a same-class label already assigned to a higher-confidence detection.
+test_KEY_20190819,FP,11,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20190904,FN,0,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.94) with confidence 0.125, below 0.25."
+test_KEY_20190904,FN,6,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.97) with confidence 0.019, below 0.25."
+test_KEY_20190918,FN,1,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.98) with confidence 0.119, below 0.25."
+test_KEY_20190918,FP,11,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20191003,FP,9,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20191003,FP,10,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20191018,FP,5,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20191118,FN,5,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.95) with confidence 0.028, below 0.25."
+test_KEY_20191204,FN,4,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.99) with confidence 0.140, below 0.25."
+test_KEY_20191204,FP,8,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20191219,FN,3,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.93) with confidence 0.002, below 0.25."
+test_KEY_20191219,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20191219,FP,8,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200107,FN,4,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.82) with confidence 0.158, below 0.25."
+test_KEY_20200107,FP,6,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200107,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200107,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200123,FP,10,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200123,FP,12,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200206,FP,14,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200206,FP,16,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200224,FP,9,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200224,FP,12,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200310,FN,0,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.91) with confidence 0.085, below 0.25."
+test_KEY_20200310,FN,2,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.91) with confidence 0.027, below 0.25."
+test_KEY_20200310,FN,4,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.95) with confidence 0.235, below 0.25."
+test_KEY_20200310,FN,5,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.97) with confidence 0.036, below 0.25."
+test_KEY_20200325,FN,1,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.96) with confidence 0.201, below 0.25."
+test_KEY_20200325,FN,2,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.98) with confidence 0.116, below 0.25."
+test_KEY_20200325,FN,5,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.96) with confidence 0.006, below 0.25."
+test_KEY_20200408,FN,1,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.96) with confidence 0.011, below 0.25."
+test_KEY_20200408,FN,4,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.98) with confidence 0.017, below 0.25."
+test_KEY_20200408,FP,4,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200424,FN,2,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.97) with confidence 0.020, below 0.25."
+test_KEY_20200424,FP,4,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200511,FN,4,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.99) with confidence 0.107, below 0.25."
+test_KEY_20200511,FP,3,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200610,FP,6,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200625,FP,5,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200625,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200713,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200728,FN,1,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.96) with confidence 0.011, below 0.25."
+test_KEY_20200728,FN,7,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.96) with confidence 0.036, below 0.25."
+test_KEY_20200728,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200728,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200812,FN,4,2,Shooting Star,wrong_class_overlap,Expected Shooting Star; an unmatched Doji box overlaps it at IoU 0.90.
+test_KEY_20200812,FP,4,0,Doji,wrong_class_overlap,Extra Doji prediction overlaps an unmatched Shooting Star label.
+test_KEY_20200812,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200826,FN,1,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.94) with confidence 0.057, below 0.25."
+test_KEY_20200911,FP,3,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200911,FP,4,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200928,FN,2,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.95) with confidence 0.214, below 0.25."
+test_KEY_20200928,FN,3,7,Evening Star,no_matching_detection,No Evening Star detection meets both confidence 0.25 and IoU 0.50.
+test_KEY_20200928,FN,6,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.76) with confidence 0.148, below 0.25."
+test_KEY_20200928,FP,4,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20200928,FP,5,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20201013,FN,1,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.98) with confidence 0.001, below 0.25."
+test_KEY_20201013,FN,4,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.88) with confidence 0.005, below 0.25."
+test_KEY_20201027,FN,0,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.94) with confidence 0.004, below 0.25."
+test_KEY_20201027,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20201111,FN,4,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.97) with confidence 0.007, below 0.25."
+test_KEY_20201111,FN,7,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.99) with confidence 0.220, below 0.25."
+test_KEY_20201111,FP,6,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20201111,FP,7,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20201127,FN,0,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.98) with confidence 0.216, below 0.25."
+test_KEY_20201127,FP,5,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20201127,FP,7,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20201127,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KEY_20201214,FN,0,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.164, below 0.25."
+test_KEY_20201230,FN,6,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.95) with confidence 0.166, below 0.25."
+test_KO_20190213,FP,5,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190213,FP,6,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190213,FP,7,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190213,FP,8,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190315,FN,3,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.96) with confidence 0.217, below 0.25."
+test_KO_20190315,FP,4,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190401,FP,8,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190501,FP,8,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190516,FP,0,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190516,FP,6,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190516,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190516,FP,8,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190603,FP,0,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190603,FP,3,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190603,FP,4,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190618,FN,3,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.95) with confidence 0.016, below 0.25."
+test_KO_20190618,FP,3,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190618,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190618,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190702,FN,2,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.96) with confidence 0.016, below 0.25."
+test_KO_20190702,FP,4,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190718,FN,1,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.98) with confidence 0.005, below 0.25."
+test_KO_20190718,FP,7,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190718,FP,8,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190802,FP,6,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190819,FP,5,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190904,FN,2,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.97) with confidence 0.168, below 0.25."
+test_KO_20190904,FP,4,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190904,FP,5,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_KO_20190918,FN,1,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.96) with confidence 0.058, below 0.25."
+test_KO_20190918,FN,5,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.97) with confidence 0.118, below 0.25."
+test_KO_20190918,FP,5,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_KO_20191003,FN,10,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.71) with confidence 0.025, below 0.25."
+test_KO_20191003,FP,10,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_KO_20191018,FN,7,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.86) with confidence 0.079, below 0.25."
+test_KO_20191104,FN,2,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.85) with confidence 0.024, below 0.25."
+test_KO_20191104,FP,6,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_KO_20191104,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20191118,FN,5,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.95) with confidence 0.002, below 0.25."
+test_KO_20191118,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20191118,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20191118,FP,8,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KO_20191204,FN,4,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.167, below 0.25."
+test_KO_20191204,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20191204,FP,11,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20191204,FP,12,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_KO_20191204,FP,13,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KO_20191219,FN,0,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.97) with confidence 0.011, below 0.25."
+test_KO_20191219,FP,10,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200123,FN,8,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.97) with confidence 0.245, below 0.25."
+test_KO_20200206,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200224,FN,4,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.93) with confidence 0.091, below 0.25."
+test_KO_20200224,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200310,FN,1,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.95) with confidence 0.176, below 0.25."
+test_KO_20200325,FN,0,4,Bullish Engulfing,no_matching_detection,No Bullish Engulfing detection meets both confidence 0.25 and IoU 0.50.
+test_KO_20200325,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200325,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200408,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200408,FP,8,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200424,FP,3,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200511,FN,2,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.98) with confidence 0.095, below 0.25."
+test_KO_20200511,FN,5,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.96) with confidence 0.190, below 0.25."
+test_KO_20200527,FN,1,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.96) with confidence 0.072, below 0.25."
+test_KO_20200527,FN,8,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.94) with confidence 0.014, below 0.25."
+test_KO_20200527,FP,7,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200527,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200610,FN,6,1,Hammer,no_matching_detection,No Hammer detection meets both confidence 0.25 and IoU 0.50.
+test_KO_20200610,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200610,FP,9,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200625,FN,3,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.91) with confidence 0.008, below 0.25."
+test_KO_20200728,FN,5,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.98) with confidence 0.128, below 0.25."
+test_KO_20200728,FP,4,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200812,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200812,FP,11,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200826,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200911,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200928,FP,10,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20200928,FP,11,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_KO_20201013,FN,1,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.97) with confidence 0.208, below 0.25."
+test_KO_20201013,FN,2,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.98) with confidence 0.234, below 0.25."
+test_KO_20201013,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_KO_20201013,FP,6,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_KO_20201027,FN,7,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.98) with confidence 0.203, below 0.25."
+test_KO_20201027,FP,8,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_KO_20201027,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_KO_20201230,FN,9,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.97) with confidence 0.211, below 0.25."
+test_KO_20201230,FP,9,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190213,FN,2,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.94) with confidence 0.069, below 0.25."
+test_LH_20190213,FN,4,0,Doji,wrong_class_overlap,Expected Doji; an unmatched Shooting Star box overlaps it at IoU 0.95.
+test_LH_20190213,FN,7,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.93) with confidence 0.230, below 0.25."
+test_LH_20190213,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190213,FP,7,2,Shooting Star,wrong_class_overlap,Extra Shooting Star prediction overlaps an unmatched Doji label.
+test_LH_20190213,FP,9,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190213,FP,11,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190228,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190228,FP,11,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190228,FP,13,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190315,FN,7,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.95) with confidence 0.231, below 0.25."
+test_LH_20190315,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190315,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190315,FP,11,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190315,FP,12,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190401,FP,1,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190401,FP,11,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190416,FP,7,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190416,FP,8,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190416,FP,9,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190416,FP,10,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190416,FP,11,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190501,FN,5,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.97) with confidence 0.138, below 0.25."
+test_LH_20190501,FP,6,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190516,FN,3,1,Hammer,wrong_class_overlap,Expected Hammer; an unmatched Doji box overlaps it at IoU 0.96.
+test_LH_20190516,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190516,FP,6,0,Doji,wrong_class_overlap,Extra Doji prediction overlaps an unmatched Hammer label.
+test_LH_20190516,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190603,FN,0,1,Hammer,wrong_class_overlap,Expected Hammer; an unmatched Doji box overlaps it at IoU 0.95.
+test_LH_20190603,FP,4,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190603,FP,5,0,Doji,wrong_class_overlap,Extra Doji prediction overlaps an unmatched Hammer label.
+test_LH_20190603,FP,6,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190618,FN,0,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.87) with confidence 0.033, below 0.25."
+test_LH_20190618,FN,1,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.98) with confidence 0.144, below 0.25."
+test_LH_20190618,FN,7,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.89) with confidence 0.038, below 0.25."
+test_LH_20190618,FN,8,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.95) with confidence 0.242, below 0.25."
+test_LH_20190618,FP,6,1,Hammer,duplicate_prediction,Extra Hammer box overlaps a same-class label already assigned to a higher-confidence detection.
+test_LH_20190618,FP,7,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190618,FP,8,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190702,FN,6,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.64) with confidence 0.030, below 0.25."
+test_LH_20190702,FP,12,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20190718,FN,3,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.98) with confidence 0.116, below 0.25."
+test_LH_20191003,FN,0,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.97) with confidence 0.180, below 0.25."
+test_LH_20191003,FP,8,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_LH_20191003,FP,9,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20191003,FP,10,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_LH_20191018,FN,12,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.96) with confidence 0.226, below 0.25."
+test_LH_20191018,FN,14,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.80) with confidence 0.102, below 0.25."
+test_LH_20191018,FN,16,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.96) with confidence 0.053, below 0.25."
+test_LH_20191018,FP,15,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20191018,FP,17,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_LH_20191104,FP,17,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_LH_20191219,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200107,FP,7,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200107,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200107,FP,9,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200123,FP,9,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200123,FP,10,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200123,FP,11,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200206,FP,5,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200310,FP,5,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200310,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200325,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200325,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200325,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200408,FP,3,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200408,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200408,FP,10,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200408,FP,11,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200408,FP,12,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200424,FP,7,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200424,FP,10,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200511,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200610,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200625,FP,13,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200713,FP,12,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200713,FP,13,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200728,FN,0,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.98) with confidence 0.155, below 0.25."
+test_LH_20200728,FP,10,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200728,FP,13,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200812,FN,1,4,Bullish Engulfing,below_display_confidence,"Bullish Engulfing has an overlapping box (IoU 0.87) with confidence 0.149, below 0.25."
+test_LH_20200812,FN,6,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.95) with confidence 0.026, below 0.25."
+test_LH_20200812,FP,6,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200826,FN,2,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.95) with confidence 0.047, below 0.25."
+test_LH_20200826,FN,4,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.97) with confidence 0.154, below 0.25."
+test_LH_20200826,FP,7,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200911,FN,0,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.96) with confidence 0.059, below 0.25."
+test_LH_20200911,FP,9,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_LH_20200928,FP,2,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201013,FP,7,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201013,FP,9,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201013,FP,10,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201027,FP,7,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201027,FP,8,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201027,FP,9,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201111,FP,6,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201111,FP,7,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201111,FP,8,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201111,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201127,FP,7,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201127,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201127,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201127,FP,12,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201127,FP,13,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201214,FN,9,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.176, below 0.25."
+test_LH_20201214,FP,10,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201214,FP,11,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201214,FP,15,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_LH_20201230,FN,5,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.94) with confidence 0.080, below 0.25."
+test_LH_20201230,FN,9,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.98) with confidence 0.221, below 0.25."
+test_LH_20201230,FN,14,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.95) with confidence 0.011, below 0.25."
+test_LH_20201230,FP,8,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190228,FP,4,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190315,FN,3,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.97) with confidence 0.065, below 0.25."
+test_PM_20190315,FN,6,1,Hammer,wrong_class_overlap,Expected Hammer; an unmatched Doji box overlaps it at IoU 0.95.
+test_PM_20190315,FN,7,5,Bearish Engulfing,no_matching_detection,No Bearish Engulfing detection meets both confidence 0.25 and IoU 0.50.
+test_PM_20190315,FP,5,0,Doji,wrong_class_overlap,Extra Doji prediction overlaps an unmatched Hammer label.
+test_PM_20190401,FN,6,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.86) with confidence 0.012, below 0.25."
+test_PM_20190401,FN,8,4,Bullish Engulfing,below_display_confidence,"Bullish Engulfing has an overlapping box (IoU 0.96) with confidence 0.202, below 0.25."
+test_PM_20190401,FP,9,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190416,FN,5,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.96) with confidence 0.062, below 0.25."
+test_PM_20190501,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190501,FP,7,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190501,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190516,FN,5,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.241, below 0.25."
+test_PM_20190516,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190516,FP,10,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190603,FN,1,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.97) with confidence 0.157, below 0.25."
+test_PM_20190603,FN,6,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.017, below 0.25."
+test_PM_20190603,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190603,FP,8,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190603,FP,9,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190603,FP,10,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190618,FP,9,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190702,FN,0,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.086, below 0.25."
+test_PM_20190702,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190718,FP,8,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190718,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190802,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190802,FP,8,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190802,FP,9,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190802,FP,10,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190904,FN,4,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.96) with confidence 0.105, below 0.25."
+test_PM_20190904,FP,4,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_PM_20190918,FP,7,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_PM_20191003,FN,0,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.95) with confidence 0.062, below 0.25."
+test_PM_20191003,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_PM_20191003,FP,7,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_PM_20191003,FP,8,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_PM_20191018,FN,4,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.95) with confidence 0.004, below 0.25."
+test_PM_20191018,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_PM_20191018,FP,7,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20191104,FN,1,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.96) with confidence 0.178, below 0.25."
+test_PM_20191104,FN,3,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.96) with confidence 0.023, below 0.25."
+test_PM_20191104,FN,7,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.91) with confidence 0.144, below 0.25."
+test_PM_20191104,FP,5,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20191118,FN,2,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.97) with confidence 0.197, below 0.25."
+test_PM_20191118,FN,8,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.98) with confidence 0.005, below 0.25."
+test_PM_20191118,FP,6,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20191204,FP,3,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20191204,FP,10,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_PM_20191204,FP,11,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_PM_20191219,FN,1,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.98) with confidence 0.218, below 0.25."
+test_PM_20191219,FP,9,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_PM_20191219,FP,10,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200107,FP,10,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200123,FN,8,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.99) with confidence 0.205, below 0.25."
+test_PM_20200123,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200123,FP,9,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200123,FP,10,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200206,FP,1,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200206,FP,11,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200310,FN,5,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.97) with confidence 0.143, below 0.25."
+test_PM_20200310,FP,7,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200325,FN,2,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.93) with confidence 0.001, below 0.25."
+test_PM_20200325,FP,7,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200424,FP,3,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200511,FP,6,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200527,FN,5,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.97) with confidence 0.206, below 0.25."
+test_PM_20200527,FP,6,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200610,FN,4,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.94) with confidence 0.184, below 0.25."
+test_PM_20200610,FP,8,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200625,FN,0,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.95) with confidence 0.161, below 0.25."
+test_PM_20200625,FN,8,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.96) with confidence 0.028, below 0.25."
+test_PM_20200625,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200625,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200625,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200713,FN,2,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.94) with confidence 0.177, below 0.25."
+test_PM_20200713,FN,5,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.96) with confidence 0.010, below 0.25."
+test_PM_20200713,FN,7,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.97) with confidence 0.007, below 0.25."
+test_PM_20200713,FN,8,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.99) with confidence 0.131, below 0.25."
+test_PM_20200713,FP,6,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200713,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200713,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200713,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200728,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200812,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200911,FN,6,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.96) with confidence 0.030, below 0.25."
+test_PM_20200911,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200928,FN,3,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.97) with confidence 0.029, below 0.25."
+test_PM_20200928,FP,6,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_PM_20200928,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_PM_20201013,FN,1,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.96) with confidence 0.045, below 0.25."
+test_PM_20201013,FP,5,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_PM_20201027,FN,6,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.90) with confidence 0.114, below 0.25."
+test_PM_20201027,FP,9,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_PM_20201111,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20201127,FN,3,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.94) with confidence 0.044, below 0.25."
+test_PM_20201127,FN,4,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.95) with confidence 0.072, below 0.25."
+test_PM_20201214,FP,6,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_PM_20201230,FP,6,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_PM_20201230,FP,8,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190228,FN,0,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.99) with confidence 0.087, below 0.25."
+test_TECH_20190228,FN,4,0,Doji,no_matching_detection,No Doji detection meets both confidence 0.25 and IoU 0.50.
+test_TECH_20190315,FN,1,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.97) with confidence 0.235, below 0.25."
+test_TECH_20190315,FN,3,4,Bullish Engulfing,below_display_confidence,"Bullish Engulfing has an overlapping box (IoU 0.98) with confidence 0.138, below 0.25."
+test_TECH_20190315,FP,5,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190315,FP,6,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190315,FP,7,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190401,FP,5,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190401,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190416,FP,7,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190416,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190501,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190516,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190516,FP,10,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190603,FN,2,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.96) with confidence 0.199, below 0.25."
+test_TECH_20190603,FN,4,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.94) with confidence 0.062, below 0.25."
+test_TECH_20190603,FN,6,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.95) with confidence 0.205, below 0.25."
+test_TECH_20190618,FP,3,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190702,FP,2,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190702,FP,4,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190718,FP,4,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190718,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190802,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190819,FN,11,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.74) with confidence 0.004, below 0.25."
+test_TECH_20190819,FP,10,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190819,FP,11,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190819,FP,13,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190904,FN,6,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.96) with confidence 0.007, below 0.25."
+test_TECH_20190904,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190904,FP,9,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190904,FP,10,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190904,FP,11,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190918,FN,4,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.98) with confidence 0.096, below 0.25."
+test_TECH_20190918,FP,6,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20190918,FP,10,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20191003,FN,2,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.97) with confidence 0.112, below 0.25."
+test_TECH_20191003,FP,5,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20191003,FP,7,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20191003,FP,8,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20191003,FP,9,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20191018,FP,7,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20191018,FP,8,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20191018,FP,10,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20191104,FN,2,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.96) with confidence 0.037, below 0.25."
+test_TECH_20191104,FP,8,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20191118,FN,7,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.91) with confidence 0.091, below 0.25."
+test_TECH_20191118,FP,7,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20191204,FN,8,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.98) with confidence 0.018, below 0.25."
+test_TECH_20191204,FP,8,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20191204,FP,10,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20191219,FN,3,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.96) with confidence 0.230, below 0.25."
+test_TECH_20191219,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20191219,FP,8,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200107,FN,0,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.94) with confidence 0.048, below 0.25."
+test_TECH_20200107,FP,6,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200107,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200107,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200107,FP,9,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200123,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200123,FP,8,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200310,FP,7,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200511,FN,4,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.96) with confidence 0.248, below 0.25."
+test_TECH_20200511,FN,7,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.94) with confidence 0.104, below 0.25."
+test_TECH_20200511,FN,10,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.95) with confidence 0.103, below 0.25."
+test_TECH_20200511,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200511,FP,9,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200527,FN,2,7,Evening Star,below_display_confidence,"Evening Star has an overlapping box (IoU 0.94) with confidence 0.029, below 0.25."
+test_TECH_20200527,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200527,FP,8,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200527,FP,9,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200610,FP,6,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200610,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200610,FP,9,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200610,FP,10,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200610,FP,11,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200625,FN,5,3,Marubozu,no_matching_detection,No Marubozu detection meets both confidence 0.25 and IoU 0.50.
+test_TECH_20200625,FP,5,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200625,FP,8,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200625,FP,9,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200713,FN,3,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.94) with confidence 0.038, below 0.25."
+test_TECH_20200713,FP,6,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200713,FP,8,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200713,FP,9,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200728,FN,2,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.99) with confidence 0.197, below 0.25."
+test_TECH_20200728,FP,4,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200728,FP,5,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200728,FP,6,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200812,FP,6,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200812,FP,10,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200812,FP,12,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200812,FP,13,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200812,FP,14,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200826,FP,9,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200826,FP,13,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200826,FP,16,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200911,FN,3,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.92) with confidence 0.121, below 0.25."
+test_TECH_20200911,FN,6,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.98) with confidence 0.159, below 0.25."
+test_TECH_20200911,FP,10,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200911,FP,14,5,Bearish Engulfing,duplicate_prediction,Extra Bearish Engulfing box overlaps a same-class label already assigned to a higher-confidence detection.
+test_TECH_20200928,FP,11,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200928,FP,12,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20200928,FP,13,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20201013,FP,4,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20201013,FP,6,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20201013,FP,8,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20201027,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20201027,FP,7,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20201111,FN,1,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.91) with confidence 0.205, below 0.25."
+test_TECH_20201111,FN,4,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.94) with confidence 0.183, below 0.25."
+test_TECH_20201111,FP,3,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20201111,FP,4,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20201111,FP,5,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20201111,FP,7,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20201127,FP,8,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20201127,FP,9,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20201127,FP,10,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20201214,FN,9,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.97) with confidence 0.185, below 0.25."
+test_TECH_20201214,FP,9,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20201214,FP,10,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TECH_20201230,FN,0,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.90) with confidence 0.153, below 0.25."
+test_TECH_20201230,FN,6,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.98) with confidence 0.185, below 0.25."
+test_TECH_20201230,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190213,FN,8,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.97) with confidence 0.210, below 0.25."
+test_TGT_20190213,FN,9,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.95) with confidence 0.044, below 0.25."
+test_TGT_20190213,FP,11,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190228,FN,3,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.154, below 0.25."
+test_TGT_20190228,FN,5,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.97) with confidence 0.025, below 0.25."
+test_TGT_20190315,FN,6,1,Hammer,missed_additional_label,Hammer was missed where another valid overlapping pattern was detected; that valid co-label is not a class error.
+test_TGT_20190315,FP,7,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190401,FP,5,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190401,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190401,FP,8,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190401,FP,9,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190416,FN,2,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.68) with confidence 0.039, below 0.25."
+test_TGT_20190416,FP,4,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190416,FP,7,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190501,FN,6,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.92) with confidence 0.060, below 0.25."
+test_TGT_20190501,FP,7,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190516,FN,4,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.96) with confidence 0.086, below 0.25."
+test_TGT_20190516,FN,5,3,Marubozu,no_matching_detection,No Marubozu detection meets both confidence 0.25 and IoU 0.50.
+test_TGT_20190603,FN,1,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.97) with confidence 0.149, below 0.25."
+test_TGT_20190603,FN,2,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.90) with confidence 0.009, below 0.25."
+test_TGT_20190603,FN,5,4,Bullish Engulfing,below_display_confidence,"Bullish Engulfing has an overlapping box (IoU 0.97) with confidence 0.081, below 0.25."
+test_TGT_20190603,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190603,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190618,FP,4,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190618,FP,5,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190702,FP,2,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190718,FP,3,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190718,FP,6,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190802,FP,5,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190819,FN,4,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.98) with confidence 0.143, below 0.25."
+test_TGT_20190819,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190904,FN,0,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.63) with confidence 0.081, below 0.25."
+test_TGT_20190904,FN,1,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.85) with confidence 0.196, below 0.25."
+test_TGT_20190904,FP,7,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190904,FP,10,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20190918,FN,2,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.92) with confidence 0.189, below 0.25."
+test_TGT_20191003,FP,6,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20191003,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20191018,FP,4,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20191018,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20191104,FP,5,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20191204,FP,4,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20191219,FN,3,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.005, below 0.25."
+test_TGT_20191219,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200107,FP,7,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200107,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200123,FN,11,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.86) with confidence 0.244, below 0.25."
+test_TGT_20200123,FP,11,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200206,FP,10,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200224,FN,5,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.80) with confidence 0.162, below 0.25."
+test_TGT_20200310,FN,5,6,Morning Star,no_matching_detection,No Morning Star detection meets both confidence 0.25 and IoU 0.50.
+test_TGT_20200310,FP,5,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200310,FP,7,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200325,FN,0,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.95) with confidence 0.001, below 0.25."
+test_TGT_20200325,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200325,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200408,FN,0,6,Morning Star,no_matching_detection,No Morning Star detection meets both confidence 0.25 and IoU 0.50.
+test_TGT_20200408,FP,5,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200408,FP,6,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200408,FP,10,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200424,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200424,FP,9,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200424,FP,10,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200424,FP,11,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200511,FN,5,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.97) with confidence 0.249, below 0.25."
+test_TGT_20200511,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200511,FP,7,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200511,FP,8,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200527,FN,2,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.96) with confidence 0.112, below 0.25."
+test_TGT_20200527,FP,4,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200610,FN,1,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.99) with confidence 0.009, below 0.25."
+test_TGT_20200610,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200713,FN,4,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.95) with confidence 0.215, below 0.25."
+test_TGT_20200713,FP,5,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200713,FP,6,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200728,FP,4,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200728,FP,5,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200812,FP,3,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200826,FP,4,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200826,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200911,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200928,FN,7,0,Doji,no_matching_detection,No Doji detection meets both confidence 0.25 and IoU 0.50.
+test_TGT_20200928,FP,8,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200928,FP,9,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20200928,FP,10,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20201013,FP,6,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20201013,FP,10,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20201013,FP,11,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20201027,FN,0,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.201, below 0.25."
+test_TGT_20201027,FP,6,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20201027,FP,7,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20201027,FP,8,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20201027,FP,10,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20201111,FP,9,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20201111,FP,10,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20201111,FP,11,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20201127,FN,1,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.94) with confidence 0.128, below 0.25."
+test_TGT_20201127,FP,10,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20201127,FP,11,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20201214,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20201214,FP,9,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20201214,FP,10,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TGT_20201230,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190213,FN,2,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.79) with confidence 0.064, below 0.25."
+test_TRMB_20190213,FP,2,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190228,FN,4,2,Shooting Star,wrong_class_overlap,Expected Shooting Star; an unmatched Doji box overlaps it at IoU 0.96.
+test_TRMB_20190228,FN,5,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.92) with confidence 0.095, below 0.25."
+test_TRMB_20190228,FN,7,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.92) with confidence 0.045, below 0.25."
+test_TRMB_20190228,FP,0,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190228,FP,5,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190228,FP,9,0,Doji,wrong_class_overlap,Extra Doji prediction overlaps an unmatched Shooting Star label.
+test_TRMB_20190315,FN,1,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.82) with confidence 0.023, below 0.25."
+test_TRMB_20190315,FN,3,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.92) with confidence 0.048, below 0.25."
+test_TRMB_20190401,FN,0,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.94) with confidence 0.057, below 0.25."
+test_TRMB_20190501,FP,10,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190516,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190516,FP,10,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190516,FP,11,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190603,FN,6,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.95) with confidence 0.060, below 0.25."
+test_TRMB_20190603,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190618,FN,2,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.99) with confidence 0.169, below 0.25."
+test_TRMB_20190618,FN,4,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.96) with confidence 0.232, below 0.25."
+test_TRMB_20190618,FN,6,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.94) with confidence 0.127, below 0.25."
+test_TRMB_20190618,FN,7,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.94) with confidence 0.196, below 0.25."
+test_TRMB_20190702,FN,2,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.94) with confidence 0.064, below 0.25."
+test_TRMB_20190718,FN,1,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.98) with confidence 0.189, below 0.25."
+test_TRMB_20190718,FN,3,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.88) with confidence 0.217, below 0.25."
+test_TRMB_20190718,FN,10,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.66) with confidence 0.005, below 0.25."
+test_TRMB_20190718,FP,5,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190718,FP,9,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190718,FP,10,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190802,FN,1,4,Bullish Engulfing,below_display_confidence,"Bullish Engulfing has an overlapping box (IoU 0.98) with confidence 0.095, below 0.25."
+test_TRMB_20190802,FN,6,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.91) with confidence 0.020, below 0.25."
+test_TRMB_20190802,FN,8,1,Hammer,missed_additional_label,Hammer was missed where another valid overlapping pattern was detected; that valid co-label is not a class error.
+test_TRMB_20190802,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190802,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190802,FP,11,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190802,FP,12,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190819,FN,1,1,Hammer,missed_additional_label,Hammer was missed where another valid overlapping pattern was detected; that valid co-label is not a class error.
+test_TRMB_20190819,FP,4,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190819,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190819,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190819,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20190819,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20191003,FP,7,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20191003,FP,9,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20191018,FN,7,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.053, below 0.25."
+test_TRMB_20191018,FP,3,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20191018,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20191018,FP,9,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20191018,FP,10,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20191104,FP,5,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20191104,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20191104,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20191104,FP,9,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20191104,FP,10,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20191118,FN,0,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.98) with confidence 0.060, below 0.25."
+test_TRMB_20191118,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20191118,FP,6,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20191118,FP,7,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20191219,FP,5,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20191219,FP,8,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200107,FP,2,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200107,FP,4,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200107,FP,5,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200123,FN,2,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.99) with confidence 0.083, below 0.25."
+test_TRMB_20200123,FP,1,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200123,FP,2,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200123,FP,3,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200123,FP,5,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200224,FN,6,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.96) with confidence 0.073, below 0.25."
+test_TRMB_20200224,FP,6,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200310,FN,1,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.93) with confidence 0.093, below 0.25."
+test_TRMB_20200310,FN,3,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.92) with confidence 0.009, below 0.25."
+test_TRMB_20200310,FN,6,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.025, below 0.25."
+test_TRMB_20200325,FN,0,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.68) with confidence 0.064, below 0.25."
+test_TRMB_20200325,FN,3,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.95) with confidence 0.232, below 0.25."
+test_TRMB_20200325,FN,4,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.97) with confidence 0.240, below 0.25."
+test_TRMB_20200408,FN,5,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.97) with confidence 0.195, below 0.25."
+test_TRMB_20200408,FP,2,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200408,FP,6,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200424,FN,2,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.97) with confidence 0.101, below 0.25."
+test_TRMB_20200511,FN,0,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.99) with confidence 0.176, below 0.25."
+test_TRMB_20200511,FP,2,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200527,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200527,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200610,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200713,FN,1,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.027, below 0.25."
+test_TRMB_20200713,FP,4,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200728,FP,5,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200728,FP,6,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20200812,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20201013,FP,10,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20201013,FP,11,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20201013,FP,12,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20201027,FN,9,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.97) with confidence 0.060, below 0.25."
+test_TRMB_20201027,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20201027,FP,10,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20201027,FP,11,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20201111,FN,0,5,Bearish Engulfing,below_display_confidence,"Bearish Engulfing has an overlapping box (IoU 0.97) with confidence 0.249, below 0.25."
+test_TRMB_20201111,FP,4,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20201111,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20201127,FN,3,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.97) with confidence 0.147, below 0.25."
+test_TRMB_20201127,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20201214,FN,0,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.96) with confidence 0.102, below 0.25."
+test_TRMB_20201214,FP,9,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20201230,FN,9,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.96) with confidence 0.028, below 0.25."
+test_TRMB_20201230,FP,10,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TRMB_20201230,FP,11,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20190213,FN,2,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.86) with confidence 0.029, below 0.25."
+test_TXN_20190213,FP,5,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20190228,FP,8,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20190315,FN,1,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.88) with confidence 0.039, below 0.25."
+test_TXN_20190516,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20190516,FP,8,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20190618,FP,10,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20190618,FP,11,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20190618,FP,12,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20190618,FP,13,2,Shooting Star,duplicate_prediction,Extra Shooting Star box overlaps a same-class label already assigned to a higher-confidence detection.
+test_TXN_20190702,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20190718,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20190718,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20190802,FP,5,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20190819,FN,2,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.96) with confidence 0.210, below 0.25."
+test_TXN_20190819,FN,4,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.97) with confidence 0.110, below 0.25."
+test_TXN_20190819,FP,2,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20190819,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20190904,FN,0,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.96) with confidence 0.126, below 0.25."
+test_TXN_20190904,FN,1,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.97) with confidence 0.014, below 0.25."
+test_TXN_20190904,FN,2,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.97) with confidence 0.028, below 0.25."
+test_TXN_20190918,FP,9,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20191003,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20191018,FP,6,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20191104,FN,4,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.95) with confidence 0.074, below 0.25."
+test_TXN_20191204,FN,0,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.94) with confidence 0.113, below 0.25."
+test_TXN_20191204,FN,5,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.96) with confidence 0.005, below 0.25."
+test_TXN_20191204,FP,5,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20191219,FN,3,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.81) with confidence 0.018, below 0.25."
+test_TXN_20200107,FN,6,6,Morning Star,below_display_confidence,"Morning Star has an overlapping box (IoU 0.95) with confidence 0.171, below 0.25."
+test_TXN_20200107,FP,9,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200107,FP,10,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200123,FN,10,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.96) with confidence 0.105, below 0.25."
+test_TXN_20200123,FP,9,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200123,FP,10,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200123,FP,12,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200206,FN,5,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.94) with confidence 0.002, below 0.25."
+test_TXN_20200206,FP,5,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200206,FP,6,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200206,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200206,FP,9,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200206,FP,11,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200224,FN,1,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.90) with confidence 0.075, below 0.25."
+test_TXN_20200224,FP,1,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200224,FP,4,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200224,FP,5,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200224,FP,6,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200224,FP,8,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200224,FP,9,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200310,FP,0,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200310,FP,2,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200310,FP,3,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200310,FP,6,6,Morning Star,no_matching_label,Extra Morning Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200325,FP,6,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200325,FP,7,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200325,FP,8,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200325,FP,9,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200408,FP,6,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200408,FP,8,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200408,FP,11,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200408,FP,12,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200424,FP,5,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200424,FP,11,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200424,FP,12,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200511,FP,2,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200511,FP,9,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200527,FP,7,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200610,FP,5,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200610,FP,7,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200610,FP,9,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200610,FP,11,0,Doji,no_matching_label,Extra Doji box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200625,FN,4,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.79) with confidence 0.072, below 0.25."
+test_TXN_20200625,FN,7,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.94) with confidence 0.093, below 0.25."
+test_TXN_20200625,FP,6,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200625,FP,7,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200713,FN,5,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.95) with confidence 0.052, below 0.25."
+test_TXN_20200713,FP,9,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200728,FN,1,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.90) with confidence 0.118, below 0.25."
+test_TXN_20200728,FP,7,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200812,FP,8,1,Hammer,no_matching_label,Extra Hammer box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200812,FP,9,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200826,FN,6,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.99) with confidence 0.179, below 0.25."
+test_TXN_20200826,FP,7,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200911,FN,8,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.99) with confidence 0.011, below 0.25."
+test_TXN_20200911,FP,3,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200911,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200928,FN,5,2,Shooting Star,below_display_confidence,"Shooting Star has an overlapping box (IoU 0.65) with confidence 0.029, below 0.25."
+test_TXN_20200928,FP,9,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200928,FP,10,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200928,FP,11,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20200928,FP,12,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20201013,FP,8,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20201027,FN,6,3,Marubozu,below_display_confidence,"Marubozu has an overlapping box (IoU 0.97) with confidence 0.095, below 0.25."
+test_TXN_20201027,FP,4,7,Evening Star,no_matching_label,Extra Evening Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20201111,FP,4,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20201127,FP,7,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20201214,FN,6,0,Doji,below_display_confidence,"Doji has an overlapping box (IoU 0.93) with confidence 0.233, below 0.25."
+test_TXN_20201214,FN,7,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.92) with confidence 0.072, below 0.25."
+test_TXN_20201214,FP,4,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20201214,FP,9,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20201214,FP,10,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20201214,FP,11,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20201214,FP,12,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20201214,FP,13,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20201230,FN,5,1,Hammer,below_display_confidence,"Hammer has an overlapping box (IoU 0.98) with confidence 0.127, below 0.25."
+test_TXN_20201230,FP,7,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20201230,FP,9,4,Bullish Engulfing,no_matching_label,Extra Bullish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20201230,FP,10,5,Bearish Engulfing,no_matching_label,Extra Bearish Engulfing box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20201230,FP,12,3,Marubozu,no_matching_label,Extra Marubozu box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20201230,FP,13,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.
+test_TXN_20201230,FP,14,2,Shooting Star,no_matching_label,Extra Shooting Star box has no same-class ground-truth match at IoU 0.50.

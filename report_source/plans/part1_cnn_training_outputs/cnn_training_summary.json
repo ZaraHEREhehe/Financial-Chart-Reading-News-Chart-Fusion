@@ -1,0 +1,41 @@
+{
+  "status": "CNN_TRAINING_COMPLETE",
+  "model": "SmallChartCNN_v1",
+  "epochs_completed": 10,
+  "maximum_epochs": 30,
+  "stop_reason": "early_stopping",
+  "best_validation_epoch": 3,
+  "selection_rule": "lowest validation BCE",
+  "best_validation_metrics": {
+    "validation_bce": 0.6922661759235241,
+    "validation_accuracy": 0.5203703703703704,
+    "validation_F1_up": 0.330749354005168,
+    "validation_ROC_AUC": 0.5172755281690141
+  },
+  "threshold": 0.5,
+  "train_images": 3000,
+  "validation_images": 540,
+  "test_or_recent_evaluated_here": false,
+  "dataset_fingerprint": "b38b7e06360420288e2cd52b74289243c248703500c8b013b654f29564581880",
+  "manifest_sha256": "8468c1d771cb6054d241d2a33d52c0f53ad2e87e11d846fc1f7c5ba83e3e13dd",
+  "plan_sha256": "06fd8ad20c8679bd30dfadaa88a3dbeadbdb72ce29f36a2304a325f8e23e58f2",
+  "initial_state_sha256": "f7b69d1b87ebe6d7279e85fbfb727e1edd21bdbd5a78ef5310ae6f545198ebbb",
+  "best_model_state_sha256": "5b77c36c06509383a405866d90f431150ed386c6f9449d3601acc37aa44821ce",
+  "best_checkpoint_sha256": "60627efcba070963d6910062a7f42041275caf7762d7aa8759c6045aaabc3ec4",
+  "best_checkpoint_mib": 1.387293815612793,
+  "training_seconds_including_validation_and_epoch_overheads": 505.1639328309939,
+  "timing_scope": "Sum of epoch timers: training, validation and best-state copy; excludes setup, checkpoint writes and packaging",
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "available_gpu_count": 2,
+    "precision": "FP32",
+    "seed": 42,
+    "cudnn_deterministic": true,
+    "strict_deterministic_algorithms": false,
+    "data_workers": 0
+  },
+  "completed_utc": "2026-11-21T14:29:10.560324+00:00",
+  "next": "Evaluate the frozen CNN and two saved baselines together on test/recent; date bootstrap, timing, model sizes, then basket embeddings."
+}

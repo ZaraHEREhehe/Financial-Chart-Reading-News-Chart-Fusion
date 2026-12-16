@@ -1,0 +1,3 @@
+model,split,images,accuracy,F1_up,ROC_AUC
+Majority class,validation,540,0.4740740740740741,0.6432160804020101,n/a
+Logistic: five returns,validation,540,0.45555555555555555,0.5625,0.44334562059859156

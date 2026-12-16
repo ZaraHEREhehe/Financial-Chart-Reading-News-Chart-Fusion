@@ -1,0 +1,5 @@
+split,days,first_date,last_date,last_target_date,no_headline_days,mean_headlines_per_day,no_headline_share
+recent,292,2023-01-03,2024-03-01,2024-03-04,6,18.986301,0.020548
+test,504,2019-01-02,2020-12-30,2020-12-31,7,4.835317,0.013889
+train,1983,2010-02-16,2017-12-28,2017-12-29,214,2.72819,0.107917
+validation,250,2018-01-02,2018-12-28,2018-12-31,8,3.28,0.032

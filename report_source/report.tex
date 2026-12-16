@@ -1,0 +1,717 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.65in,left=0.7in,right=0.7in]{geometry}
+\usepackage{fontspec}\setmainfont{Liberation Serif}
+\usepackage{graphicx,tabularx,array,xcolor,colortbl,booktabs,hyperref,float}
+\hypersetup{hidelinks,pdftitle={Financial Chart Reading and News–Chart Fusion},pdfauthor={Zara Noor Qazi and Hareem Zia}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\definecolor{tableline}{gray}{0.72}\arrayrulecolor{tableline}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\sloppy\raggedbottom
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}\pdfbookmark[0]{Title page}{cover}
+\begin{center}\vspace*{.85in}
+{\Large\bfseries FAST-NUCES Islamabad}\par\vspace{8pt}
+BSCS | Semester 7 | Section A\par\vspace{.85in}
+{\LARGE\bfseries Financial Chart Reading and\\[5pt]News–Chart Fusion}\par\vspace{24pt}
+{\large\bfseries Deep Learning for Perception (CS4045)}\par\vspace{8pt}
+Semester Project | Fall 2026\par\vspace{28pt}
+Submitted to\\Dr. Ahmad Raza Shahid\par\vspace{28pt}
+{\bfseries Submitted by}\par\vspace{12pt}
+Zara Noor Qazi — [student ID omitted]\par\vspace{8pt}
+Hareem Zia — [student ID omitted]\par\vspace{20pt}
+25 November 2026
+\end{center}\end{titlepage}\setcounter{page}{1}
+
+\phantomsection\label{page1}
+\pdfbookmark[0]{Abstract and Introduction}{p1}
+{\Large\bfseries Abstract and Introduction}\par\vspace{4pt}
+\vspace{3pt}{\bfseries Abstract}\par
+Using fixed financial data, we evaluated chart-pattern detection, sentiment classification and next-day basket direction. Y1 achieved \textbf{84.96\% test mAP@50} and \textbf{82.20\% mAP@50–95}. R4 achieved \textbf{55.00\% test accuracy} (95\% date-bootstrap CI \textbf{50.74–59.26\%}); paired comparisons did not establish baseline superiority. The selected BiLSTM achieved \textbf{68.27\% sentiment accuracy} and \textbf{0.6772 macro-F1}. All market models predicted up at threshold 0.5, matching majority accuracy: \textbf{54.76\% test} and \textbf{54.11\% recent}. Strong shape/text recognition therefore did not demonstrate improved market direction prediction.\par
+\vspace{3pt}{\bfseries 1. Introduction}\par
+Chart-pattern detection, sentiment classification and next-day prediction are separate tasks [1]. Strong recognition scores do not establish forecast skill.\par
+\vspace{3pt}{\bfseries 1.1 Fixed price data and company selection}\par
+Selected tickers: \textbf{0 missing dates}; \textbf{0 nonpositive-volume, invalid high/low or nonpositive-price rows}; \textbf{0 adjacent identical-OHLC rows} (maximum run 1). This checks placeholder runs, not every unchanged close. Exact tables: Appendix J.\par
+The fixed Classroom price snapshot [7] contains 503 symbols. We restricted analysis to \textbf{2010–2024}: the common trading calendar has \textbf{3,774 dates}. Eligibility checks cover missing shared-calendar dates, invalid OHLC values, zero volume, high=low and placeholder/constant runs. Of the candidates, \textbf{395 passed}. The selected 20 have complete histories across four sectors; Set A supplies chart-model data and Set B is held aside for the basket.\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.84\hsize\raggedright\arraybackslash}X|>{\hsize=1.2\hsize\raggedright\arraybackslash}X|>{\hsize=0.96\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Sector} & \textbf{Set A: 12 model-training tickers} & \textbf{Set B: 8 basket-only tickers}\\\hline
+Information Technology & FTNT, TXN, TRMB & CRM, SWKS\\\hline
+Financials & ACGL, ALL, KEY & BRK-B, PGR\\\hline
+Health Care & LH, TECH, JNJ & VTRS, INCY\\\hline
+Consumer Staples & TGT, KO, PM & MDLZ, DLTR\\\hline
+\end{tabularx}}\par\vspace{2pt}
+All 20 return distributions have positive excess kurtosis (\textbf{4.525–28.726}), meaning heavier tails than a normal distribution. We reviewed \textbf{19 changes of at least 20\%} using volume and event context; 18 had higher volume than the previous day. \textbf{No row was removed merely for a large return.} Tiny adjustment/rounding differences are handled by the recorded numerical tolerance. Histograms and label-balance plots appear in Appendix B; per-ticker kurtosis and reviewed moves remain in the notebook and supporting tables.\par
+\vspace{3pt}{\bfseries 1.2 Basket, image design and chronological separation}\par
+Each Set B OHLC series is divided by that ticker’s first 2010 close and multiplied by 100. Daily basket OHLC is the equal-weight mean of the eight rebased values; basket volume is their sum. This is an approximate index, not the S\&P 500 itself. Each chart contains \textbf{30 trading days at 640×640 pixels}. Theme (light/dark/blue-white), grid, volume panel and within-window MA10 vary by image.\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.6\hsize\raggedright\arraybackslash}X|>{\hsize=0.75\hsize\raggedright\arraybackslash}X|>{\hsize=1.65\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Split} & \textbf{Period} & \textbf{Original images / shared end dates}\\\hline
+Train & 2010–2017 & 3,000 / random windows\\\hline
+Validation & 2018 & 540 / 45 dates × 12 tickers\\\hline
+Test & 2019–2020 & 540 / 45 dates × 12 tickers\\\hline
+Recent & 2023–2024 & 540 / 45 dates × 12 tickers\\\hline
+\end{tabularx}}\par\vspace{2pt}
+The full window and next-day target must lie inside one period. \textbf{2021–2022 are excluded from model samples.} A random split would mix nearby overlapping windows and future regimes into training. \textbf{Survivorship bias can make historical results look better than they are}: selecting today’s constituents omits failed or removed companies and conditions on survival. Their poorer histories are absent from the comparison. We did not measure a bias-corrected alternative universe.\par
+Figure 1 in Appendix I shows the drawing/label pipeline; the future close is a label only and never appears in the input chart.\par
+\clearpage
+\phantomsection\label{page2}
+\pdfbookmark[0]{2. Part 1 methods: labels and augmentation}{p2}
+{\Large\bfseries 2. Part 1 methods: labels and augmentation}\par\vspace{4pt}
+\vspace{3pt}{\bfseries 2.1 Exact shape rules}\par
+For each candle, R=high−low, B=|close−open|, U=high−max(open, close), and L=min(open, close)−low. Bullish means close>open; bearish means close<open. The midpoint is the average of open and close. A pattern is skipped if any required candle has \textbf{R≤max(1e-8, 1e-6|close|)}; the candle remains in the chart. Rules use shape only, with no preceding-trend or price-gap requirement.\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.48\hsize\raggedright\arraybackslash}X|>{\hsize=1.52\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Class} & \textbf{Implemented rule}\\\hline
+Doji & B≤0.10R.\\\hline
+Hammer & 0.05R≤B≤0.35R; L≥2B and L≥0.60R; U≤0.10R; either colour.\\\hline
+Shooting Star & 0.05R≤B≤0.35R; U≥2B and U≥0.60R; L≤0.10R; either colour.\\\hline
+Marubozu & B≥0.90R.\\\hline
+Bullish Engulfing & Candle 1 bearish, 2 bullish; open₂≤close₁; close₂≥open₁; B₂>B₁.\\\hline
+Bearish Engulfing & Candle 1 bullish, 2 bearish; open₂≥close₁; close₂≤open₁; B₂>B₁.\\\hline
+Morning Star & 1 bearish and 3 bullish; B₁/R₁, B₃/R₃≥0.50; B₂/R₂≤0.30 and B₂≤0.50B₁; top of body 2≤midpoint₁; close₃≥midpoint₁.\\\hline
+Evening Star & 1 bullish and 3 bearish; same outer/middle body thresholds; bottom of body 2≥midpoint₁; close₃≤midpoint₁.\\\hline
+\end{tabularx}}\par\vspace{2pt}
+Every complete 1–3-candle pattern receives a box from the lowest low to highest high, with horizontal extent covering its candles. Matplotlib \textbf{ax.transData} converts chart coordinates to image pixels; boxes become normalized YOLO centre/width/height values. All valid overlapping patterns are retained. The direction target is \textbf{1 only if the next trading close is strictly higher}; ties are 0. In the original training images, Doji occurs 10,040 times versus 709 Evening Stars, about \textbf{14.2:1}. Rare multi-candle patterns are harder to learn and evaluate reliably.\par
+A 30-day window offers 30 one-candle positions, 29 adjacent pairs and 28 triples. Doji needs only a small-body test, whereas stars require several candle directions, body ratios and a midpoint condition together. These rule constraints and candidate counts plausibly explain the observed imbalance; they are not a causal experiment on model errors.\par
+\vspace{3pt}{\bfseries 2.2 Controlled YOLO training and chart meaning}\par
+A/B/C use \textbf{YOLOv8n from its YAML}, with random initialization, no pretrained weights, AMP off and implicit Albumentations disabled. All use 50 epochs, batch 16, image size 640, SGD, lr₀=0.01, final-lr fraction 0.01, momentum 0.937, weight decay 0.0005, 3 warmup epochs, seed 42, 2 workers and deterministic mode. Early stopping is disabled; selection uses highest validation mAP@50–95. A fixed 50-epoch budget makes the augmentation comparison consistent; it is not claimed to be an optimal universal limit.\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.27\hsize\raggedright\arraybackslash}X|>{\hsize=1.29\hsize\raggedright\arraybackslash}X|>{\hsize=1.44\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Run} & \textbf{Augmentation} & \textbf{Reasoning}\\\hline
+A & All augmentation off & Reference; randomized drawing styles remain part of the dataset.\\\hline
+B & Flips: horizontal .5, vertical .2; mosaic 1; rotation ±10°; shear ±5°; HSV .015/.7/.4; shift .1; scale .5 & Time reversal changes candle order; vertical flip changes price meaning; mosaic breaks continuity; rotation/shear distort OHLC geometry; colour jitter can weaken direction colours.\\\hline
+C & Brightness .15; shift .02; scale .05; all flips, rotation, shear, mosaic and hue/saturation off & Small brightness/position/scale changes preserve ordering and relative candle geometry more plausibly.\\\hline
+\end{tabularx}}\par\vspace{2pt}
+Y1 changes the detector to \textbf{YOLOv8s}, keeping C’s settings and dataset. Each setting has one seed; the bundled changes in B do not isolate individual augmentation effects. Full plans and checkpoint identities accompany the source bundle.\par
+Positive translation and uniform scaling preserve time order and relative geometry in principle. Run B’s larger shift 0.1 and scale 0.5 can crop candle/wick context or change visibility, so preservation is conditional. This bundled experiment does not isolate their individual effect.\par
+\clearpage
+\phantomsection\label{page3}
+\pdfbookmark[0]{3. Part 1 results: pattern detection}{p3}
+{\Large\bfseries 3. Part 1 results: pattern detection}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=1.15in,keepaspectratio]{figures/yolo.png}\par\vspace{2pt}{\small\itshape Figure 2. YOLOv8 detection architecture used for the eight classes [2].}\end{center}
+\vspace{3pt}{\bfseries 3.1 Original comparison and validation-frozen extension}\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.49\hsize\raggedright\arraybackslash}X|>{\hsize=1.19\hsize\raggedright\arraybackslash}X|>{\hsize=0.84\hsize\raggedright\arraybackslash}X|>{\hsize=0.84\hsize\raggedright\arraybackslash}X|>{\hsize=1.05\hsize\raggedright\arraybackslash}X|>{\hsize=1.26\hsize\raggedright\arraybackslash}X|>{\hsize=1.33\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Run} & \textbf{Val AP50–95} & \textbf{Test P} & \textbf{Test R} & \textbf{Test AP50} & \textbf{Test AP50–95} & \textbf{T4 train s}\\\hline
+A & 0.7729 & 0.7110 & 0.7807 & 0.8056 & 0.7487 & 3340.1\\\hline
+B & 0.6849 & 0.7279 & 0.7240 & 0.7831 & 0.6745 & 3333.2\\\hline
+C & 0.8335 & 0.7937 & 0.7942 & 0.8606 & 0.8262 & 3319.6\\\hline
+Y1 & 0.8360 & 0.7756 & 0.8175 & 0.8496 & 0.8220 & 7721.1\\\hline
+\end{tabularx}}\par\vspace{2pt}
+C beats B by \textbf{15.17 percentage points} in test mAP@50–95, consistent with chart-safe augmentation helping this task. C was the original A/B/C validation winner. Y1’s validation score was \textbf{0.83603}, versus C’s 0.83347, so Y1 was frozen as the later selected candidate. Y1’s test AP50–95 is \textbf{0.42 points lower than C’s}; we retain the validation choice rather than selecting again on test. Training times include validation and use Tesla T4. Best epochs: A:21, B:49, C:37, Y1:42. Loss curves are in Appendix C.\par
+\vspace{3pt}{\bfseries 3.2 Y1 extension: per-class test performance}\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=1.68\hsize\raggedright\arraybackslash}X|>{\hsize=0.6\hsize\raggedright\arraybackslash}X|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|>{\hsize=0.96\hsize\raggedright\arraybackslash}X|>{\hsize=0.96\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Class} & \textbf{Boxes} & \textbf{Precision} & \textbf{Recall} & \textbf{AP50} & \textbf{AP50–95}\\\hline
+Doji & 1623 & 0.8862 & 0.9717 & 0.9679 & 0.9527\\\hline
+Hammer & 496 & 0.7509 & 0.7984 & 0.8547 & 0.8301\\\hline
+Shooting Star & 327 & 0.7277 & 0.8287 & 0.8660 & 0.8377\\\hline
+Marubozu & 496 & 0.7685 & 0.8831 & 0.9101 & 0.8735\\\hline
+Bullish Engulfing & 555 & 0.8609 & 0.9810 & 0.9719 & 0.9640\\\hline
+Bearish Engulfing & 662 & 0.8996 & 0.9606 & 0.9753 & 0.9644\\\hline
+Morning Star & 153 & 0.6868 & 0.5877 & 0.6559 & 0.6038\\\hline
+Evening Star & 87 & 0.6239 & 0.5287 & 0.5949 & 0.5500\\\hline
+\end{tabularx}}\par\vspace{2pt}
+These are \textbf{detection metrics, not classification accuracy}. Test labels contain 4,399 boxes. Morning/Evening Star have the weakest recall and AP; Evening Star has only 87 test boxes. Figure C4 uses the existing confidence 0.25 / matching-IoU 0.50 diagnostic matrix. Native AP is unchanged. Original Run C’s per-class results are in the Appendix C supplement; Y1 remains an exploratory extension.\par
+\vspace{3pt}{\bfseries 3.3 Themes, recent data, robustness and failures}\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=1.35\hsize\raggedright\arraybackslash}X|>{\hsize=0.72\hsize\raggedright\arraybackslash}X|>{\hsize=0.93\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Evaluation} & \textbf{Y1 mAP@50} & \textbf{Interpretation}\\\hline
+Test light / dark / blue-white & 0.8567 / 0.8484 / 0.8456 & 180 different images per theme; not paired redraws.\\\hline
+Recent, 540 images & 0.8710 & AP50–95=0.8426; no recent-data retraining.\\\hline
+Unseen resize 480 + JPEG quality 30 & 0.5757 & Drop from clean test: \textbf{27.39 percentage points}.\\\hline
+\end{tabularx}}\par\vspace{2pt}
+Five reviewed failure cards show low-confidence correct overlaps, missed multi-candle labels, unmatched cross-class overlap, duplicate detections and missing valid co-labels. Their diagnostic threshold is \textbf{confidence .25 and IoU .50}, separate from native AP. Shape ambiguity, crowded boxes and rare-class support are possible explanations; the cards establish observed errors, not their internal causal mechanism (Appendix F).\par
+\clearpage
+\phantomsection\label{page4}
+\pdfbookmark[0]{4. Part 1 results: direction CNN and embeddings}{p4}
+{\Large\bfseries 4. Part 1 results: direction CNN and embeddings}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=1.12in,keepaspectratio]{figures/cnn.png}\par\vspace{2pt}{\small\itshape Figure 3. R4 ResNet18 direction model; pooled features transfer to Part 2 [3].}\end{center}
+\vspace{3pt}{\bfseries 4.1 Model, training and exploratory alternatives}\par
+The original custom CNN and later scheduler, ResNet18, frozen-feature linear/MLP and stronger-regularization trials were retained. Their validation BCE values are listed in Appendix A. \textbf{R4} uses ResNet18 with allowed original ImageNet initialization [3, 8]; it trains layer 4 and a 512→1 head while batch-normalization running statistics stay frozen. RGB images are resized as a whole to 224×224 with bilinear interpolation, divided by 255 and ImageNet-normalized. R4 expands training to \textbf{6,000 charts} with the same validation/test/recent sets; more windows also mean more optimization steps, so this is not a fixed-compute data ablation.\par
+R4 uses AdamW, head lr .001, backbone lr .00001, weight decay .0001, batch 32, FP32 and BCEWithLogitsLoss. The maximum is 20 epochs; validation-loss early stopping has patience 6 and minimum change .0001. ReduceLROnPlateau halves rates after patience 1. \textbf{10 epochs completed; epoch 4 was best} (validation BCE \textbf{0.689104}, accuracy 52.41\%, AUC 0.5497). Recorded training/validation time is \textbf{861.76 s on T4}; preparation and export are excluded. The best checkpoint, not the final epoch, is evaluated.\par
+\vspace{3pt}{\bfseries 4.2 Frozen held-out scores}\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=1.96\hsize\raggedright\arraybackslash}X|>{\hsize=0.84\hsize\raggedright\arraybackslash}X|>{\hsize=0.77\hsize\raggedright\arraybackslash}X|>{\hsize=0.77\hsize\raggedright\arraybackslash}X|>{\hsize=0.98\hsize\raggedright\arraybackslash}X|>{\hsize=0.84\hsize\raggedright\arraybackslash}X|>{\hsize=0.84\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Model} & \textbf{Test acc.} & \textbf{F1-up} & \textbf{AUC} & \textbf{Recent acc.} & \textbf{F1-up} & \textbf{AUC}\\\hline
+Majority class & 49.07\% & 0.6584 & n/a & 50.56\% & 0.6716 & n/a\\\hline
+Logistic: five returns & 49.81\% & 0.6439 & 0.4747 & 51.11\% & 0.6658 & 0.5149\\\hline
+ResNet18\_R4 & 55.00\% & 0.4841 & 0.5470 & 51.67\% & 0.4852 & 0.5156\\\hline
+\end{tabularx}}\par\vspace{2pt}
+The majority class is fixed from training. Logistic regression uses the same ticker’s five past returns. R4 test confusion counts are \textbf{TN 183, FP 92, FN 151, TP 114}. Its accuracy is higher than the two point-estimate baselines, but its up-class F1 is lower. Recent accuracy falls to \textbf{51.67\%}, with AUC near chance. R4 test accuracy is light 51.67\%, dark 55.56\%, blue-white 57.78\%; recent accuracy is light 58.89\%, dark 51.11\%, blue-white 45.00\%. The ordering changes across periods. These are different stored subsets, not controlled same-chart redraws; full scores are in Appendix J.\par
+Using \textbf{2,000 whole-date bootstrap draws}, all 12 ticker images of a resampled date move together. There are \textbf{45 distinct test dates}, not 540 independent market days. R4’s test accuracy interval is \textbf{50.74–59.26\%}, excluding 50\% under this procedure. R4−majority is \textbf{+5.93 points [−6.11, +17.96]}; R4−logistic is \textbf{+5.19 [−5.56, +15.93]}. Both include 0: \textbf{baseline superiority is not established}. Overlapping windows and earlier test inspection further limit inference.\par
+\vspace{3pt}{\bfseries 4.3 Dated basket embeddings}\par
+The frozen R4 encoder produces \textbf{3,745×512 float32 values}, one row per complete basket window from \textbf{16 February 2010 to 31 December 2024}, including 2021–2022 for calendar alignment. No Set B/basket training occurs. The fixed renderer uses light theme, grid off, volume on and within-window MA10 on. The recorded export reconstructed 3,745 PNGs and reused 0. Required files are \textbf{chart\_embeddings.npy} and \textbf{embedding\_index.csv}; each row is available after its indexed close.\par
+\clearpage
+\phantomsection\label{page5}
+\pdfbookmark[0]{5. Part 2 methods: sentiment data and models}{p5}
+{\Large\bfseries 5. Part 2 methods: sentiment data and models}\par\vspace{4pt}
+\vspace{3pt}{\bfseries 5.1 Cleaning, split and EDA}\par
+The fixed Finance News Sentiments dataset [4] starts with \textbf{32,583 rows}. We found 14 missing texts, 567 texts with HTML entities, 0 with HTML tags and 185 with emojis. Cleaning unescapes entities, removes tags/emojis, lowercases, retains letters/digits/basic punctuation and collapses whitespace. No translation service or external LLM was used in the data/model pipeline.\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=1.3\hsize\raggedright\arraybackslash}X|>{\hsize=0.7\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Cleaning decision} & \textbf{Count / outcome}\\\hline
+Missing text rows removed & 14\\\hline
+Conflicting cleaned-label rows removed (all copies) & 46\\\hline
+Non-English rows removed after conflicts & 265 (266 confirmed before conflict removal)\\\hline
+Same-label cleaned duplicates removed & 179\\\hline
+Final unique texts & \textbf{32,079}; no empty cleaned texts remain\\\hline
+\end{tabularx}}\par\vspace{2pt}
+Conservative language filtering requires agreement between langdetect and langid, both probabilities at least 0.99 and at least 5 alphabetic words; short/uncertain texts remain. Duplicates are removed before the stratified 80/10/10 split (seed 42). No cleaned text crosses splits.\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=1.36\hsize\raggedright\arraybackslash}X|>{\hsize=0.88\hsize\raggedright\arraybackslash}X|>{\hsize=0.88\hsize\raggedright\arraybackslash}X|>{\hsize=0.88\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Label} & \textbf{Train} & \textbf{Validation} & \textbf{Test}\\\hline
+Positive & 8,581 & 1,073 & 1,072\\\hline
+Neutral & 8,552 & 1,069 & 1,069\\\hline
+Negative & 8,530 & 1,066 & 1,067\\\hline
+Total & \textbf{25,663} & \textbf{3,208} & \textbf{3,208}\\\hline
+\end{tabularx}}\par\vspace{2pt}
+The training-only vocabulary has \textbf{16,470 tokens}, minimum count 2, PAD=0 and UNK=1. Regex tokenization preserves basic punctuation. Maximum padded length is \textbf{96 tokens}: median training length 16, 99th percentile 53, maximum 111, and only 1 training text is truncated. Class balance remains close, so no class weights are used. Frequent words are mainly function words (“the”, “to”, “in”); class-specific counts and length/distribution plots are preserved in Appendix G.\par
+\vspace{3pt}{\bfseries 5.2 Implemented text architectures and shared settings}\par
+\begin{center}\includegraphics[width=\linewidth,height=2.0in,keepaspectratio]{figures/text_models.png}\par\vspace{2pt}{\small\itshape Figure 4. Learned-embedding RNN, BiLSTM and Transformer branches; no pretrained text encoder [5].}\end{center}
+All models learn 128-dimensional word embeddings. The RNN has 1 recurrent layer with hidden 128. The BiLSTM has 2 layers and 128 units per direction; its final forward/backward states concatenate to 256. The Transformer has 2 encoder blocks, 4 attention heads, d\_model=128 and feed-forward 256, with learned positions, a padding mask and mean pooling over real tokens.\par
+Shared training: Adam lr \textbf{.001}, batch \textbf{128}, dropout \textbf{.3}, maximum \textbf{20 epochs}, gradient clipping \textbf{1}, seed 42, cross-entropy and validation-loss early stopping (patience 3, minimum improvement .0001). Each model restores its lowest-loss checkpoint; candidate selection uses \textbf{validation macro-F1}, with validation loss as tie-break. The original BiLSTM remains selected.\par
+\clearpage
+\phantomsection\label{page6}
+\pdfbookmark[0]{6. Part 2 results: sentiment and experiments}{p6}
+{\Large\bfseries 6. Part 2 results: sentiment and experiments}\par\vspace{4pt}
+\vspace{3pt}{\bfseries 6.1 Baselines, validation selection and test scores}\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=1.14\hsize\raggedright\arraybackslash}X|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|>{\hsize=0.84\hsize\raggedright\arraybackslash}X|>{\hsize=1.2\hsize\raggedright\arraybackslash}X|>{\hsize=0.84\hsize\raggedright\arraybackslash}X|>{\hsize=1.08\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Model} & \textbf{Test acc.} & \textbf{Macro-F1} & \textbf{Parameters} & \textbf{T4 train s} & \textbf{Best / run epochs}\\\hline
+Majority & 33.42\% & 0.1670 & 0 & 0.00 & n/a\\\hline
+RNN & 63.31\% & 0.6181 & 2,141,571 & 24.66 & 9 / 12\\\hline
+BiLSTM & 68.27\% & 0.6772 & 2,768,387 & 30.66 & 5 / 8\\\hline
+Transformer & 67.67\% & 0.6727 & 2,385,795 & 68.88 & 12 / 15\\\hline
+\end{tabularx}}\par\vspace{2pt}
+Original validation macro-F1 was \textbf{0.5998 RNN}, \textbf{0.6678 BiLSTM} and \textbf{0.6541 Transformer}. BiLSTM was selected before sentiment-test scoring. Its \textbf{68.27\%} test accuracy and \textbf{0.6772} macro-F1 exceed the plain RNN’s63.31\%/0.6181. Its small observed edge over the Transformer is not a statistically established architecture advantage. Bidirectional context may suit these short texts, but this comparison does not prove the cause. Training times are recorded original T4 runs, not new CPU replay timings.\par
+\vspace{3pt}{\bfseries 6.2 Three one-factor BiLSTM experiments (validation only)}\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=2.1\hsize\raggedright\arraybackslash}X|>{\hsize=0.8\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\hsize=0.5\hsize\raggedright\arraybackslash}X|>{\hsize=0.75\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Trial / only change} & \textbf{Val macro-F1} & \textbf{Change from base} & \textbf{Train s} & \textbf{Conclusion}\\\hline
+Original: hidden 128, dropout.3, lr.001 & 0.6678 & +0.0000 & 30.66 & Reference retained\\\hline
+H64: hidden 128→64 & 0.6640 & -0.0039 & 33.40 & Hidden 64 did not improve F1; retain 128.\\\hline
+D50: dropout.3→.5 & 0.6661 & -0.0018 & 44.86 & Dropout 0.5 did not improve F1; retain 0.3.\\\hline
+LR3e4: lr.001→.0003 & 0.6508 & -0.0170 & 41.06 & Lower lr did not improve F1; retain 0.001.\\\hline
+\end{tabularx}}\par\vspace{2pt}
+Each trial starts independently with other baseline settings fixed. H64 asks whether less capacity helps; D50 asks whether stronger dropout helps; LR3e4 asks whether a smaller learning rate helps. None improves validation macro-F1 in its single-seed trial. Early stopping makes the best epoch meaningful even when the last epoch is worse. Single-seed trials leave run-to-run uncertainty.\par
+\vspace{3pt}{\bfseries 6.3 Confusion and manually reviewed errors}\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=1.36\hsize\raggedright\arraybackslash}X|>{\hsize=0.88\hsize\raggedright\arraybackslash}X|>{\hsize=0.88\hsize\raggedright\arraybackslash}X|>{\hsize=0.88\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{True label} & \textbf{Pred negative} & \textbf{Pred neutral} & \textbf{Pred positive}\\\hline
+Negative & 741 & 127 & 199\\\hline
+Neutral & 112 & 896 & 61\\\hline
+Positive & 338 & 181 & 553\\\hline
+\end{tabularx}}\par\vspace{2pt}
+BiLSTM makes \textbf{1,018 errors /3,208 texts}. Positive→negative is the largest off-diagonal group (338). Examples illustrate interpretation difficulties rather than proving internal model causes:\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=1.41\hsize\raggedright\arraybackslash}X|>{\hsize=0.75\hsize\raggedright\arraybackslash}X|>{\hsize=0.84\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Example (test row)} & \textbf{Dataset label → prediction} & \textbf{Interpretation}\\\hline
+107: “not falling … next leg up” & Positive → negative & Negation / whole-phrase meaning.\\\hline
+2936: “6,600 weekly 20.50p … oi 148” & Negative → positive & Options shorthand; not proof of failed arithmetic.\\\hline
+\end{tabularx}}\par\vspace{2pt}
+Some supplied training labels merit review: “Moody’s downgrades … outsized losses” and “Argentina has defaulted” are positive, while “Beyond Meat earnings beat expectations” is negative. These are \textbf{review candidates, not a measured noise rate}; no labels were changed after test inspection. Tweet/news mixtures, idioms and source-specific labels can limit transfer to market headlines. Full curves, confusion plot and reviewed examples remain in the supporting outputs.\par
+\clearpage
+\phantomsection\label{page7}
+\pdfbookmark[0]{7. Part 2 methods: dated features and fusion}{p7}
+{\Large\bfseries 7. Part 2 methods: dated features and fusion}\par\vspace{4pt}
+\vspace{3pt}{\bfseries 7.1 Headline audit and explicit information timing}\par
+The fixed headline file [6] has \textbf{19,127 rows}, dated 2008-01-02 through 2024-03-04. Removing \textbf{976 same-date cleaned duplicates} leaves \textbf{18,151 dated rows}; 111 repeated titles on different dates are retained. There are 34 emoji-bearing rows and no detected HTML entities/tags. The file has dates but no intraday timestamps. Main rule: news dated t is assumed available by close t to predict t+1. \textbf{Safer rule: use the previous basket trading day’s features}, shifted on the complete calendar before period filtering. We cannot verify before-close publication from this dataset.\par
+The file’s CP is audit-only, never an input or target. Basket/CP adjacent-return correlation is 0.8265, consistent with related but different series. In 2010,120/252 basket days (\textbf{47.62\%}) have no headline; in 2023, 6/250 (\textbf{2.40\%}) have none. Mean daily retained counts rise from 0.83 to 18.99. The model samples retain zero-news dates rather than dropping them (Appendix G).\par
+\vspace{3pt}{\bfseries 7.2 Features and frozen fitting}\par
+The chosen BiLSTM averages three sentiment probabilities per date, then adds \textbf{log(1+headline count)} and a no-news flag:5 news features. A no-headline day uses \textbf{[0, 1, 0, 0, 1]} in negative/neutral/positive/logcount/flag order. This is a placeholder marked by the flag, not measured neutral sentiment. Price-only uses the last 5 basket returns. Chart-only uses R4’s512 values, with training-fitted scaling, \textbf{PCA32} and component scaling. Feature fusion concatenates 32 chart +5 scaled news values (\textbf{37 total}). The three means retain the daily polarity mixture; log-count describes coverage while compressing its long tail; the flag distinguishes absent news from observed neutral news. Appendix I explains each feature.\par
+\begin{center}\includegraphics[width=\linewidth,height=2.08in,keepaspectratio]{figures/fusion.png}\par\vspace{2pt}{\small\itshape Figure 5. Frozen chart/news encoders and training-only transforms feed the fusion classifier.}\end{center}
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.76\hsize\raggedright\arraybackslash}X|>{\hsize=0.48\hsize\raggedright\arraybackslash}X|>{\hsize=1.76\hsize\raggedright\arraybackslash}X|>{\hsize=1.0\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Market split} & \textbf{Rows} & \textbf{Feature date range} & \textbf{Last target date}\\\hline
+Train & 1,983 & 2010-02-16 to 2017-12-28 & 2017-12-29\\\hline
+Validation & 250 & 2018-01-02 to 2018-12-28 & 2018-12-31\\\hline
+Test & 504 & 2019-01-02 to 2020-12-30 & 2020-12-31\\\hline
+Recent & 292 & 2023-01-03 to 2024-03-01 & 2024-03-04\\\hline
+\end{tabularx}}\par\vspace{2pt}
+Five L2-logistic classifiers (price, news, chart, fusion, lagged news) use lbfgs, max\_iter2000, tolerance 1e-6, no class weights, threshold \textbf{.5} and seed 42. C in \{.0001, .001, .01, .1, 1\} is selected by lowest 2018 validation log-loss, with smaller C breaking ties. \textbf{All five select C=.0001.} Only 2010–2017 fits scalers/PCA/classifiers; there is no train+validation refit. Concatenation is simple and regularization limits capacity for roughly 2,000 training dates. No Set B/basket encoder training occurs.\par
+Scalers, PCA and logistic regression use scikit-learn [9]. Frozen-model replay gives train accuracy 53.66\% and validation accuracy 54.00\% for every model, with all decisions up. Chart AUC falls from 0.5778 to 0.5076; fusion from 0.5738 to 0.4877. This is a ranking generalization gap, not a large accuracy gap. Exact train/validation metrics and replay checks are in Appendix J; no refit or reselection occurred.\par
+\clearpage
+\phantomsection\label{page8}
+\pdfbookmark[0]{8. Part 2 results: market prediction and uncertainty}{p8}
+{\Large\bfseries 8. Part 2 results: market prediction and uncertainty}\par\vspace{4pt}
+\vspace{3pt}{\bfseries 8.1 Frozen test and recent comparison}\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=1.54\hsize\raggedright\arraybackslash}X|>{\hsize=0.98\hsize\raggedright\arraybackslash}X|>{\hsize=0.84\hsize\raggedright\arraybackslash}X|>{\hsize=0.84\hsize\raggedright\arraybackslash}X|>{\hsize=1.12\hsize\raggedright\arraybackslash}X|>{\hsize=0.84\hsize\raggedright\arraybackslash}X|>{\hsize=0.84\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Model} & \textbf{Test acc.} & \textbf{F1-up} & \textbf{AUC} & \textbf{Recent acc.} & \textbf{F1-up} & \textbf{AUC}\\\hline
+Training majority & 54.76\% & 0.7077 & n/a & 54.11\% & 0.7022 & n/a\\\hline
+Price-only & 54.76\% & 0.7077 & 0.5126 & 54.11\% & 0.7022 & 0.5333\\\hline
+News-only & 54.76\% & 0.7077 & 0.5279 & 54.11\% & 0.7022 & 0.4798\\\hline
+Chart-only & 54.76\% & 0.7077 & 0.4742 & 54.11\% & 0.7022 & 0.5059\\\hline
+Fusion & 54.76\% & 0.7077 & 0.4845 & 54.11\% & 0.7022 & 0.5071\\\hline
+Lagged news & 54.76\% & 0.7077 & 0.5330 & 54.11\% & 0.7022 & 0.5000\\\hline
+\end{tabularx}}\par\vspace{2pt}
+\textbf{Every thresholded prediction is up}, so all accuracy/F1 values equal the majority reference. Test has 276 up/228 down days; recent has 158 up/134 down. F1-up near 0.70 therefore does \textbf{not} demonstrate useful directional discrimination. Learned probabilities vary, allowing different AUCs despite identical decisions. AUC for the constant majority reference is reported n/a by assignment convention.\par
+\vspace{3pt}{\bfseries 8.2 Confidence intervals and paired comparisons}\par
+We use \textbf{2,000 paired day-bootstrap percentile draws per period}, seed 42, on identical evaluated days. All models share test accuracy 95\%CI \textbf{50.40–58.93\%} and F1 CI \textbf{0.6702–0.7416}; recent accuracy CI \textbf{48.97–59.93\%}, F1 CI \textbf{0.6575–0.7495}. Every accuracy/F1 difference versus price or majority is 0 with interval[0, 0]. Separate metric intervals alone do not test model differences; full AUC intervals and paired differences appear in Appendix H.\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=1.14\hsize\raggedright\arraybackslash}X|>{\hsize=1.11\hsize\raggedright\arraybackslash}X|>{\hsize=0.75\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Comparison: AUC difference} & \textbf{Test estimate [95\% CI]} & \textbf{Conclusion}\\\hline
+News − price & +0.0153 [−0.0595, +0.0862] & Includes 0; no established gain.\\\hline
+Main news − lagged news & −0.0051 [−0.0804, +0.0703] & No established timing-rule advantage.\\\hline
+Chart / fusion versus price & Paired intervals include 0 & No established extra signal.\\\hline
+\end{tabularx}}\par\vspace{2pt}
+Day resampling does not fully correct serial dependence or overlap of 30-day windows; there is no multiplicity correction. Strong regularization and the training up-class majority are consistent with near-constant decisions, but this does not prove that no alternative model or news representation could help.\par
+\vspace{3pt}{\bfseries 8.3 Headline-content sanity check and recent period}\par
+We ran \textbf{20 headline-content permutations} across dated test slots, preserving headline counts/no-news flags and frozen chart features/classifiers. Cached deterministic BiLSTM vectors are reassigned and reaggregated, equivalent to rerunning that frozen encoder on the same reordered texts. News-only original test AUC \textbf{0.5279} versus shuffle mean \textbf{0.5097 (SD 0.0197)}; fusion \textbf{0.4845} versus \textbf{0.4818 (SD 0.0073)}. Accuracy stays fixed because decisions remain all-up. Shuffle SD is not a confidence interval or significance test; the result gives weak evidence for useful content signal.\par
+Recent news AUC falls to 0.4798 while price-only rises to 0.5333; accuracy changes mainly with the up-day share. Market regimes, headline coverage and text-domain mismatch may contribute, but are not isolated causes. No model is retrained on the recent period. The overlaps between Part 1 encoder training years and market training years may make in-period features look more useful; later-period performance, not training fit, is the relevant transfer check.\par
+\clearpage
+\phantomsection\label{page9}
+\pdfbookmark[0]{9. Efficiency, discussion and conclusion}{p9}
+{\Large\bfseries 9. Efficiency, discussion and conclusion}\par\vspace{4pt}
+\vspace{3pt}{\bfseries 9.1 Recorded efficiency and deployment scope}\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.96\hsize\raggedright\arraybackslash}X|>{\hsize=1.26\hsize\raggedright\arraybackslash}X|>{\hsize=0.96\hsize\raggedright\arraybackslash}X|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|>{\hsize=1.02\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Market model} & \textbf{Predictor params} & \textbf{CPU ms/day} & \textbf{Artifact MiB} & \textbf{CPU fit s} & \textbf{T4 upstream train s}\\\hline
+Majority & 0 & 0.000381 & 0.0000 & 0.000000 & 0.00\\\hline
+Price & 6 & 1.684 & 0.0034 & 0.020136 & 0.00\\\hline
+News & 2,768,393 & 9.919 & 10.5714 & 0.008604 & 30.66\\\hline
+Chart & 11,176,545 & 222.912 & 42.8567 & 0.172099 & 861.76\\\hline
+Fusion & 13,944,937 & 232.652 & 53.4254 & 0.178863 & 892.42\\\hline
+Lag news & 2,768,393 & 10.448 & 10.5714 & 0.008191 & 30.66\\\hline
+\end{tabularx}}\par\vspace{2pt}
+Latency is a \textbf{sum of stage timers}, using 12 fixed dates×3 repeats after 2 warmup dates, with 2 CPU threads. Chart cost includes drawing/PNG write/read, resize/normalization and CNN inference; news includes tokenize/pad, sentiment inference and aggregation; fitted transforms and heads are included. Prepared OHLCV windows and already-cleaned texts start in memory. Loading, downloads, bulk cleaning and audit checks are excluded. Sample dates have 1–30 main-rule headlines (mean 11), \textbf{no zero-news day}; this is not a full-calendar average, batch throughput or directly timed combined process.\par
+Parameter counts include used frozen encoders and the logistic head; PCA/scaler state is separate. The unused 513-weight CNN binary head is excluded from prediction counts but remains in its checkpoint. Serialized file sizes are not RAM use and exclude vocabulary/config/source. Shared upstream training must not be added across rows as total project compute; CPU fitting and historical T4 training are different scopes.\par
+Part 1 warm batch-one timing: Y1 full call \textbf{19.97 ms}, network 17.58 ms, \textbf{22.52 MB} checkpoint; R4 preprocessing/transfer/forward/output \textbf{7.51 ms}, \textbf{44.79 MB} checkpoint. Both use T4 and predecoded images; file decode is excluded. Y1’s native batch 16 figure 11.54 ms/image is a different scope; its warm inference tensor was padded to 672×672. Baseline logistic is 1.28 ms per precomputed 5-return row. \textbf{No phone was benchmarked}: deployment would require screenshot/crop validation, quantization/export compatibility and device-specific latency/memory tests. YOLO’s JPEG robustness loss makes screenshot validation especially important.\par
+\vspace{3pt}{\bfseries 10. Discussion and limitations}\par
+\textbf{Augmentation:} C preserves chart meaning more plausibly than B, and outperforms it; one bundled comparison cannot identify each transform’s causal effect. \textbf{Detection versus prediction:} shapes are visible rule-defined targets; next-day moves have much weaker measured signal. \textbf{CNN uncertainty:} the stated interval excludes 50\%, while paired superiority over practical baselines remains unestablished. \textbf{Sentiment:} BiLSTM wins validation selection; negation, target ambiguity, shorthand and questionable labels remain concerns. \textbf{Fusion:} no held-out accuracy/F1 benefit is demonstrated; small AUC differences have intervals including 0.\par
+Earlier Part 1 test/recent results had been inspected before later exploratory alternatives. Those alternatives were chosen on validation and frozen, but the held-out results are \textbf{exploratory extensions}, not a pristine confirmatory study. All settings have limited seed coverage. Current-constituent survivorship bias, overlapping windows, date-only news timing and mixed tweet/news labels further limit generalization. We retained original results and did not tune thresholds on test outcomes.\par
+\vspace{3pt}{\bfseries 11. Conclusion and acknowledgments}\par
+The completed pipeline reproduces automatic labels, controlled detection, direction baselines, dated embeddings, learned text models and frozen market comparisons. It achieves strong chart-shape detection and useful sentiment classification, but \textbf{does not demonstrate that news/chart fusion improves next-day basket direction}. The contribution statement is given in Appendix K. We used the named datasets, standard libraries and AI assistance for implementation support, debugging, explanation and report drafting; model inputs/inference contain no external LLM calls. References and reproducibility details follow.\par
+\clearpage
+\phantomsection\label{page10}
+\pdfbookmark[0]{References}{p10}
+{\Large\bfseries References}\par\vspace{4pt}
+[1] Ahmad Raza Shahid. Deep Learning for Perception (CS4045), Fall 2026: Semester Project specification. FAST-NUCES. Fixed Classroom data and course assignment, 11 pages.\par
+[2] Ultralytics. YOLOv8 model documentation. \url{https://docs.ultralytics.com/models/yolov8/} (accessed 25 November 2026). Training implementation: Ultralytics 8.4.210.\par
+[3] K. He, X. Zhang, S. Ren and J. Sun. Deep Residual Learning for Image Recognition. CVPR 2016; arXiv:1512.03385. https://arxiv.org/abs/1512.03385\par
+[4] antobenedetti. Finance News Sentiments. Kaggle dataset; fixed Classroom copy. https://www.kaggle.com/datasets/antobenedetti/finance-news-sentiments\par
+[5] A. Vaswani et al. Attention Is All You Need. NeurIPS 2017; arXiv:1706.03762. https://arxiv.org/abs/1706.03762 (our model is a small trained-from-scratch encoder, not the original translation system).\par
+[6] dyutidasmahaptra. S\&P 500 with Financial News Headlines 2008 to 2024. Kaggle dataset; fixed Classroom copy. https://www.kaggle.com/datasets/dyutidasmahaptra/s-and-p-500-with-financial-news-headlines-20082024\par
+[7] S\&P 500 Stocks:25 Years of Data (Updated Daily). Kaggle dataset, fixed sp500\_stocks.csv and sp500\_companies.csv supplied through Classroom. We use the fixed snapshot, not a later live update.\par
+[8] PyTorch and torchvision documentation. https://pytorch.org/docs/ and https://docs.pytorch.org/vision/ ; standard neural layers and ResNet18 ImageNet initialization.\par
+[9] scikit-learn documentation. https://scikit-learn.org/stable/ ; logistic regression, StandardScaler, PCA, metrics and serialization support.\par
+\vspace{3pt}{\bfseries Outside code, tools and assistance}\par
+Implementation uses PyTorch/torchvision, Ultralytics, scikit-learn, NumPy, pandas, Matplotlib, Pillow, PyYAML, emoji, langdetect, langid, threadpoolctl and IPython. Standard package/model implementations are credited here; no pretrained chart detector or pretrained text Transformer was used. The saved notebook also records external event links used for large-move plausibility review. ChatGPT assisted planning, code generation/revision, debugging, checks, explanations and writing. This acknowledgment concerns development assistance, not an LLM used to generate sentiment labels or market predictions. Both group members remain responsible for reviewing the submitted code, labels, results and claims.\par
+\textbf{Reading guide:} the main body is nine pages, plus a separate title page. References and appendices are supporting material. Architecture diagrams use flat pastel fills. Original candlestick and evaluation-image evidence retains its recorded colours.\par
+\clearpage
+\phantomsection\label{page11}
+\pdfbookmark[0]{Appendix A. Experiment settings and evidence map}{p11}
+{\Large\bfseries Appendix A. Experiment settings and evidence map}\par\vspace{4pt}
+\vspace{3pt}{\bfseries A.1 Retained CNN validation alternatives}\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=2.3\hsize\raggedright\arraybackslash}X|>{\hsize=0.7\hsize\raggedright\arraybackslash}X|>{\hsize=0.7\hsize\raggedright\arraybackslash}X|>{\hsize=0.7\hsize\raggedright\arraybackslash}X|>{\hsize=0.6\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Experiment} & \textbf{Train charts} & \textbf{Val BCE} & \textbf{Val accuracy} & \textbf{Val AUC}\\\hline
+Original CNN benchmark & 3000 & 0.692266 & 52.04\% & 0.5173\\\hline
+S1 exploratory CNN & 3000 & 0.695273 & 48.89\% & 0.5007\\\hline
+R1 exploratory ResNet18 & 3000 & 0.690990 & 52.59\% & 0.5306\\\hline
+R2 frozen ResNet18 & 3000 & 0.705047 & 51.48\% & 0.5453\\\hline
+R2B recorded cached-head follow-up & 3000 & 0.693398 & 50.56\% & 0.5418\\\hline
+R3 frozen ResNet18 + MLP 32 & 3000 & 0.696120 & 49.81\% & 0.5448\\\hline
+R4 expanded 6000 charts & 6000 & 0.689104 & 52.41\% & 0.5497\\\hline
+\end{tabularx}}\par\vspace{2pt}
+The small-set diagnostic tested whether supplied training pairs could be fitted before larger alternatives. S1 added scheduling to the original CNN; R1 fine-tuned ResNet18; R2 searched frozen features; R2B extended regularization; R3 tested an MLP head; R4 expanded train windows. These are retained exploratory records, not all clean equal-budget comparisons. R4 has the lowest recorded validation BCE in this table. Detailed trial settings, including cached-head regularization, remain in the archived experiment records; this summary does not replace them.\par
+\vspace{3pt}{\bfseries A.2 Additional exact controls}\par
+YOLO: linear learning-rate schedule (cos\_lr=False), cache=False, rect=False, multiscale=0, close\_mosaic=0, validation/save/plots enabled and checkpoint interval 10. Run A disables HSV, shifts, scale, rotations, shear, perspective, flips, mosaic, mixup, cutmix, copy-paste, BGR, auto-augment, erasing and implicit Albumentations. C/Y1 leave all except brightness .15, translation .02 and scale .05 off. Seed 42 is shared; style/window planning also records seed 1042 where applicable. Full JSON/YAML plans in the source bundle are the authoritative complete argument lists.\par
+R4 scheduler: factor .5, patience 1, absolute threshold .0001, minimum backbone/head learning rates [1e-7, 1e-5]. BCE selects the checkpoint; sigmoid threshold stays .5. ImageNet normalization mean=[.485, .456, .406], std=[.229, .224, .225]. Model reload may construct weights=None because the complete saved state is then loaded; this does not mean that the original training lacked ImageNet initialization.\par
+\vspace{3pt}{\bfseries A.3 Where to reproduce each report result}\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.8\hsize\raggedright\arraybackslash}X|>{\hsize=1.2\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Report evidence} & \textbf{Notebook section / exported evidence}\\\hline
+Price selection, histogram, rules, labels & Part 1 §§2–5; drawing/rules/manifest and Appendix B\\\hline
+A/B/C/Y1 scores and curves & Part 1 §§6–8; detection\_results.csv; original ABC table; YOLO\_Y1/\\\hline
+CNN scores, CIs, timing, embeddings & Part 1 §§9–12; trend\_results.csv; CNN\_R4/; chart\_embeddings.npy and index\\\hline
+Sentiment cleaning, training, trials, test & Part 2 §§2–6; sentiment\_results.csv; hyperparameter\_log.csv\\\hline
+Headline/calendar and market selection & Part 2 §§7–9; saved training plan and fitted transforms\\\hline
+Market scores, paired CIs, shuffle & Part 2 §§10–12; market\_results.csv, paired\_differences.csv, shuffle tables\\\hline
+Timing and model size & Part 2 §13; efficiency/market\_efficiency.csv and measured trial records\\\hline
+\end{tabularx}}\par\vspace{2pt}
+The default cleaned notebooks restore frozen evidence and replay the stated checks. Optional training/re-evaluation code is retained and disabled by default. The report uses saved executed outputs, not newly trained models during document preparation. The source\_evidence\_sha256.csv ledger records the source files used for this report.\par
+\clearpage
+\phantomsection\label{page12}
+\pdfbookmark[0]{Appendix B. Price EDA and chart-label balance}{p12}
+{\Large\bfseries Appendix B. Price EDA and chart-label balance}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=6.55in,keepaspectratio]{figures/returns.png}\par\vspace{2pt}{\small\itshape Figure B1. Daily-return histograms for all 20 selected tickers (original executed notebook output).}\end{center}
+All 20 have positive excess kurtosis. The maximum is Target 28.726, and the minimum is Texas Instruments 4.525. Extreme daily changes are more common than a normal-return assumption suggests. The complete per-ticker numerical table is included in supporting\_results/part1/return\_history\_summary.csv.\par
+\clearpage
+\phantomsection\label{page13}
+\pdfbookmark[0]{Appendix B. Pattern frequency and direction balance}{p13}
+{\Large\bfseries Appendix B. Pattern frequency and direction balance}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=3.6in,keepaspectratio]{figures/pattern_frequency.png}\par\vspace{2pt}{\small\itshape Figure B2. Original 3,000-training-chart pattern counts; overlapping labels remain valid.}\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=3.65in,keepaspectratio]{figures/direction_balance.png}\par\vspace{2pt}{\small\itshape Figure B3. Share of next\_day\_up by ticker and year in the fixed chart dataset.}\end{center}
+\clearpage
+\phantomsection\label{page14}
+\pdfbookmark[0]{Appendix C. YOLO A/B/C training curves}{p14}
+{\Large\bfseries Appendix C. YOLO A/B/C training curves}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=5.7in,keepaspectratio]{figures/abc_curves.png}\par\vspace{2pt}{\small\itshape Figure C1. Original controlled A/B/C loss curves; each run completed 50 epochs.}\end{center}
+Runs share data, optimizer, schedule and seed; only augmentation changes. Randomized renderer styles exist before augmentation and are not counted as Run C’s augmentation. Validation chooses checkpoints and the original C winner; the test table evaluates those frozen checkpoints.\par
+\clearpage
+\phantomsection\label{page15}
+\pdfbookmark[0]{Appendix C. Selected detector and CNN curves}{p15}
+{\Large\bfseries Appendix C. Selected detector and CNN curves}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=3.6in,keepaspectratio]{figures/y1_curves.png}\par\vspace{2pt}{\small\itshape Figure C2. Y1 YOLOv8s recorded training/validation loss curves.}\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=3.6in,keepaspectratio]{figures/r4_curves.png}\par\vspace{2pt}{\small\itshape Figure C3. R4 recorded training curves; best validation loss at epoch 4, early stop after 10.}\end{center}
+\clearpage
+\phantomsection\label{page16}
+\pdfbookmark[0]{Appendix C. Y1 fixed-threshold confusion matrix}{p16}
+{\Large\bfseries Appendix C. Y1 fixed-threshold confusion matrix}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=6.55in,keepaspectratio]{figures/yolo_confusion.png}\par\vspace{2pt}{\small\itshape Figure C4. Y1 diagnostic confusion: confidence ≥0.25, matching IoU ≥0.50; same-class matches first; rows predicted, columns true.}\end{center}
+The original native matrix has 8,226 entries in its background column versus 4,399 true boxes. Native evaluation was called with conf=0.001, NMS IoU=0.70 and max\_det=300; the matrix’s internal cutoff was not separately serialized, so we do not infer it from the AP floor. The replacement graphic is regenerated from the existing fixed-0.25 diagnostic CSV: 4,399 true boxes, 4,880 retained predictions, 842 background-column entries and 10 off-diagonal assignments. Per-class totals and retained per-image counts match the saved diagnostics. False detections need not be bounded by the number of true boxes. Native AP and all model choices are unchanged.\par
+\clearpage
+\phantomsection\label{page17}
+\pdfbookmark[0]{Appendix C. CNN and baseline confusion matrices}{p17}
+{\Large\bfseries Appendix C. CNN and baseline confusion matrices}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=5.2in,keepaspectratio]{figures/cnn_confusion.png}\par\vspace{2pt}{\small\itshape Figure C5. Test/recent confusion matrices for the majority, five-return logistic baseline and R4.}\end{center}
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=1.35\hsize\raggedright\arraybackslash}X|>{\hsize=0.66\hsize\raggedright\arraybackslash}X|>{\hsize=0.99\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Model} & \textbf{Test accuracy} & \textbf{Whole-date 95\% CI}\\\hline
+Majority class & 49.07\% & 38.89\% to 58.70\%\\\hline
+Logistic: five returns & 49.81\% & 40.74\% to 58.33\%\\\hline
+ResNet18\_R4 & 55.00\% & 50.74\% to 59.26\%\\\hline
+\end{tabularx}}\par\vspace{2pt}
+All 540 images are grouped into 45 complete market dates for resampling. The R4 interval excludes 50\%, but its paired differences against each baseline include 0. These are different questions and both conclusions are retained.\par
+\clearpage
+\phantomsection\label{page18}
+\pdfbookmark[0]{Appendix C supplement. Original Run C per-class results}{p18}
+{\Large\bfseries Appendix C supplement. Original Run C per-class results}\par\vspace{4pt}
+\textbf{C is the best original A/B/C run by validation mAP@50–95 (0.83347).} Y1 is a separately labelled YOLOv8s exploratory extension (validation 0.83603). These original Run C native metrics are copied from selected\_run\_per\_class\_test.csv; no threshold or checkpoint was changed.\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=1.74\hsize\raggedright\arraybackslash}X|>{\hsize=0.66\hsize\raggedright\arraybackslash}X|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Class} & \textbf{Test boxes} & \textbf{Precision} & \textbf{Recall} & \textbf{AP50} & \textbf{AP50–95}\\\hline
+Doji & 1623 & 0.9353 & 0.9372 & 0.9810 & 0.9537\\\hline
+Hammer & 496 & 0.8713 & 0.7601 & 0.9052 & 0.8731\\\hline
+Shooting Star & 327 & 0.7673 & 0.7676 & 0.8725 & 0.8386\\\hline
+Marubozu & 496 & 0.7736 & 0.8407 & 0.8980 & 0.8426\\\hline
+Bullish Engulfing & 555 & 0.8767 & 0.9622 & 0.9776 & 0.9657\\\hline
+Bearish Engulfing & 662 & 0.9238 & 0.9547 & 0.9820 & 0.9646\\\hline
+Morning Star & 153 & 0.6697 & 0.5432 & 0.6542 & 0.6091\\\hline
+Evening Star & 87 & 0.5321 & 0.5883 & 0.6147 & 0.5625\\\hline
+\end{tabularx}}\par\vspace{2pt}
+Run C test mAP@50–95 remains 0.8262. Native per-class precision/recall use the original validator’s metric operating point and must not be equated with Figure C4’s fixed-confidence matching protocol. Original C curves, confusion, themes and examples remain in the preserved original-study package.\par
+\clearpage
+\phantomsection\label{page19}
+\pdfbookmark[0]{Appendix D. Annotated training charts 1–2}{p19}
+{\Large\bfseries Appendix D. Annotated training charts 1–2}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=3.75in,keepaspectratio]{figures/training_01.png}\par\vspace{2pt}{\small\itshape Figure D1. train\_ACGL\_20100224; automatic shape-rule boxes, never manually drawn.}\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=3.75in,keepaspectratio]{figures/training_02.png}\par\vspace{2pt}{\small\itshape Figure D2. train\_ACGL\_20111121; automatic shape-rule boxes, never manually drawn.}\end{center}
+\clearpage
+\phantomsection\label{page20}
+\pdfbookmark[0]{Appendix D. Annotated training charts 3–4}{p20}
+{\Large\bfseries Appendix D. Annotated training charts 3–4}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=3.75in,keepaspectratio]{figures/training_03.png}\par\vspace{2pt}{\small\itshape Figure D3. train\_ALL\_20100308; automatic shape-rule boxes, never manually drawn.}\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=3.75in,keepaspectratio]{figures/training_04.png}\par\vspace{2pt}{\small\itshape Figure D4. train\_ALL\_20160331; automatic shape-rule boxes, never manually drawn.}\end{center}
+\clearpage
+\phantomsection\label{page21}
+\pdfbookmark[0]{Appendix D. Annotated training charts 5–6}{p21}
+{\Large\bfseries Appendix D. Annotated training charts 5–6}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=3.75in,keepaspectratio]{figures/training_05.png}\par\vspace{2pt}{\small\itshape Figure D5. train\_FTNT\_20100305; automatic shape-rule boxes, never manually drawn.}\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=3.75in,keepaspectratio]{figures/training_06.png}\par\vspace{2pt}{\small\itshape Figure D6. train\_FTNT\_20140417; automatic shape-rule boxes, never manually drawn.}\end{center}
+\clearpage
+\phantomsection\label{page22}
+\pdfbookmark[0]{Appendix D. Annotated training charts 7–8}{p22}
+{\Large\bfseries Appendix D. Annotated training charts 7–8}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=3.75in,keepaspectratio]{figures/training_07.png}\par\vspace{2pt}{\small\itshape Figure D7. train\_JNJ\_20120530; automatic shape-rule boxes, never manually drawn.}\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=3.75in,keepaspectratio]{figures/training_08.png}\par\vspace{2pt}{\small\itshape Figure D8. train\_KO\_20140207; automatic shape-rule boxes, never manually drawn.}\end{center}
+\clearpage
+\phantomsection\label{page23}
+\pdfbookmark[0]{Appendix D. Annotated training charts 9–10}{p23}
+{\Large\bfseries Appendix D. Annotated training charts 9–10}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=3.75in,keepaspectratio]{figures/training_09.png}\par\vspace{2pt}{\small\itshape Figure D9. train\_TRMB\_20100301; automatic shape-rule boxes, never manually drawn.}\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=3.75in,keepaspectratio]{figures/training_10.png}\par\vspace{2pt}{\small\itshape Figure D10. train\_TXN\_20100304; automatic shape-rule boxes, never manually drawn.}\end{center}
+\clearpage
+\phantomsection\label{page24}
+\pdfbookmark[0]{Appendix E. Held-out detections 1–2}{p24}
+{\Large\bfseries Appendix E. Held-out detections 1–2}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=3.55in,keepaspectratio]{figures/detection_01.png}\par\vspace{2pt}{\small\itshape Figure E1. 01\_test\_KO\_20190416; left rule truth, right Y1 detections with confidence.}\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=3.55in,keepaspectratio]{figures/detection_02.png}\par\vspace{2pt}{\small\itshape Figure E2. 02\_test\_ALL\_20200424; left rule truth, right Y1 detections with confidence.}\end{center}
+\clearpage
+\phantomsection\label{page25}
+\pdfbookmark[0]{Appendix E. Held-out detections 3–4}{p25}
+{\Large\bfseries Appendix E. Held-out detections 3–4}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=3.55in,keepaspectratio]{figures/detection_03.png}\par\vspace{2pt}{\small\itshape Figure E3. 03\_test\_TXN\_20200325; left rule truth, right Y1 detections with confidence.}\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=3.55in,keepaspectratio]{figures/detection_04.png}\par\vspace{2pt}{\small\itshape Figure E4. 04\_test\_ALL\_20201111; left rule truth, right Y1 detections with confidence.}\end{center}
+\clearpage
+\phantomsection\label{page26}
+\pdfbookmark[0]{Appendix E. Held-out detections 5–6}{p26}
+{\Large\bfseries Appendix E. Held-out detections 5–6}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=3.55in,keepaspectratio]{figures/detection_05.png}\par\vspace{2pt}{\small\itshape Figure E5. 05\_test\_TRMB\_20191204; left rule truth, right Y1 detections with confidence.}\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=3.55in,keepaspectratio]{figures/detection_06.png}\par\vspace{2pt}{\small\itshape Figure E6. 06\_test\_ALL\_20200625; left rule truth, right Y1 detections with confidence.}\end{center}
+\clearpage
+\phantomsection\label{page27}
+\pdfbookmark[0]{Appendix E. Held-out detections 7–8}{p27}
+{\Large\bfseries Appendix E. Held-out detections 7–8}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=3.55in,keepaspectratio]{figures/detection_07.png}\par\vspace{2pt}{\small\itshape Figure E7. 07\_test\_LH\_20200408; left rule truth, right Y1 detections with confidence.}\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=3.55in,keepaspectratio]{figures/detection_08.png}\par\vspace{2pt}{\small\itshape Figure E8. 08\_test\_TGT\_20190904; left rule truth, right Y1 detections with confidence.}\end{center}
+\clearpage
+\phantomsection\label{page28}
+\pdfbookmark[0]{Appendix E. Held-out detections 9–10}{p28}
+{\Large\bfseries Appendix E. Held-out detections 9–10}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=3.55in,keepaspectratio]{figures/detection_09.png}\par\vspace{2pt}{\small\itshape Figure E9. 09\_test\_PM\_20200408; left rule truth, right Y1 detections with confidence.}\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=3.55in,keepaspectratio]{figures/detection_10.png}\par\vspace{2pt}{\small\itshape Figure E10. 10\_test\_TECH\_20200206; left rule truth, right Y1 detections with confidence.}\end{center}
+\clearpage
+\phantomsection\label{page29}
+\pdfbookmark[0]{Appendix F. Reviewed YOLO failure 1: KEY 2019-04-01}{p29}
+{\Large\bfseries Appendix F. Reviewed YOLO failure 1: KEY 2019-04-01}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=5.0in,keepaspectratio]{figures/failure_01.png}\par\vspace{2pt}{\small\itshape Figure F1. Original held-out failure card: rule truth and frozen Y1 predictions.}\end{center}
+\textbf{Observed:} A Morning Star overlaps a detection at IoU.88, but confidence .024 is below .25. Extra same-class-unmatched detections include multiple Marubozus.\par
+\textbf{Interpretation:} Low confidence on a three-candle pattern and crowded small shapes may contribute; confidence alone does not prove why the network erred.\par
+Matching uses confidence≥.25 and same-class IoU≥.50, with unique assignments. Native AP is evaluated separately. These cases were reviewed without changing labels, thresholds or model weights.\par
+\clearpage
+\phantomsection\label{page30}
+\pdfbookmark[0]{Appendix F. Reviewed YOLO failure 2: KEY 2019-06-18}{p30}
+{\Large\bfseries Appendix F. Reviewed YOLO failure 2: KEY 2019-06-18}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=5.0in,keepaspectratio]{figures/failure_02.png}\par\vspace{2pt}{\small\itshape Figure F2. Original held-out failure card: rule truth and frozen Y1 predictions.}\end{center}
+\textbf{Observed:} No Evening Star meets both cutoffs. A Doji (IoU.97, confidence .146) and Morning Star (IoU.95, confidence .203) are below display threshold.\par
+\textbf{Interpretation:} Multiple labels in a small area may make localization/class separation difficult. The evidence distinguishes low-confidence detections from a complete absence.\par
+Matching uses confidence≥.25 and same-class IoU≥.50, with unique assignments. Native AP is evaluated separately. These cases were reviewed without changing labels, thresholds or model weights.\par
+\clearpage
+\phantomsection\label{page31}
+\pdfbookmark[0]{Appendix F. Reviewed YOLO failure 3: ALL 2020-08-26}{p31}
+{\Large\bfseries Appendix F. Reviewed YOLO failure 3: ALL 2020-08-26}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=5.0in,keepaspectratio]{figures/failure_03.png}\par\vspace{2pt}{\small\itshape Figure F3. Original held-out failure card: rule truth and frozen Y1 predictions.}\end{center}
+\textbf{Observed:} An unmatched Bearish Engulfing overlaps an Evening Star label at IoU.58; Evening Star confidence is .021. Morning/Shooting Star overlaps are also below .25.\par
+\textbf{Interpretation:} Multi-candle shapes share candles; an overlapping wrong class is a plausible competing shape, but one valid co-label must not automatically be called a class error.\par
+Matching uses confidence≥.25 and same-class IoU≥.50, with unique assignments. Native AP is evaluated separately. These cases were reviewed without changing labels, thresholds or model weights.\par
+\clearpage
+\phantomsection\label{page32}
+\pdfbookmark[0]{Appendix F. Reviewed YOLO failure 4: TXN 2020-02-24}{p32}
+{\Large\bfseries Appendix F. Reviewed YOLO failure 4: TXN 2020-02-24}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=5.0in,keepaspectratio]{figures/failure_04.png}\par\vspace{2pt}{\small\itshape Figure F4. Original held-out failure card: rule truth and frozen Y1 predictions.}\end{center}
+\textbf{Observed:} A Hammer overlap has IoU.91 but confidence .134. An extra Hammer overlaps a label already assigned to a higher-confidence detection.\par
+\textbf{Interpretation:} This combines a low-confidence miss with duplicate prediction behavior; not every unmatched prediction is a wholly different object.\par
+Matching uses confidence≥.25 and same-class IoU≥.50, with unique assignments. Native AP is evaluated separately. These cases were reviewed without changing labels, thresholds or model weights.\par
+\clearpage
+\phantomsection\label{page33}
+\pdfbookmark[0]{Appendix F. Reviewed YOLO failure 5: TXN 2020-09-11}{p33}
+{\Large\bfseries Appendix F. Reviewed YOLO failure 5: TXN 2020-09-11}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=5.0in,keepaspectratio]{figures/failure_05.png}\par\vspace{2pt}{\small\itshape Figure F5. Original held-out failure card: rule truth and frozen Y1 predictions.}\end{center}
+\textbf{Observed:} A Shooting Star is missed where another valid overlapping pattern is detected. Two extra same-class-unmatched predictions remain.\par
+\textbf{Interpretation:} The detected valid co-label is correct; the error is missing the additional required label. Overlap handling may contribute, but no causal isolation was performed.\par
+Matching uses confidence≥.25 and same-class IoU≥.50, with unique assignments. Native AP is evaluated separately. These cases were reviewed without changing labels, thresholds or model weights.\par
+\clearpage
+\phantomsection\label{page34}
+\pdfbookmark[0]{Appendix G. Sentiment and headline EDA}{p34}
+{\Large\bfseries Appendix G. Sentiment and headline EDA}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=2.4in,keepaspectratio]{figures/sentiment_eda.png}\par\vspace{2pt}{\small\itshape Figure G1. Cleaned class distributions and training-only sentence lengths.}\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=3.0in,keepaspectratio]{figures/headline_eda.png}\par\vspace{2pt}{\small\itshape Figure G2. Calendar-aware yearly coverage and daily headline counts, including zero-news days.}\end{center}
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.96\hsize\raggedright\arraybackslash}X|>{\hsize=0.96\hsize\raggedright\arraybackslash}X|>{\hsize=1.08\hsize\raggedright\arraybackslash}X|>{\hsize=1.0\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Period} & \textbf{Usable market days} & \textbf{No-headline days} & \textbf{Mean count/day}\\\hline
+Train & 1,983 & 214 (10.79\%) & 2.73\\\hline
+Validation & 250 & 8 (3.20\%) & 3.28\\\hline
+Test & 504 & 7 (1.39\%) & 4.84\\\hline
+Recent & 292 & 6 (2.05\%) & 18.99\\\hline
+\end{tabularx}}\par\vspace{2pt}
+\vspace{3pt}{\bfseries G.1 Most frequent training words by sentiment}\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.36\hsize\raggedright\arraybackslash}X|>{\hsize=1.64\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Class} & \textbf{Five most frequent words (count)}\\\hline
+negative & the (4,611), to (3,876), in (2,929), of (2,926), a (2,303)\\\hline
+neutral & the (5,052), of (2,902), to (2,881), in (2,374), and (2,262)\\\hline
+positive & the (4,081), to (3,517), in (2,651), of (2,488), a (2,123)\\\hline
+\end{tabularx}}\par\vspace{2pt}
+Calendar EDA and usable model samples have different denominators: full 2010 has 252 trading days, while training samples start only after the full 30-day basket window. Headline counts must be aligned on the full calendar before lagging; lagging only the filtered split table would create boundary errors.\par
+\clearpage
+\phantomsection\label{page35}
+\pdfbookmark[0]{Appendix G. Sentiment learning and confusion}{p35}
+{\Large\bfseries Appendix G. Sentiment learning and confusion}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=3.5in,keepaspectratio]{figures/sentiment_curves.png}\par\vspace{2pt}{\small\itshape Figure G3. Original RNN/BiLSTM/Transformer training and validation curves.}\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=3.8in,keepaspectratio]{figures/sentiment_test.png}\par\vspace{2pt}{\small\itshape Figure G4. Test comparison and selected BiLSTM confusion; best model chosen using validation.}\end{center}
+\clearpage
+\phantomsection\label{page36}
+\pdfbookmark[0]{Appendix G supplement. Words, domain transfer and noisy labels}{p36}
+{\Large\bfseries Appendix G supplement. Words, domain transfer and noisy labels}\par\vspace{4pt}
+\vspace{3pt}{\bfseries G.2 Frequent training words after display-only stopword removal}\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.32\hsize\raggedright\arraybackslash}X|>{\hsize=1.68\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Class} & \textbf{Ten frequent words (counts)}\\\hline
+negative & not (409), new (370), china (349), eur (317), says (293), short (290), aap (288), year (286), world (279), company (271)\\\hline
+neutral & stock (602), company (521), new (478), marketscreener (349), results (343), business (291), group (288), eur (287), market (282), earnings (274)\\\hline
+positive & eur (490), new (444), stock (412), aap (372), year (352), user (351), company (309), not (300), today (298), market (295)\\\hline
+\end{tabularx}}\par\vspace{2pt}
+The original frequent-word table is retained in Appendix G. This extra display counts training texts only, keeps alphabetic tokens of at least two characters and removes the frozen display\_stopwords.json list. Negation terms no/not/nor/never/without are deliberately retained. Ties use alphabetical order. This is EDA only: the sentiment vocabulary, inputs, checkpoints and scores are unchanged.\par
+\vspace{3pt}{\bfseries G.3 Why tweet/news mixtures can affect daily features}\par
+Tweets may contain ticker shorthand, user markers, questions, promotion or conversational context, while market application texts are headlines. A model trained on that mixture may assign different probabilities to concise headlines. Daily averaging can dilute a few informative headlines or aggregate systematic sentiment mistakes; log-count and the no-news flag do not correct their polarity. These are possible transfer mechanisms, not measured causes of the market scores.\par
+\vspace{3pt}{\bfseries G.4 Context and label review}\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.96\hsize\raggedright\arraybackslash}X|>{\hsize=1.04\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Text / supplied label} & \textbf{What the review supports}\\\hline
+“not falling … next leg up” / positive & The negative prediction illustrates difficulty with full-phrase negation.\\\hline
+“never been less bullish” / negative & A positive prediction misses compositional polarity; “bullish” alone is insufficient.\\\hline
+“cuts 2800 jobs … restructuring” / positive & “Cut” depends on the affected target: adverse for workers, possibly viewed differently by investors.\\\hline
+“Moody’s downgrades … outsized losses” / positive & A questionable training label, not an adjudicated correction.\\\hline
+“Argentina has defaulted” / positive & Another training-label review candidate; missing context may matter.\\\hline
+“earnings beat expectations … industry’s moment” / negative & Favourable wording and the supplied negative label appear inconsistent.\\\hline
+\end{tabularx}}\par\vspace{2pt}
+Noisy or target-ambiguous labels can teach conflicting associations and penalize reasonable predictions. We have no measured noise rate or isolated estimate of its effect, so we do not claim that it explains a particular accuracy ceiling. No training/test label was revised after observing predictions.\par
+\clearpage
+\phantomsection\label{page37}
+\pdfbookmark[0]{Appendix H. Market AUC confidence intervals}{p37}
+{\Large\bfseries Appendix H. Market AUC confidence intervals}\par\vspace{4pt}
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.65\hsize\raggedright\arraybackslash}X|>{\hsize=1.4\hsize\raggedright\arraybackslash}X|>{\hsize=0.75\hsize\raggedright\arraybackslash}X|>{\hsize=1.4\hsize\raggedright\arraybackslash}X|>{\hsize=0.8\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Period} & \textbf{Model} & \textbf{AUC} & \textbf{95\% percentile CI} & \textbf{Valid draws}\\\hline
+test & majority & n/a & n/a & 0\\\hline
+test & price\_only & 0.5126 & [0.4628, 0.5652] & 2000\\\hline
+test & news\_only & 0.5279 & [0.4777, 0.5772] & 2000\\\hline
+test & chart\_only & 0.4742 & [0.4220, 0.5259] & 2000\\\hline
+test & fusion & 0.4845 & [0.4323, 0.5361] & 2000\\\hline
+test & news\_only\_lag1 & 0.5330 & [0.4815, 0.5851] & 2000\\\hline
+recent & majority & n/a & n/a & 0\\\hline
+recent & price\_only & 0.5333 & [0.4664, 0.6026] & 2000\\\hline
+recent & news\_only & 0.4798 & [0.4139, 0.5451] & 2000\\\hline
+recent & chart\_only & 0.5059 & [0.4379, 0.5732] & 2000\\\hline
+recent & fusion & 0.5071 & [0.4392, 0.5748] & 2000\\\hline
+recent & news\_only\_lag1 & 0.5000 & [0.4353, 0.5690] & 2000\\\hline
+\end{tabularx}}\par\vspace{2pt}
+All nonmajority rows have 2,000 valid AUC draws. The majority reference has no defined AUC under the assignment convention. AUC intervals include.5 for each learned market model in both periods. Accuracy/F1 intervals are identical across models because every hard prediction is up; their values are on Section 8 and in market\_results.csv.\par
+\vspace{3pt}{\bfseries H.1 Paired AUC differences versus price-only}\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.56\hsize\raggedright\arraybackslash}X|>{\hsize=1.36\hsize\raggedright\arraybackslash}X|>{\hsize=0.72\hsize\raggedright\arraybackslash}X|>{\hsize=1.36\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Period} & \textbf{Model minus price} & \textbf{Difference} & \textbf{Paired 95\% CI}\\\hline
+test & price\_only & +0.0000 & [+0.0000, +0.0000]\\\hline
+test & news\_only & +0.0153 & [-0.0595, +0.0862]\\\hline
+test & chart\_only & -0.0384 & [-0.1124, +0.0394]\\\hline
+test & fusion & -0.0281 & [-0.1024, +0.0503]\\\hline
+test & news\_only\_lag1 & +0.0204 & [-0.0562, +0.0951]\\\hline
+recent & price\_only & +0.0000 & [+0.0000, +0.0000]\\\hline
+recent & news\_only & -0.0534 & [-0.1401, +0.0398]\\\hline
+recent & chart\_only & -0.0274 & [-0.1260, +0.0717]\\\hline
+recent & fusion & -0.0261 & [-0.1220, +0.0680]\\\hline
+recent & news\_only\_lag1 & -0.0333 & [-0.1291, +0.0635]\\\hline
+\end{tabularx}}\par\vspace{2pt}
+Every nonzero AUC-comparison interval includes 0. AUC differences involving the majority reference are n/a; all accuracy/F1 comparisons versus price and majority equal 0 with interval[0, 0]. Complete 72-row comparison output is retained in paired\_differences.csv, including self-comparisons.\par
+\clearpage
+\phantomsection\label{page38}
+\pdfbookmark[0]{Appendix H. Timing-rule comparison and confusion matrices}{p38}
+{\Large\bfseries Appendix H. Timing-rule comparison and confusion matrices}\par\vspace{4pt}
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.6\hsize\raggedright\arraybackslash}X|>{\hsize=1.32\hsize\raggedright\arraybackslash}X|>{\hsize=1.08\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Period} & \textbf{Main news minus lagged news AUC} & \textbf{Paired 95\% CI}\\\hline
+test & -0.0051 & [-0.0804, +0.0703]\\\hline
+recent & -0.0202 & [-0.1178, +0.0760]\\\hline
+\end{tabularx}}\par\vspace{2pt}
+\begin{center}\includegraphics[width=\linewidth,height=3.55in,keepaspectratio]{figures/market_test_confusion.png}\par\vspace{2pt}{\small\itshape Figure H1. Test confusion matrices; all models choose up at threshold.5.}\end{center}
+\begin{center}\includegraphics[width=\linewidth,height=3.55in,keepaspectratio]{figures/market_recent_confusion.png}\par\vspace{2pt}{\small\itshape Figure H2. Recent confusion matrices, with unchanged frozen classifiers.}\end{center}
+\clearpage
+\phantomsection\label{page39}
+\pdfbookmark[0]{Appendix I.1 Chart drawing and YOLO demo reference}{p39}
+{\Large\bfseries Appendix I.1 Chart drawing and YOLO demo reference}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=1.1in,keepaspectratio]{figures/drawing.png}\par\vspace{2pt}{\small\itshape Figure 1. Chart drawing and automatic labeling; targets remain separate from image pixels.}\end{center}
+Each image covers 30 trading days through t. The eight shape-only rules label every complete valid 1–3-candle pattern, including overlaps. The near-zero-range cutoff is max(1e-8, 1e-6×|close|). Target=1 only for close(t+1)>close(t); ties=0.\par
+\begin{center}\includegraphics[width=\linewidth,height=1.25in,keepaspectratio]{figures/yolo.png}\par\vspace{2pt}{\small\itshape Figure I1. Detector flow; A/B/C use v8n, Y1 uses v8s as a later extension.}\end{center}
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.64\hsize\raggedright\arraybackslash}X|>{\hsize=1.36\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Training control} & \textbf{Recorded value}\\\hline
+Dataset & 3,000 train; 540 validation/test/recent each; 8 classes; requested 640 pixels\\\hline
+Initialization & YAML random weights; pretrained=False; AMP=False\\\hline
+Optimizer / schedule & SGD lr 0 .01; lrf .01; momentum .937; weight decay .0005; warmup 3\\\hline
+Epochs / batch / device & 50 /16 /Tesla T4; seed 42; best validation AP50–95 selects checkpoint\\\hline
+Original best / extension & C: epoch 37, val 0.83347. Y1: epoch 42, val 0.83603.\\\hline
+Native AP vs cards & Native evaluation conf floor.001; diagnostic confidence.25 and IoU.50.\\\hline
+\end{tabularx}}\par\vspace{2pt}
+\textbf{Demo distinction:} detection AP measures agreement with rule boxes, not prediction of tomorrow’s price. Flips can reverse time/price meaning; rotation, shear and mosaic distort plausible charts. Shift/scale preserve ordering only while the relevant candles remain visible. No single-transform causal effect was isolated.\par
+\clearpage
+\phantomsection\label{page40}
+\pdfbookmark[0]{Appendix I.2 CNN and uncertainty demo reference}{p40}
+{\Large\bfseries Appendix I.2 CNN and uncertainty demo reference}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=2.5in,keepaspectratio]{figures/cnn_demo.png}\par\vspace{2pt}{\small\itshape Figure I2. Frozen R4 architecture, optimization boundary and transferable 512-dimensional features.}\end{center}
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.62\hsize\raggedright\arraybackslash}X|>{\hsize=1.38\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Question} & \textbf{Recorded answer}\\\hline
+Which weights can train? & Layer 4 and binary head; all BN running statistics remain frozen.\\\hline
+Preprocessing & Whole RGB resize 224; /255; mean(.485, .456, .406), std(.229, .224, .225).\\\hline
+Why stop before 20? & Maximum 20; validation-loss patience 6/min\_delta.0001; 10 epochs completed; best 4.\\\hline
+Learning-rate schedule & ReduceLROnPlateau factor.5, patience 1, threshold.0001; AdamW weight decay.0001.\\\hline
+What is the test result? & 55.00\% accuracy; F1-up 0.4841; AUC 0.5470; TN 183/FP 92/FN 151/TP 114.\\\hline
+Better than chance/baselines? & Date-bootstrap accuracy CI 50.74–59.26\% excludes 50\%; both paired baseline-difference intervals include 0.\\\hline
+Effective test support & 540 images on 45 shared dates; 2,000 whole-date bootstrap draws.\\\hline
+What transfers? & 3,745×512 float32 pooled features; light/grid-off/volume-on/within-window-MA10-on basket charts.\\\hline
+\end{tabularx}}\par\vspace{2pt}
+R4 was chosen by validation BCE, not by its test accuracy. Expanding training to 6,000 windows also increases optimizer updates, so it is not an equal-compute comparison. Neither confidence intervals nor theme subsets prove why a particular prediction failed.\par
+\clearpage
+\phantomsection\label{page41}
+\pdfbookmark[0]{Appendix I.3 Sentiment model demo reference}{p41}
+{\Large\bfseries Appendix I.3 Sentiment model demo reference}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=3.55in,keepaspectratio]{figures/text_models_demo.png}\par\vspace{2pt}{\small\itshape Figure I3. Full text-model dimensions and training/selection settings; no pretrained text Transformer.}\end{center}
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=1.0\hsize\raggedright\arraybackslash}X|>{\hsize=1.2\hsize\raggedright\arraybackslash}X|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|>{\hsize=1.0\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Model} & \textbf{Best / completed epochs} & \textbf{Test accuracy} & \textbf{Test macro-F1} & \textbf{Parameters}\\\hline
+Majority & n/a & 33.42\% & 0.1670 & 0\\\hline
+RNN & 9 / 12 & 63.31\% & 0.6181 & 2,141,571\\\hline
+BiLSTM & 5 / 8 & 68.27\% & 0.6772 & 2,768,387\\\hline
+Transformer & 12 / 15 & 67.67\% & 0.6727 & 2,385,795\\\hline
+\end{tabularx}}\par\vspace{2pt}
+The validation-best checkpoint is restored separately for each architecture; validation macro-F1 chooses between models. BiLSTM’s bidirectional states use the entire supplied sentence, not future market-day headlines. The Transformer has learned positions and masks padding; mean pooling excludes padding. Cross-entropy trains 3 logits; softmax produces probabilities at inference.\par
+\textbf{Three one-factor conclusions:} hidden 64 did not outperform 128; dropout.5 did not outperform.3; lr.0003 did not outperform.001 in these trials. Retain the original BiLSTM. A worse last epoch does not invalidate the earlier validation-best checkpoint, and these single-seed results do not prove that every larger or longer experiment would fail.\par
+\clearpage
+\phantomsection\label{page42}
+\pdfbookmark[0]{Appendix I.4 Fusion features and information timing}{p42}
+{\Large\bfseries Appendix I.4 Fusion features and information timing}\par\vspace{4pt}
+\begin{center}\includegraphics[width=\linewidth,height=3.15in,keepaspectratio]{figures/fusion_demo.png}\par\vspace{2pt}{\small\itshape Figure I4. Parallel branches join below preprocessing; the news path stays outside the PCA box.}\end{center}
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.54\hsize\raggedright\arraybackslash}X|>{\hsize=1.46\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{News feature} & \textbf{Why it is included}\\\hline
+Mean P(negative) & Summarizes the day’s model-assigned negative probability, without asserting that price must fall.\\\hline
+Mean P(neutral) & Retains the estimated nonpolar share; neutral wording differs from missing news.\\\hline
+Mean P(positive) & Summarizes positive probability; together the three means describe the daily mixture.\\\hline
+log(1+headline count) & Represents coverage/intensity while compressing the long count tail.\\\hline
+No-headline flag & Marks missing-news dates and identifies the neutral-placeholder vector.\\\hline
+\end{tabularx}}\par\vspace{2pt}
+No news: [negative, neutral, positive, logcount, flag]=[0, 1, 0, 0, 1]. The three mean probabilities sum to one; they are an interpretable mixture, not independent observations. Main dated-t news assumes availability by close t; the safer model uses the previous basket trading day. The file has no intraday time, so this assumption cannot be verified.\par
+Only 2010–2017 fits preprocessing/PCA/classifiers; 2018 selects C. Chart:512→scaled PCA32→component scale. Fusion concatenates 32 chart and 5 scaled news values. Every model selects C=.0001. Test/recent decisions all remain up; fusion provides no demonstrated accuracy/F1 improvement.\par
+\clearpage
+\phantomsection\label{page43}
+\pdfbookmark[0]{Appendix J.1 Exact price audit and training-label support}{p43}
+{\Large\bfseries Appendix J.1 Exact price audit and training-label support}\par\vspace{4pt}
+The selected 20 tickers have 0 missing calendar dates, 0 invalid/nonpositive volume rows, 0 invalid high/low rows and 0 nonpositive prices. Adjacent identical OHLC rows=0 (maximum run 1). All have 3,773 one-day returns across 3,774 trading dates. Nineteen moves of at least 20\% were reviewed; none was removed solely for return size.\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.75\hsize\raggedright\arraybackslash}X|>{\hsize=1.05\hsize\raggedright\arraybackslash}X|>{\hsize=1.2\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Ticker} & \textbf{Excess kurtosis} & \textbf{Largest |daily change| \%}\\\hline
+ACGL & 16.047 & 16.875\\\hline
+ALL & 9.552 & 14.089\\\hline
+BRK-B & 9.792 & 11.610\\\hline
+CRM & 11.056 & 26.045\\\hline
+DLTR & 21.522 & 22.156\\\hline
+FTNT & 14.146 & 25.300\\\hline
+INCY & 11.728 & 33.481\\\hline
+JNJ & 9.052 & 10.038\\\hline
+KEY & 14.155 & 27.331\\\hline
+KO & 8.878 & 9.672\\\hline
+LH & 17.034 & 19.276\\\hline
+MDLZ & 8.495 & 11.430\\\hline
+PGR & 7.775 & 13.118\\\hline
+PM & 13.944 & 15.576\\\hline
+SWKS & 5.637 & 18.959\\\hline
+TECH & 6.001 & 16.216\\\hline
+TGT & 28.726 & 24.930\\\hline
+TRMB & 13.752 & 21.398\\\hline
+TXN & 4.525 & 13.529\\\hline
+VTRS & 15.026 & 24.278\\\hline
+\end{tabularx}}\par\vspace{2pt}
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=1.29\hsize\raggedright\arraybackslash}X|>{\hsize=0.72\hsize\raggedright\arraybackslash}X|>{\hsize=0.99\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{ID / pattern} & \textbf{Training boxes} & \textbf{Training images containing pattern}\\\hline
+0: Doji & 10040 & 2907\\\hline
+1: Hammer & 2828 & 1833\\\hline
+2: Shooting Star & 1917 & 1409\\\hline
+3: Marubozu & 3093 & 1879\\\hline
+4: Bullish Engulfing & 3453 & 2102\\\hline
+5: Bearish Engulfing & 3344 & 2062\\\hline
+6: Morning Star & 764 & 690\\\hline
+7: Evening Star & 709 & 658\\\hline
+\end{tabularx}}\par\vspace{2pt}
+Counts describe the original 3,000 training charts, not R4’s expanded 6,000-chart classifier dataset. A candle may carry multiple valid pattern labels. Strict multi-candle conditions reduce observed frequency; this is a rule-based explanation, not a measured causal decomposition.\par
+\clearpage
+\phantomsection\label{page44}
+\pdfbookmark[0]{Appendix J.2 Fit, validation, theme and resource checks}{p44}
+{\Large\bfseries Appendix J.2 Fit, validation, theme and resource checks}\par\vspace{4pt}
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=1.54\hsize\raggedright\arraybackslash}X|>{\hsize=0.84\hsize\raggedright\arraybackslash}X|>{\hsize=0.84\hsize\raggedright\arraybackslash}X|>{\hsize=0.84\hsize\raggedright\arraybackslash}X|>{\hsize=0.84\hsize\raggedright\arraybackslash}X|>{\hsize=1.05\hsize\raggedright\arraybackslash}X|>{\hsize=1.05\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Market model} & \textbf{Train acc.} & \textbf{Val acc.} & \textbf{Train AUC} & \textbf{Val AUC} & \textbf{Train loss} & \textbf{Val loss}\\\hline
+majority & 0.5366 & 0.5400 & n/a & n/a & 0.690471 & 0.689968\\\hline
+price\_only & 0.5366 & 0.5400 & 0.5237 & 0.4562 & 0.690346 & 0.690047\\\hline
+news\_only & 0.5366 & 0.5400 & 0.5167 & 0.4986 & 0.690394 & 0.690069\\\hline
+chart\_only & 0.5366 & 0.5400 & 0.5778 & 0.5076 & 0.689760 & 0.689940\\\hline
+fusion & 0.5366 & 0.5400 & 0.5738 & 0.4877 & 0.689685 & 0.690041\\\hline
+news\_only\_lag1 & 0.5366 & 0.5400 & 0.5255 & 0.4899 & 0.690426 & 0.690002\\\hline
+\end{tabularx}}\par\vspace{2pt}
+Training uses 1,983 dates; validation 250. Every training hard prediction is up (accuracy 0.536561, F1-up 0.698392), and every validation hard prediction is up (accuracy 0.54, F1-up 0.701299). Values are computed by prediction only from the saved bundles/features, with no fit or selection. A scikit-learn 1.8.0/NumPy 2.3.5 replay reproduced the original validation probabilities within 1e-10; this does not replace a clean notebook run in the pinned environment.\par
+Chart/fusion training AUC exceeds validation AUC, supporting a descriptive ranking generalization gap. The nearly identical accuracy/loss and all-up decisions give no evidence of a large training-accuracy advantage. Strong regularization and weak transferable signal are possible explanations, not proven causes. Training-year encoder familiarity remains a concern.\par
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|>{\hsize=1.32\hsize\raggedright\arraybackslash}X|>{\hsize=0.72\hsize\raggedright\arraybackslash}X|>{\hsize=1.02\hsize\raggedright\arraybackslash}X|>{\hsize=1.02\hsize\raggedright\arraybackslash}X|>{\hsize=1.02\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{R4 split} & \textbf{Theme} & \textbf{Images} & \textbf{Accuracy} & \textbf{F1-up} & \textbf{AUC}\\\hline
+test & blue-white & 180 & 57.78\% & 0.5309 & 0.5674\\\hline
+test & dark & 180 & 55.56\% & 0.4805 & 0.5423\\\hline
+test & light & 180 & 51.67\% & 0.4387 & 0.5312\\\hline
+recent & blue-white & 180 & 45.00\% & 0.4530 & 0.4713\\\hline
+recent & dark & 180 & 51.11\% & 0.3973 & 0.5014\\\hline
+recent & light & 180 & 58.89\% & 0.5889 & 0.5742\\\hline
+\end{tabularx}}\par\vspace{2pt}
+{\fontsize{9.2}{10.5}\selectfont\begin{tabularx}{\linewidth}{|>{\hsize=1.12\hsize\raggedright\arraybackslash}X|>{\hsize=0.72\hsize\raggedright\arraybackslash}X|>{\hsize=0.68\hsize\raggedright\arraybackslash}X|>{\hsize=1.48\hsize\raggedright\arraybackslash}X|}\hline\rowcolor[gray]{0.94}
+\textbf{Part 1 predictor} & \textbf{Mean ms / item} & \textbf{File MB} & \textbf{Scope}\\\hline
+Majority class & 0.000215 & 0.000113 & CPU; feature construction excluded\\\hline
+Logistic: five returns & 1.284725 & 0.001825 & CPU; feature construction excluded\\\hline
+ResNet18\_R4 & 7.514130 & 44.785291 & T4; predecoded RGB→resize/normalize/transfer/forward/output\\\hline
+\end{tabularx}}\par\vspace{2pt}
+Themes are different subsets, 180 images each. R4’s highest-accuracy theme changes from blue-white in test to light in recent. Y1 overall AP50 rises from 0.8496(test) to 0.8710(recent), while R4 direction accuracy falls 55.00\%→51.67\%. Theme, labels and time-period changes are confounded; neither comparison isolates a cause.\par
+\clearpage
+\phantomsection\label{page45}
+\pdfbookmark[0]{Appendix K. Contributions and reproducibility}{p45}
+{\Large\bfseries Appendix K. Contributions and reproducibility}\par\vspace{4pt}
+\vspace{3pt}{\bfseries Contributions}\par
+Zara Noor Qazi mainly worked on Part 1, and Hareem Zia reviewed and verified it. Hareem Zia mainly worked on Part 2, and Zara Noor Qazi reviewed and verified it. Both members contributed to both parts.\par
+\vspace{3pt}{\bfseries Reproduction mode}\par
+The notebooks restore saved datasets, model checkpoints and recorded results by default. Optional training and refitting switches are disabled for the saved-result demonstration. The original training and evaluation implementations are retained, together with their recorded settings.\par
+Reproduction uses the pinned dependencies and the corresponding raw data, prepared chart datasets, saved features and model artifacts. Model comparisons use the recorded validation selection rules; the held-out evaluation history and its limitations are described in the discussion.\par
+\end{document}

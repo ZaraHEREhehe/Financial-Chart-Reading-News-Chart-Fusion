@@ -1,0 +1,497 @@
+<PARSED TEXT FOR PAGE: 1 / 11>
+        Deep Learning for Perception (CS 4045) – Fall 2026
+                        Semester Project
+                                   Course Instructor: Dr. Ahmad Raza Shahid
+
+                              Project Part 1: Reading Candlestick Charts
+                 Project Part 2: Financial News Sentiment and Next Day Direction
+
+ Course: Deep Learning for Perception (CS 4045)         Due Date: As announced on Google Classroom
+ Total Points: 200                                      Group Size: Max 2 students
+ Format: Jupyter/Colab notebooks                        Report: LaTeX PDF
+
+
+Project Overview
+This project has two parts. In Part 1, you teach a computer to read candlestick charts. In Part 2, you teach
+it to read financial news. Finally, you fuse the two and test whether they help to predict if the market closes
+higher or lower on the next day.
+Predicting the next day is hard. An accuracy only a few points above the share of up days (about 52 to 57%)
+is a normal result. Marks depend on how you set up and test your work and how well you explain it, not
+only on accuracy. This is a course exercise and not financial advice.
+
+
+PROJECT PART 1: Reading Candlestick Charts (100 Points)
+Part 1 Overview
+A candlestick chart is a picture made from numbers (open, high, low, close). You will draw the charts
+yourself from daily price data, so you can also produce the labels with code. Then train two models:
+YOLOv8 to find candle patterns, and a CNN to predict the next day’s direction.
+
+Task 1: Data and EDA (20 points)
+1.1 Data
+ • Prices: Kaggle dataset “S&P 500 Stocks: 25 Years of Data (Updated Daily)”. The file sp500_stocks.csv
+   has date, open, high, low, close, volume and symbol. The file sp500_companies.csv gives the company
+   name, the sector (11 GICS sectors) and the date the company was added to the index. The dataset
+   is updated daily, so every group must use the files shared on Google Classroom, which are one fixed
+   version. It contains only companies that are in the S&P 500 today. Most companies appear only from
+   the date they were publicly traded, but a few have long runs of placeholder rows with a constant price
+   and zero volume before their real listing (for example SW, FERG and AMCR).
+ • Use data from January 2010 onward. The prices in this file are already adjusted for stock splits and
+   dividends (for example, Apple shows no jump at its 2020 split), so they differ slightly from the quotes
+   you see on a finance website. Check the tickers you chose for sudden jumps. Large one day crashes can
+   also be real (for example oil stocks in March 2020), so compare a jump with the volume and with known
+   events before you call it an error.
+ • Pick 20 tickers (the short code of a company on the stock exchange, for example AAPL for Apple)
+   from at least 4 sectors (a sector is a group of similar businesses, for example Technology, Finance or
+   Energy). Every ticker must have prices for the whole period from January 2010 to the end of 2024, so
+
+                                                    Page 1
+<PARSED TEXT FOR PAGE: 2 / 11>
+   do not choose companies that went public later, and do not choose a ticker that has placeholder rows,
+   zero-volume days or days with high equal to low in this period. Put 12 tickers in Set A (used to train the
+   Part 1 models) and 8 in Set B (kept aside for Part 2). List all tickers in the report.
+ • Market basket: a basket is a small group of stocks treated as one. The price file does not contain a
+   market index (such as the S&P 500 index), so build your own series that represents the market: first
+   divide the open, high, low and close of each Set B ticker by its own close on the first trading day of 2010
+   and multiply by 100, so that no single expensive stock dominates. Then, for each day, take the average
+   of these rebased values over the 8 tickers, and the sum of their volumes. This is only an approximation
+   of a real index, which is fine for this project. Draw its charts like those of a single ticker. Part 2 uses this
+   basket.
+ • Draw 640 x 640 images. Each image shows a window of 30 consecutive trading days of one ticker
+   (about six weeks). Windows may overlap. The charts for Tasks 2 and 3 come from Set A only; Set
+   B is used only through the basket. Change the style at random for every image: theme (light, dark or
+   blue-white), grid on or off, volume panel on or off (a small bar chart under the price chart that shows how
+   many shares were traded each day), 10-day moving average on or off (a line showing the average close
+   of the last 10 days). You need at least 3,000 training images and at least 500 images each for validation,
+   test and recent. For validation, test and recent, use the same window end dates for all 12 tickers (for
+   example one window ending every 4 trading days, with at least 45 dates in each set), so that each date
+   has one image per ticker. Neighboring windows then overlap a lot, so the effective number of test cases
+   is smaller than the number of images. Training windows can be chosen at random.
+
+  Note: You may use matplotlib or mplfinance. To draw a bounding box you need the pixel position of
+  each candle. In matplotlib you can get it from ax.transData.
+
+1.2 Labels
+ • Pattern classes (exactly 8): Doji, Hammer, Shooting Star, Marubozu, Bullish Engulfing, Bearish En-
+   gulfing, Morning Star, Evening Star. These are standard candlestick patterns known from technical
+   analysis. Each one is a typical shape of 1 to 3 candles.
+ • Write one rule for each pattern using open, high, low and close. For example, a Doji can be a candle
+   whose body is at most 10% of its high-low range. A rule may use only the shape of the candles, or
+   also the trend before them (for example a Hammer after a fall); any trend must be computed only from
+   candles inside the same 30-day window. State the rule for each pattern and all its thresholds in the report.
+ • Every pattern whose candles are all within the 30-day window gets a box. Boxes of different patterns
+   may overlap, and one candle may belong to more than one pattern.
+ • The box of a pattern covers the 1 to 3 candles that form it, from the lowest low to the highest high.
+   Compute the box automatically from the position of the candles in your drawing code. Do not mark
+   boxes manually.
+ • Decide how to treat days with almost no range, and write your decision down.
+ • Trend label: next_day_up = 1 if the close of the first trading day after the window is higher than the
+   close of the last day in the window, otherwise 0.
+
+1.3 Required EDA
+1. Load the data. Report missing trading days (compared with the dates that most tickers share) and strange
+   values (zero volume, constant prices, sudden price jumps).
+2. Plot the histogram of daily returns for each ticker. Report the kurtosis (it measures how often extreme
+   days occur) and state in one or two sentences what it tells you.
+3. Plot how often each of the 8 patterns occurs in your training images, and explain the imbalance.
+
+
+                                                     Page 2
+<PARSED TEXT FOR PAGE: 3 / 11>
+4. Show at least 10 charts with the pattern boxes drawn over them.
+5. Plot the share of next_day_up = 1 by ticker and by year.
+6. Split the data by time: train 2010 to 2017, validation 2018, test 2019 to 2020. Keep a further set from
+   2023 to the end of 2024 (called recent) for the final check only. Part 2 uses a shorter recent window
+   (2023 to 4 March 2024) because the news file ends on that date. The years 2021 and 2022 are not used.
+   A window and the day after it must lie completely inside one period. In two or three sentences, explain
+   why a random split would be wrong here.
+7. The price file contains only companies that are in the S&P 500 today. Explain in a short paragraph what
+   survivorship bias is and how it can make results look better than they are.
+
+Task 2: Pattern Detection with YOLOv8 (45 points)
+Train YOLOv8n or YOLOv8s on your 8 classes. Train from scratch: build the model from its configuration
+file (the .yaml file), not from a .pt file. Pretrained weights are not allowed for training. If Ultralytics
+downloads a small checkpoint for its automatic mixed precision check, that is allowed as long as it is not
+used for training (or set amp=False). In the grading, 15 points are for the augmentation analysis (2.1) and
+30 points for detection (2.2 and 2.3).
+
+2.1 Augmentation
+Train three versions and compare them in one table:
+
+ • Run A: no augmentation. Set every augmentation setting to zero. Ultralytics also applies a few light
+   Albumentations transforms (blur, CLAHE, grayscale) when the albumentations package is installed;
+   switch them off or report that they were active.
+ • Run B: standard augmentation: horizontal flip (p = 0.5), vertical flip (p = 0.2), mosaic, rotation and
+   shear, color jitter.
+ • Run C: an augmentation set of your own choice that suits charts (for example brightness and contrast,
+   small scale and shift, JPEG compression, noise). Ultralytics has no built-in JPEG or noise augmentation,
+   so create augmented copies of the training images yourself or use Albumentations.
+
+For each augmentation in Run B, say whether it keeps the meaning of a chart. The random theme, grid,
+volume panel and moving average of Task 1.1 are part of the data and do not count as augmentation. With
+one run per setting, a small difference in mAP can be noise, so marks are given for your reasoning and
+comparison, not for which run wins.
+
+2.2 Training settings
+Choose the training settings yourself and write all of them in the report. Use the same settings for Runs A,
+B and C, so that only the augmentation changes. State the GPU you used and the training time of each run.
+
+2.3 Evaluation
+Report precision and recall (mean), mAP@50 and mAP@50-95 on the test split for all three runs in the
+table of 2.1, and show the loss curves of all three. For the best run (the run with the highest validation
+mAP@50-95) also report precision and recall per class together with the number of test boxes of each class
+(rare classes such as Morning Star may have very few), the confusion matrix, at least 10 test images with
+detections and confidence scores, mAP@50 separately for each of the three themes and on the recent set,
+and the inference time per image (ms).
+Robustness check: change the test images in a way the model did not see in training, for example resize
+to 480 x 480 and save as low-quality JPEG, or draw test charts in a fourth theme that does not appear in
+
+
+                                                  Page 3
+<PARSED TEXT FOR PAGE: 4 / 11>
+training. Report how much mAP@50 drops.
+
+Task 3: Next Day Trend with a CNN (25 points)
+The input is a 30-day chart image. The output is the probability that the next close is higher than today’s
+close.
+
+ • Build your own CNN, or use ResNet18 (ImageNet weights are allowed).
+ • Compare with two baselines: always predict the most common class, and logistic regression on the last
+   5 daily returns of the same ticker.
+ • On the test split report accuracy, F1 (for the class up) and ROC-AUC, and show the confusion matrix.
+   ROC-AUC is not defined for a constant predictor, so write n/a for the majority-class baseline. Report the
+   same metrics on the recent set, the inference time per image (ms) and the size of the model file (MB).
+ • Give a 95% confidence interval for the test accuracy and say clearly whether it differs from 50%. Use
+   bootstrap resampling of whole trading dates (at least 1,000 resamples) and keep all images of a resampled
+   date together (group the images by the date of the last day of the window), because the 12 tickers share
+   the same market days. Also report the number of distinct test days. Compare the CNN with the majority-
+   class baseline (the more common direction in the training years; the share of up days can be well above
+   50% in a given period) and with the logistic regression baseline by bootstrapping the accuracy difference
+   on the same test dates.
+ • For every trading day from the first day that has a full 30-day window in 2010 up to the end of 2024,
+   draw the chart of the market basket (the 30 days ending on that day, always in the same style; choose
+   one style and state it) and give it to your trained CNN. Take the list of numbers from the layer just before
+   the final answer (for example 128 numbers; state the size). This list is a short summary of the chart and
+   is called an embedding. Save it together with the date, using the file names chart_embeddings.npy and
+   embedding_index.csv.
+
+  Note: Train this CNN only on Set A, with dates up to 2017, and validate on 2018. Never train on Set B
+  or on the basket. Part 2 needs charts that the CNN has not seen.
+
+Task 4: Discussion (10 points)
+1. Which standard augmentations damaged the meaning of charts? Use Runs B and C to support your
+   answer.
+2. Is the CNN better than chance and better than the majority-class baseline on the test period? Use your
+   confidence interval, and remember that overlapping windows make the effective test size smaller than
+   the number of images.
+3. How do the results change between the three themes (light, dark, blue-white), and between the test set
+   and the recent set?
+4. Show and explain at least 5 failure cases of YOLO. What caused them?
+5. How could this system run on a phone to read chart screenshots? Comment on speed and model size.
+
+
+
+
+                                                   Page 4
+<PARSED TEXT FOR PAGE: 5 / 11>
+Part 1: Grading
+ Component                         Points    What we check
+ Data and EDA                      20        Chart drawing, pattern rules, return plots, time split, sample
+                                             images
+ Augmentation analysis             15        Runs A, B and C compared, reasons for chart-safe choices
+ YOLOv8 detection                  30        Settings, curves, per-class metrics, robustness check, outputs
+ Trend CNN                         25        Baselines, confidence interval, saved embeddings
+ Discussion                        10        Failure cases, augmentation reasoning, deployment, clear
+                                             report and diagrams
+ Total                             100
+
+
+Part 1: Deliverables
+1. Notebook: part1_vision.ipynb with the code for drawing charts, EDA, YOLO, the CNN and all evalua-
+   tion. Every cell must run from top to bottom without errors.
+2. Checkpoints: YOLO weights (.pt) and the CNN checkpoint.
+3. Result files: detection_results.csv and trend_results.csv.
+4. Embeddings: chart_embeddings.npy and embedding_index.csv (market basket).
+5. README section for Part 1: setup, and how to run each cell.
+
+
+
+
+                                              Page 5
+<PARSED TEXT FOR PAGE: 6 / 11>
+PROJECT PART 2: Financial News Sentiment and Next-Day Direc-
+tion (100 Points)
+Part 2 Overview
+Financial text uses words in a special way, and the meaning depends on the whole sentence. For example,
+“The company cut its dividend” is bad news, but “The company cut its debt” is good news. Numbers matter
+too: “Profit rose 5%” is good news, but “Profit rose 5%, less than expected” is bad news. In this part you
+build text models, compare them, and then test whether news and charts help to predict the next day.
+You will compare a simple RNN, a BiLSTM and a Transformer on financial sentiment (is a sentence positive,
+negative or neutral?). Then you test whether news sentiment and the chart embedding from Part 1 give a
+better next-day prediction than a model that uses only past prices. The test must use a time-ordered split
+with no information from the future.
+
+Objectives
+1. Build a baseline for sentiment classification with a simple RNN.
+2. Build a BiLSTM and a Transformer encoder and compare them with the baseline.
+3. Turn the headlines of each day into features and predict the next-day direction of the market basket.
+4. Fuse the news features and the chart embedding, using a fusion technique of your choice, and compare
+   with price-only models.
+5. Test with confidence intervals and check how the models do on newer data.
+
+Task 1: Data and EDA (15 points)
+1.1 Data
+All datasets are from Kaggle. The headline and sentiment files are also shared on Google Classroom, so that
+every group works with the same version.
+
+ Dataset                                Content                                       Use
+ Finance News Sentiments                About 32,600 finance texts (news,             Train and test the sentiment
+ (antobenedetti)                        headlines and tweets from several             models (Tasks 2 and 3)
+                                        sources) with the columns sentiment
+                                        and text; three classes (positive, neutral,
+                                        negative) with 10,861 texts each
+ S&P 500 with Financial News            About 19,000 headlines from January           News for the next-day prediction
+ Headlines 2008 to 2024                 2008 to March 2024, with the columns          (Task 4)
+ (dyutidasmahaptra)                     Title, Date and CP (the S&P 500 close)
+ S&P 500 Stocks: 25 Years of Data       Daily prices of S&P 500 companies             Market basket and charts (Task
+ (Part 1)                                                                             4)
+
+   kaggle.com/datasets/antobenedetti/finance-news-sentiments
+   kaggle.com/datasets/dyutidasmahaptra/s-and-p-500-with-financial-news-headlines-20082024
+
+ • Open the headline file first. It has only the columns Title, Date and CP, with no time of day, and it ends
+   in March 2024. All dates in the file are trading days, so news from weekends and holidays was either
+   moved to a trading day or dropped; the file does not say which. Report how many headlines there are
+   per day and whether some days have none.
+
+
+                                                         Page 6
+<PARSED TEXT FOR PAGE: 7 / 11>
+ • The target in Task 4 is the market basket from Part 1. The S&P 500 close (CP) inside the headline file is
+   not the target. Use it only as a check on your basket, not as a model input.
+
+1.2 Preprocessing
+ • Clean the text: lowercase, remove characters other than letters, digits and basic punctuation, and remove
+   extra spaces. Remove the rows with an empty text. The author of the sentiment dataset lists some
+   cleaning that is still open: special characters shown as codes (for example &amp; instead of &), HTML
+   tags such as <br>, a few texts that are not in English, and emojis. Check the data for each of these,
+   report how many texts you found, and say what you decided (for example remove the non-English texts,
+   and keep or remove emojis). No external translation service or LLM may be used. Tokenize, build a
+   vocabulary with a minimum count of your choice and add an <UNK> token. Choose a maximum sentence
+   length, pad to it, and state the value.
+ • Remove duplicate texts before splitting. The author already removed duplicates once, but the data was
+   merged from several sources and your cleaning can create new ones, so check again and report how
+   many you removed. If copies of one text have different labels, remove all copies. The headline file also
+   contains repeated headlines (about 5%); say how you treated them.
+ • Sentiment data: stratified 80/10/10 split (train, validation, test). The market data is split by time (see
+   Task 4).
+
+1.3 News timing rule
+A headline dated day t may be used to predict day t + 1 if you state clearly what you assume about its
+publication time. The headline file gives only a date, so you cannot know whether a headline came out
+before or after the close. State the rule you used (for example: headlines dated t are used for day t + 1)
+and what you assumed. The comparison with the safer one-day-lagged rule in Task 5.1 is required. Using
+headlines dated after day t is leakage. Putting news on the wrong day is the most common reason for fake
+accuracy in this kind of project.
+
+1.4 Required EDA
+1. Sentiment data: report the class distribution, the sentence lengths and the most frequent words in each
+   class. The author balanced the classes: is this still true after your cleaning and your split?
+2. Report how many duplicates you removed.
+3. Headline data: report the number of headlines per year, the distribution of headlines per day, and the
+   share of trading days with no headline (use the trading days of the market basket).
+
+Task 2: Baselines (10 points)
+2.1 Majority class
+Always predict the most common class.
+
+2.2 Simple RNN
+Train a simple RNN (the plain recurrent network from the lectures) on the same split and the same prepro-
+cessing. The word embeddings are learned together with the model. Write all settings in the report. This is
+your reference point: the BiLSTM and the Transformer must be compared with it.
+
+2.3 Evaluation
+Report accuracy and macro-F1 on the test split for each baseline.
+
+
+                                                   Page 7
+<PARSED TEXT FOR PAGE: 8 / 11>
+Task 3: Neural Sentiment Models (30 points)
+3.1 Models
+ • Build a BiLSTM and a Transformer encoder. Choose the sizes yourself (number of layers or blocks,
+   hidden size, number of heads) and state them in the report. As a starting point you can use 2 layers or
+   blocks, hidden size 128 and 4 heads.
+ • Standard layers of PyTorch or Keras (LSTM, multi-head attention and so on) may be used. The Trans-
+   former needs position information (learned or sinusoidal); say which one you used.
+ • The word embeddings are learned together with the model.
+
+   Note: Pretrained Transformers such as BERT and FinBERT are not allowed.
+
+3.2 Training settings
+Choose the optimizer, learning rate, batch size, dropout and number of epochs yourself, but use early stop-
+ping on the validation loss and state all values. The sentiment classes are already balanced, so class weights
+are not needed. Check the class counts in your training split and say whether you did anything about them.
+
+3.3 Evaluation
+Report accuracy, macro-F1, number of parameters and training time for the baseline RNN, the BiLSTM and
+the Transformer in one table. Include the training curves and a confusion matrix for the best model. Choose
+the best model on the validation split, not on the test split.
+
+3.4 Hyperparameter experiments
+Run at least 3 experiments on your best sentiment model. Change one setting at a time and keep the rest at
+your baseline values. The values below are only suggestions; you may use your own. For each one, write
+the setting, the baseline result, the new result, the training time and one sentence of conclusion. Report the
+validation macro-F1, so that nobody tunes on the test split.
+
+ Setting                        Suggested values               Question
+ Hidden size or d_model         64, 128, 256                   Does a bigger model help on this amount of
+                                                               data?
+ Dropout                        0.1, 0.3, 0.5                  How much regularization is needed?
+ Learning rate                  1e-4, 1e-3, 1e-2               Which one trains best?
+
+
+Task 4: News and Chart Fusion for Next-Day Prediction (25 points)
+4.1 Target and split
+ • A sample is one trading day. The target is: is the close of the market basket on day t + 1 higher than on
+   day t?
+ • Split by time: train 2010 to 2017, validation 2018, test 2019 to 2020. Do not shuffle. A day t belongs
+   to a period only if t and t + 1 both lie in it. Headlines are sparse in the early years (in 2010 about half
+   of the trading days have none), so keep these days and apply your no-headline rule. Use only headlines
+   dated t or earlier, following your rule from Task 1.3.
+
+4.2 Daily news features
+Run your best sentiment model on every headline of that day. Combine these outputs into daily features
+of your own design (for example the average class probabilities and the number of headlines). State which
+
+                                                   Page 8
+<PARSED TEXT FOR PAGE: 9 / 11>
+features you used and why. Decide what to do with a day that has no headlines, and write your rule down.
+The number of headlines per day changes a lot over the years (see Task 1.4), so a feature such as the headline
+count can behave differently in the training, test and recent periods.
+
+4.3 Single-source models
+Also report the majority-class reference (always predict the more common direction of the training years).
+Build three models with a classifier of your choice (for example logistic regression): (i) price-only, using
+the last 5 daily returns of the market basket, (ii) news-only, (iii) chart-only, using the embedding from Part
+1. Fit on the training years, choose settings on 2018, and look at the test years only for the final numbers.
+With about 2,000 training days and an embedding of 128 numbers, overfitting is likely (consider PCA or
+strong regularization); marks are given for the analysis, not for the score.
+
+4.4 Fusion
+Fuse the news features and the chart embedding with a fusion technique of your choice (for example joining
+the two feature vectors before one classifier, averaging the probabilities of two separate classifiers, or a small
+network that learns how to weight the two). State which technique you used and why. You may compare
+more than one.
+
+4.5 Sanity check
+Shuffle the test headlines across days and run the news model again (repeat several times and report the
+average). If the accuracy and ROC-AUC do not fall, the news features carry no real signal. A strongly
+regularized model can predict the same direction every day, and then its accuracy cannot change.
+
+Task 5: Evaluation (10 points)
+5.1 Metrics and confidence intervals
+Report accuracy, F1 (for the up class) and ROC-AUC with 95% confidence intervals (for example with
+bootstrap resampling) for every model of Task 4. ROC-AUC is not defined for the majority-class reference,
+so write n/a. Compare every model with the price-only model and with the majority-class reference by
+bootstrapping the difference on the same test days, and say whether the difference is clearly different from
+zero. Also report the news-only model when it uses only headlines dated t − 1 or earlier, as a safer timing
+rule. This comparison is required. If your main rule already uses headlines dated t − 1 or earlier, compare it
+with using headlines dated t instead.
+
+5.2 Efficiency
+Report training time, number of parameters and time per prediction (ms) for each model. For the news
+model include the time of the sentiment model, and for the chart model the time to draw the chart plus the
+time of the CNN from Part 1.
+
+5.3 Recent data
+Also report the results for 2023 to 4 March 2024 (the last date in the news file). Use the models trained on
+2010 to 2017 and do not retrain them. Did the models still work on newer data?
+
+Task 6: Discussion (10 points)
+1. Which of the three models (simple RNN, BiLSTM, Transformer) is best for financial sentiment, and
+   why do you think so?
+
+
+                                                     Page 9
+<PARSED TEXT FOR PAGE: 10 / 11>
+2. Does news sentiment improve the next-day prediction over the price-only model?
+3. Does the chart embedding add anything that the past returns do not already contain? Keep in mind that
+   the Part 1 CNN was trained on Set A during 2010 to 2017, which overlaps in time with the market
+   basket. Could this make the embeddings look better in the training years than in the test years?
+4. Do the results for 2023 to 4 March 2024 look different from the test period 2019 to 2020? What could
+   explain this?
+5. Where do the sentiment models fail (negation, numbers, words like “cut”)? Show examples. The senti-
+   ment data contains tweets as well as news, while Task 4 applies the model to news headlines: how could
+   this difference affect the daily features? Also look at a few training texts whose label seems wrong, and
+   say how noisy labels can limit the accuracy.
+
+Part 2: Grading
+ Component                           Points      What we check
+ Task 1: Data and EDA                15          Statistics, cleaning, duplicates, vocabulary, news placed on
+                                                 the correct day
+ Task 2: Baselines                   10          Majority class and simple RNN baseline
+ Task 3: Neural sentiment models     30          BiLSTM and Transformer, tables, curves, hyperparameter
+                                                 experiments
+ Task 4: News and chart fusion       25          Price, news and chart models, fusion technique, sanity check
+ Task 5: Evaluation                  10          Confidence intervals, comparison with the price-only model,
+                                                 efficiency table, recent data
+ Task 6: Discussion and report       10          Questions 1 to 5, failure cases, clear reporting and diagrams
+ Total                               100
+
+
+Part 2: Deliverables
+1. Notebook: part2_nlp_fusion.ipynb. Every cell must run from top to bottom without errors.
+2. Result files: sentiment_results.csv (baseline RNN, BiLSTM and Transformer), market_results.csv, hy-
+   perparameter_log.csv.
+3. Plots: accuracy comparison, training curves, confusion matrix.
+4. Weights of the best sentiment model and the best fusion model.
+5. README section for Part 2, and requirements.txt.
+
+
+RULES AND SUBMISSION
+Groups
+Groups of at most 2 students. Both members must work on both parts. State in the README who did what.
+
+Models and Tools
+ • Part 1: YOLOv8n or YOLOv8s for detection, trained from scratch, and a CNN that you write yourself,
+   or ResNet18 (ImageNet weights allowed), for the trend. No pretrained weights trained on chart data.
+ • Part 2: Build the text models yourself in PyTorch or Keras from standard layers (LSTM, attention and
+   so on). The classifiers in Task 4 may use scikit-learn. No pretrained Transformers (such as BERT) and
+   no external LLM API calls.
+ • No information from the future. Anything used to predict day t + 1 must be known at the close of day
+
+                                                  Page 10
+<PARSED TEXT FOR PAGE: 11 / 11>
+   t. For news, the rule of Task 1.3 applies, and a stated assumption about the publication time within day
+   t is not leakage. Clear leakage (for example using the close of day t + 1, using headlines dated after day
+   t, or fitting anything on the test data) gives zero for the task where it happens.
+
+Report
+ • Write the final report in LaTeX and submit a PDF of 6 to 10 pages, not counting references and appen-
+   dices. Large image galleries (the 10 EDA charts, the 10 test detections, the 5 failure cases) can go in an
+   appendix. Word and Markdown reports are not accepted.
+ • Sections: Abstract, Introduction, Part 1 Methods and Results, Part 2 Methods and Results, Discussion,
+   Conclusion.
+ • The clarity of the report and the diagrams are graded inside the Discussion points of each part (Part 1
+   Task 4, Part 2 Task 6), not separately. Diagrams are required for the chart drawing and labeling steps,
+   the YOLO and CNN models, the text models, and the way news and chart are fused.
+
+Academic Integrity
+Your code and report must be your own. You may discuss ideas with other groups, but the implementation
+must be yours. List all outside code, datasets, libraries and AI usage in the README and in the report.
+
+Submission
+Upload one ZIP file named i22xxxx_i22yyyy_Project.zip on Google Classroom before the deadline. Late
+submissions get zero marks. A missing deliverable, or a notebook that does not run from top to bottom,
+loses the points of the tasks it covers, and we may re-run your notebooks. The ZIP must contain:
+
+ • notebooks/ with part1_vision.ipynb and part2_nlp_fusion.ipynb
+ • report.pdf (compiled from LaTeX)
+ • checkpoints/ with all model weights
+ • results/ with all CSV files and chart_embeddings.npy
+ • README.txt with setup steps, the list of dependencies, the random seeds you used, and the steps to
+   reproduce every number in the report (small differences between runs are accepted)
+
+
+
+
+                                                  Page 11

@@ -1,0 +1,21 @@
+symbol,company,sector,set
+FTNT,Fortinet,Information Technology,A
+TXN,Texas Instruments,Information Technology,A
+TRMB,Trimble Inc.,Information Technology,A
+CRM,Salesforce,Information Technology,B
+SWKS,Skyworks Solutions,Information Technology,B
+ACGL,Arch Capital Group,Financials,A
+ALL,Allstate,Financials,A
+KEY,KeyCorp,Financials,A
+BRK-B,Berkshire Hathaway,Financials,B
+PGR,Progressive Corporation,Financials,B
+LH,Labcorp,Health Care,A
+TECH,Bio-Techne,Health Care,A
+JNJ,Johnson & Johnson,Health Care,A
+VTRS,Viatris,Health Care,B
+INCY,Incyte,Health Care,B
+TGT,Target Corporation,Consumer Staples,A
+KO,Coca-Cola Company (The),Consumer Staples,A
+PM,Philip Morris International,Consumer Staples,A
+MDLZ,Mondelez International,Consumer Staples,B
+DLTR,Dollar Tree,Consumer Staples,B

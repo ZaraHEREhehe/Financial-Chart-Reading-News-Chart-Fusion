@@ -1,0 +1,4 @@
+model,batch,warmup_calls,timed_calls,mean_inference_ms_per_image_or_row,median_ms,p95_ms,model_file,model_file_bytes,model_file_MB,model_file_MiB,input_and_timing_scope,image_file_IO_included,CNN_GPU,CNN_forward_only_mean_ms
+Majority class,1,10,50,0.00021514000000000003,0.000211,0.0002474499999999999,majority_baseline.json,113,0.000113,0.00010776519775390625,constant training-majority rule; feature construction excluded,False,CPU baseline,n/a
+Logistic: five returns,1,10,50,1.2847254000000001,1.2560115,1.4297061999999998,logistic_baseline.joblib,1825,0.001825,0.0017404556274414062,precomputed 5-return row; includes scaler and logistic inference,False,CPU baseline,n/a
+ResNet18_R4,1,10,50,7.514130299999998,7.4503475,7.926173550000001,r4_best.pt,44785291,44.785291,42.71058177947998,"predecoded 640px RGB; includes resize224, ImageNet normalization, device transfer, forward, sigmoid and scalar output",False,Tesla T4,4.51901636

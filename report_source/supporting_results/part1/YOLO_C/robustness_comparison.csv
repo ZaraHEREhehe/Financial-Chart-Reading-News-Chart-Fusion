@@ -1,0 +1,2 @@
+clean_mAP50,degraded_mAP50,mAP50_drop_percentage_points,clean_mAP50_95,degraded_mAP50_95,same_test_images,degradation
+0.860622704806103,0.6025506632939327,25.807204151217032,0.8262483783501586,0.46956642823421363,540,480x480 then JPEG quality 30; evaluate at imgsz 640

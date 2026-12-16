@@ -1,0 +1,40 @@
+{
+  "status": "CNN_SETUP_AND_BASELINES_COMPLETE",
+  "dataset_fingerprint": "b38b7e06360420288e2cd52b74289243c248703500c8b013b654f29564581880",
+  "manifest_sha256": "8468c1d771cb6054d241d2a33d52c0f53ad2e87e11d846fc1f7c5ba83e3e13dd",
+  "train_images": 3000,
+  "validation_images": 540,
+  "fit_data": "train only",
+  "validation_scored": true,
+  "test_or_recent_evaluated_here": false,
+  "CNN_trained_epochs": 0,
+  "CNN_initial_state_sha256": "f7b69d1b87ebe6d7279e85fbfb727e1edd21bdbd5a78ef5310ae6f545198ebbb",
+  "majority_class": 1,
+  "logistic_training_seconds": 0.028915581002365798,
+  "feature_columns": [
+    "return_lag_0",
+    "return_lag_1",
+    "return_lag_2",
+    "return_lag_3",
+    "return_lag_4"
+  ],
+  "classification_threshold": 0.5,
+  "python": "3.13.16",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.6.1",
+  "joblib": "1.6.0",
+  "torch": "2.11.0+cu130",
+  "next": "Train SmallChartCNN on the GPU, select by validation BCE, then evaluate all methods together.",
+  "files_sha256": {
+    "cnn_training_plan.json": "06fd8ad20c8679bd30dfadaa88a3dbeadbdb72ce29f36a2304a325f8e23e58f2",
+    "majority_baseline.json": "ce2c8e7d2f39c40efc8927d6625604f4c632869410e7ea853a879632689031ba",
+    "logistic_baseline.joblib": "5f00ee694816f937693bce1e34a55f06825fd3823c483640b0d179fdc79a26e6",
+    "baseline_validation_results.csv": "f2e214275cbdd59e7f4e808d7ad9b789ecb28014abdf98098a81e893a73e3f70",
+    "baseline_validation_predictions.csv": "6780b27cc2589d6de3197ed514c2f95020720e2ac797b5eced95661a3c7ae112",
+    "cnn_model.py": "9521c8cbe72b5ad5beaffedd8d10c5c727008fdcf7176629e8da6a4c10627132",
+    "cnn_initial_state.pt": "78d4178d12b84286f05cdcc63a2e9e3ab4718892664ce0fb70c77a9a1680eebb",
+    "cnn_preflight.json": "6031bf7a4f7bb04b6f7388ab2f719e8f7140782589a6b2445f59842e9c6b9881",
+    "training_validation_image_audit.csv": "99e6a614d6eef1b86fdabc4208bfd49becdc6aa6d06e3b2113e22940d0aae340"
+  }
+}

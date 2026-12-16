@@ -1,0 +1,15 @@
+{
+  "native_evaluation_conf_argument": 0.001,
+  "native_evaluation_NMS_iou": 0.7,
+  "native_internal_CM_cutoff": "not separately serialized; not inferred from AP floor",
+  "native_background_column": 8226,
+  "true_boxes": 4399,
+  "replacement_confidence": 0.25,
+  "replacement_match_iou": 0.5,
+  "replacement_retained_predictions": 4880,
+  "replacement_background_column": 842,
+  "replacement_background_row": 361,
+  "replacement_diagonal": 4028,
+  "replacement_off_diagonal": 10,
+  "source": "existing fixed-threshold diagnostic CSV, regenerated graphic; column totals and per-image retained counts verified; no inference or threshold search"
+}

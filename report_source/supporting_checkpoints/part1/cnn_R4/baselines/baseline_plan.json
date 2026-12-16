@@ -1,0 +1,16 @@
+{
+  "training_rows_sha256": "58a2b8154c819710a3ec84273de1d0c31742e772b5a39d8e8ad631cc283c3474",
+  "C": 1.0,
+  "solver": "lbfgs",
+  "max_iter": 2000,
+  "tol": 1e-06,
+  "features": [
+    "return_lag_0",
+    "return_lag_1",
+    "return_lag_2",
+    "return_lag_3",
+    "return_lag_4"
+  ],
+  "threshold": 0.5,
+  "source": "same declared baseline recipe; refitted on6000 training rows only"
+}

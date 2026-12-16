@@ -1,0 +1,25 @@
+{
+  "selected_run": "Y1",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "batch": 1,
+  "precision": "FP32",
+  "requested_imgsz": 640,
+  "actual_padded_input_shape": [
+    672,
+    672
+  ],
+  "confidence": 0.25,
+  "multi_label_NMS": true,
+  "warmup_calls": 10,
+  "timed_calls": 50,
+  "image_file_IO_included": false,
+  "hardware_scope": "This GPU/runtime only; not a phone benchmark",
+  "checkpoint_mib": 21.48075294494629,
+  "network_inference_mean_ms": 17.583307959939702,
+  "network_inference_median_ms": 17.526673998872866,
+  "network_inference_p95_ms": 17.972671752613678,
+  "full_python_call_mean_ms": 19.966644559899578,
+  "full_python_call_median_ms": 19.97653999933391,
+  "full_python_call_p95_ms": 20.58073369826161
+}

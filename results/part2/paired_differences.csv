@@ -1,0 +1,73 @@
+split,model,reference,metric,difference,lower_95,upper_95,valid_draws,interval_excludes_zero,note
+test,majority,price_only,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,majority,price_only,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,majority,price_only,ROC_AUC,,,,0,,n/a: majority ROC-AUC
+test,majority,majority,accuracy,0.0,0.0,0.0,2000,False,same model; zero difference
+test,majority,majority,F1_up,0.0,0.0,0.0,2000,False,same model; zero difference
+test,majority,majority,ROC_AUC,,,,0,,n/a: majority ROC-AUC
+test,price_only,price_only,accuracy,0.0,0.0,0.0,2000,False,same model; zero difference
+test,price_only,price_only,F1_up,0.0,0.0,0.0,2000,False,same model; zero difference
+test,price_only,price_only,ROC_AUC,0.0,0.0,0.0,2000,False,same model; zero difference
+test,price_only,majority,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,price_only,majority,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,price_only,majority,ROC_AUC,,,,0,,n/a: majority ROC-AUC
+test,news_only,price_only,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,news_only,price_only,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,news_only,price_only,ROC_AUC,0.0152873124841086,-0.0595223972326774,0.0861776996977749,2000,False,model minus reference; same resampled days
+test,news_only,majority,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,news_only,majority,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,news_only,majority,ROC_AUC,,,,0,,n/a: majority ROC-AUC
+test,chart_only,price_only,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,chart_only,price_only,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,chart_only,price_only,ROC_AUC,-0.038408975336893,-0.1124174171013986,0.0393872022541182,2000,False,model minus reference; same resampled days
+test,chart_only,majority,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,chart_only,majority,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,chart_only,majority,ROC_AUC,,,,0,,n/a: majority ROC-AUC
+test,fusion,price_only,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,fusion,price_only,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,fusion,price_only,ROC_AUC,-0.028095601322146,-0.1024406804845666,0.0502668288111166,2000,False,model minus reference; same resampled days
+test,fusion,majority,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,fusion,majority,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,fusion,majority,ROC_AUC,,,,0,,n/a: majority ROC-AUC
+test,news_only_lag1,price_only,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,news_only_lag1,price_only,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,news_only_lag1,price_only,ROC_AUC,0.020356598016781,-0.0562050861093946,0.0951270164752841,2000,False,model minus reference; same resampled days
+test,news_only_lag1,majority,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,news_only_lag1,majority,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+test,news_only_lag1,majority,ROC_AUC,,,,0,,n/a: majority ROC-AUC
+recent,majority,price_only,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,majority,price_only,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,majority,price_only,ROC_AUC,,,,0,,n/a: majority ROC-AUC
+recent,majority,majority,accuracy,0.0,0.0,0.0,2000,False,same model; zero difference
+recent,majority,majority,F1_up,0.0,0.0,0.0,2000,False,same model; zero difference
+recent,majority,majority,ROC_AUC,,,,0,,n/a: majority ROC-AUC
+recent,price_only,price_only,accuracy,0.0,0.0,0.0,2000,False,same model; zero difference
+recent,price_only,price_only,F1_up,0.0,0.0,0.0,2000,False,same model; zero difference
+recent,price_only,price_only,ROC_AUC,0.0,0.0,0.0,2000,False,same model; zero difference
+recent,price_only,majority,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,price_only,majority,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,price_only,majority,ROC_AUC,,,,0,,n/a: majority ROC-AUC
+recent,news_only,price_only,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,news_only,price_only,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,news_only,price_only,ROC_AUC,-0.0534196108067257,-0.1400769914672395,0.0397782172067219,2000,False,model minus reference; same resampled days
+recent,news_only,majority,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,news_only,majority,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,news_only,majority,ROC_AUC,,,,0,,n/a: majority ROC-AUC
+recent,chart_only,price_only,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,chart_only,price_only,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,chart_only,price_only,ROC_AUC,-0.0273946722085772,-0.1260340413901847,0.0716983568075115,2000,False,model minus reference; same resampled days
+recent,chart_only,majority,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,chart_only,majority,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,chart_only,majority,ROC_AUC,,,,0,,n/a: majority ROC-AUC
+recent,fusion,price_only,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,fusion,price_only,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,fusion,price_only,ROC_AUC,-0.0261194029850746,-0.1219679575243457,0.0680047298778679,2000,False,model minus reference; same resampled days
+recent,fusion,majority,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,fusion,majority,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,fusion,majority,ROC_AUC,,,,0,,n/a: majority ROC-AUC
+recent,news_only_lag1,price_only,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,news_only_lag1,price_only,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,news_only_lag1,price_only,ROC_AUC,-0.0332514641979972,-0.1290693667919679,0.0635453228201486,2000,False,model minus reference; same resampled days
+recent,news_only_lag1,majority,accuracy,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,news_only_lag1,majority,F1_up,0.0,0.0,0.0,2000,False,model minus reference; same resampled days
+recent,news_only_lag1,majority,ROC_AUC,,,,0,,n/a: majority ROC-AUC

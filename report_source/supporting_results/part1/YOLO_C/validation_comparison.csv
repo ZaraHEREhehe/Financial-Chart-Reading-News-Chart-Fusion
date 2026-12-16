@@ -1,0 +1,4 @@
+run,best_validation_epoch,best_validation_mAP50_95,training_seconds_including_validation,training_gpu,weights_sha256
+A,21,0.77288,3340.098975934,Tesla T4,84aa154b19c3b1c84ff4f9e3cbef07b0dfa3885af492233e4e17463a8ec215b0
+B,49,0.68492,3333.246640042,Tesla T4,02dc2b2aecd8b37e50da738203543e09be9b9831b633b4ccb72442f24f4f2499
+C,37,0.83347,3319.612492238999,Tesla T4,07ef81ebbe36e74288e420f0e96b66c6f16deb676421e889351dcd5e4457fb46

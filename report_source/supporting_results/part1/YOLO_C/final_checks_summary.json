@@ -1,0 +1,141 @@
+{
+  "status": "AUTOMATED_CHECKS_COMPLETE_VISUAL_REVIEW_PENDING",
+  "selected_run": "C",
+  "model_selection": "highest validation mAP50-95, frozen before core test",
+  "dataset_fingerprint": "b38b7e06360420288e2cd52b74289243c248703500c8b013b654f29564581880",
+  "checkpoint_sha256": "07ef81ebbe36e74288e420f0e96b66c6f16deb676421e889351dcd5e4457fb46",
+  "test_images": 540,
+  "recent_images": 540,
+  "test_dates": 45,
+  "recent_dates": 45,
+  "test_boxes": 4399,
+  "prediction_examples": 10,
+  "failure_cases": 5,
+  "ultralytics": "8.4.210",
+  "torch": "2.11.0+cu130",
+  "gpu": "Tesla T4",
+  "training_performed_here": false,
+  "test_or_recent_used_to_tune": false,
+  "native_AP_confidence_floor": 0.001,
+  "diagnostic_confidence": 0.25,
+  "native_input_shapes": [
+    [
+      672,
+      672
+    ]
+  ],
+  "metrics": [
+    {
+      "condition": "clean_test",
+      "images": 540,
+      "precision": 0.793720504461248,
+      "recall": 0.7942355526449264,
+      "mAP50": 0.860622704806103,
+      "mAP50_95": 0.8262483783501586,
+      "evaluation_imgsz": 640,
+      "batch": 16,
+      "precision_mode": "FP32",
+      "AP_confidence_floor": 0.001
+    },
+    {
+      "condition": "theme_light",
+      "images": 180,
+      "precision": 0.8131660024787517,
+      "recall": 0.8145061549816979,
+      "mAP50": 0.8780245734703291,
+      "mAP50_95": 0.8441740387354913,
+      "evaluation_imgsz": 640,
+      "batch": 16,
+      "precision_mode": "FP32",
+      "AP_confidence_floor": 0.001
+    },
+    {
+      "condition": "theme_dark",
+      "images": 180,
+      "precision": 0.7915179724482155,
+      "recall": 0.8139639257947127,
+      "mAP50": 0.8615249301242799,
+      "mAP50_95": 0.827632214802404,
+      "evaluation_imgsz": 640,
+      "batch": 16,
+      "precision_mode": "FP32",
+      "AP_confidence_floor": 0.001
+    },
+    {
+      "condition": "theme_blue-white",
+      "images": 180,
+      "precision": 0.7287531215196585,
+      "recall": 0.8260464964503444,
+      "mAP50": 0.8472534908744835,
+      "mAP50_95": 0.8132518887733229,
+      "evaluation_imgsz": 640,
+      "batch": 16,
+      "precision_mode": "FP32",
+      "AP_confidence_floor": 0.001
+    },
+    {
+      "condition": "recent",
+      "images": 540,
+      "precision": 0.8041026235298185,
+      "recall": 0.8493032926020709,
+      "mAP50": 0.8930690902420586,
+      "mAP50_95": 0.8550446533265454,
+      "evaluation_imgsz": 640,
+      "batch": 16,
+      "precision_mode": "FP32",
+      "AP_confidence_floor": 0.001
+    },
+    {
+      "condition": "degraded_test",
+      "images": 540,
+      "precision": 0.6229352542760388,
+      "recall": 0.6252182662719852,
+      "mAP50": 0.6025506632939327,
+      "mAP50_95": 0.46956642823421363,
+      "evaluation_imgsz": 640,
+      "batch": 16,
+      "precision_mode": "FP32",
+      "AP_confidence_floor": 0.001
+    }
+  ],
+  "robustness": [
+    {
+      "clean_mAP50": 0.860622704806103,
+      "degraded_mAP50": 0.6025506632939327,
+      "mAP50_drop_percentage_points": 25.807204151217032,
+      "clean_mAP50_95": 0.8262483783501586,
+      "degraded_mAP50_95": 0.46956642823421363,
+      "same_test_images": 540,
+      "degradation": "480x480 then JPEG quality 30; evaluate at imgsz 640"
+    }
+  ],
+  "single_image_timing": {
+    "selected_run": "C",
+    "gpu": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "batch": 1,
+    "precision": "FP32",
+    "requested_imgsz": 640,
+    "actual_padded_input_shape": [
+      672,
+      672
+    ],
+    "confidence": 0.25,
+    "multi_label_NMS": true,
+    "warmup_calls": 10,
+    "timed_calls": 50,
+    "image_file_IO_included": false,
+    "hardware_scope": "This GPU/runtime only; not a phone benchmark",
+    "checkpoint_mib": 5.962808609008789,
+    "network_inference_mean_ms": 7.564290659793187,
+    "network_inference_median_ms": 6.935961499038967,
+    "network_inference_p95_ms": 13.862320349107904,
+    "full_python_call_mean_ms": 9.747089900120045,
+    "full_python_call_median_ms": 9.091048999835039,
+    "full_python_call_p95_ms": 16.081018800286984
+  },
+  "remaining_before_CNN": [
+    "Visually review the ten predictions and five failures; explain likely causes without treating hypotheses as proven.",
+    "Review theme/recent/robustness differences and write the detector discussion."
+  ]
+}

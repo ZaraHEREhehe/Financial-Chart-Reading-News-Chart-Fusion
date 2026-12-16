@@ -1,0 +1,44 @@
+assignment_section,requirement,where_checked,status
+P1 1.1,"Fixed dataset,2010–2024,20tickers/4sectors,12A/8B",Section1; exact selected_companies.csv,COVERED
+P1 1.1,Rebased equal-weight basket and summed volume,Section1.2; drawing/label Figure1,COVERED
+P1 1.1,"640x640,30-day windows,randomized theme/grid/volume/MA10",Sections1–2; AppendixI.1,COVERED
+P1 1.1,3000/540/540/540;45 shared held-out dates,Sections1.2 and4; manifests,COVERED
+P1 1.2,"All8rule thresholds,near-zero range,overlap,pixel boxes,direction target",Section2.1; original pattern_rules.json,COVERED
+P1 1.3.1,Missing/zero-volume/constant/jumps audit,Section1 and AppendixJ.1; exact audit CSVs,COVERED
+P1 1.3.2,20return histograms and per-ticker kurtosis,AppendixB andJ.1,COVERED
+P1 1.3.3,Pattern frequency and imbalance explanation,Section2.1; AppendixB/J.1,COVERED
+P1 1.3.4,10annotated charts,"AppendixD,10figures",COVERED
+P1 1.3.5,Up-share by ticker/year,FigureB3; source share tables,COVERED
+P1 1.3.6,"Chronological split,window/targetwithinperiod,random-split explanation",Section1.2,COVERED
+P1 1.3.7,Survivorship bias can overstate historical performance,Section1.2 and Discussion,COVERED
+P1 2.1,A/B/C augmentation table; implicit Albu disabled; eachBtransform discussed,Section2.2; AppendixA/I.1,COVERED
+P1 2.2,"Sharedsettings,randomYOLOinit,GPU,time",Sections2–3; saved fullJSONplans,COVERED
+P1 2.3,All3testP/R/AP50/AP50–95 and curves,Section3.1; FigureC1,COVERED
+P1 2.3,OriginalC per-class counts/P/R; Y1extension separate,AppendixC supplement; Section3.2,COVERED
+P1 2.3,"Selected detector matrix,10confidence images,themes,recent,inference",Section3; FigureC4; AppendixE/I.1,COVERED
+P1 2.3,Unseen degradation/AP50drop,Section3.3,COVERED
+P1 3,"CNN architecture,2baselines,test/recent,confusion,time,size",Sections4/9; FigureC5; AppendixI.2/J.2,COVERED
+P1 3,"Date bootstrap>=1000,45days,pairedbaseline differences",Section4.2;2000draws; sourceCIs,COVERED
+P1 3,SetBnottrained;datedfullbasket512embeddings,Section4.3; exactR4matrix/index,COVERED
+P1 4,"All5discussionanswers,fivefailurecases,phone/scope",Sections3/4/9/10; AppendixF/J.2,COVERED
+P2 1,"Cleaningentities/tags/language/emoji,duplicates/conflicts",Section5.1; exactaudit/splitfiles,COVERED
+P2 1,Train-onlyvocab/UNK/mincount/maxlen;strat80/10/10,Section5.1; AppendixI.3,COVERED
+P2 1.4,"Classbalance,length,wordcounts,headlinesyear/day/none",AppendixG/Gsupplement; exactyearCSV,COVERED
+P2 1.3,Date-onlytimingassumption;CPaudit-only;saferlag,Section7.1; AppendixI.4,COVERED
+P2 2,Majority and plainRNNtestmetrics,Section6.1,COVERED
+P2 3.1–3.3,"Learnedembeddings,allarchitectures/settings,earlystop,validationselection,time/params/curves/confusion",Sections5–6; AppendixG/I.3,COVERED
+P2 3.4,"3onefactortrials,F1/time,one-sentenceconclusions",Section6.2 and AppendixI.3,COVERED
+P2 4.1,"Chronologicalmarketday+targetsplit,zero-newsretained",Section7,COVERED
+P2 4.2,"5featureswithreasons,no-newsrule",Section7.2; AppendixI.4,COVERED
+P2 4.3–4.4,"Majority/price/news/chart/fusion;train-onlyfit,2018selection",Sections7–8; AppendixJ.2,COVERED
+P2 4.5,"Repeatedheadlinecontentshuffle,frozenmodels,interpretation",Section8.3;20permutations,COVERED
+P2 5.1,AllmetricCIs/pairedsame-daycomparisons/saferlag/undefinedmajorityAUC,Section8.2; AppendixH;72rowCSV,COVERED
+P2 5.2,Trainingtime/params/latencyincludingupstreamstages,Section9.1; fullrecordedefficiencyCSV,COVERED
+P2 5.3,Frozenrecent2023–4March2024,Sections7–8,COVERED
+P2 6,"All5discussionquestions,actualerrors,noisylabels,domainshift",Sections6/8/10; AppendixGsupplement,COVERED
+Report,"LaTeXPDF,6–10mainpages,requiredsections/diagrams","RevisedPDF/TeX, references begin physicalpage11; all five diagram types","COVERED: actual Word and LaTeX render;9mainpages, separatecover"
+Integrity,"No externalLLMpipeline,pretrainedtextorchartYOLO;datasets/libraries/AIack",References;README; implementedcode,COVERED
+Group,Bothmembersworkonbothparts;actualgeneraldivision,Cover/AppendixK/README,COVERED; ID [student ID omitted] recorded; contributions in Appendix K
+Run All,"Freshcleanenvironment,onlysubmissioninputs",Savedexecution44/45Part2;verification_cells.md,TODO
+Submission,ExactnamedZIPwithallrequiredfiles/support/optionalinputs,Observedseparatearchives;verify_submission.py,TODO
+Held-out protocol history,Test/recent are final evaluation only,Section10 discloses earlier held-out inspection before later validation-chosen exploratory extensions; no test-fitting/threshold-tuning claimed,LIMITATION: cannot retroactively make these extensions a pristine confirmatory holdout study

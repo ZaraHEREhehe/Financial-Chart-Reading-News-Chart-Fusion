@@ -1,0 +1,73 @@
+{
+  "trial": "R1_resnet18_last_stage",
+  "exploratory": true,
+  "seed": 42,
+  "dataset_fingerprint": "b38b7e06360420288e2cd52b74289243c248703500c8b013b654f29564581880",
+  "manifest_sha256": "8468c1d771cb6054d241d2a33d52c0f53ad2e87e11d846fc1f7c5ba83e3e13dd",
+  "train_ids_sha256": "f846cdb287cff09addd5c0be396f7fa887e8776090ab3043fdb3e57785425fb0",
+  "validation_ids_sha256": "ab8dbc946d6deafc53981080e79959442c58d420628712fd216200abfe52f447",
+  "source_S1_plan_sha256": "32640988d50128c144d0310160e5b4e949ae94d0694706284c50d25ae352be1d",
+  "original_checkpoint_sha256": "60627efcba070963d6910062a7f42041275caf7762d7aa8759c6045aaabc3ec4",
+  "S1_checkpoint_sha256": "7d62a2a735e81861db25281b836de774dc8e25ee904b68c740102248d35b8be0",
+  "initial_state_sha256": "2e7708d6569a7ae20e6a972495f33268dbc167a9aa9c32d07f05cdc2ebe90e47",
+  "initial_file_sha256": "8a9e05305aa70587f4787baa288c12cc312fab56e28888b4cb51726bc0610053",
+  "ImageNet_weights_file_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "weights": "ResNet18_Weights.IMAGENET1K_V1",
+  "model_source_sha256": "25b0a3deeb52de05fc797ac4b177606bebb11d94ddf0c32d5e37ed1f5287f6d1",
+  "model": "ResNet18 with Identity fc and a separate Linear(512,1) direction head",
+  "embedding_dim": 512,
+  "input_size": 224,
+  "trainable": "backbone.layer4 and classifier only; all BatchNorm running statistics frozen",
+  "parameter_count": 11177025,
+  "trainable_parameter_count": 8394241,
+  "preprocessing": {
+    "RGB": true,
+    "resize": [
+      224,
+      224
+    ],
+    "resample": "PIL BILINEAR; whole image, no crop",
+    "pixel_scale": "float32 CHW /255; ImageNet mean/std",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "augmentation": "none beyond original rendered styles; no flips or random crops",
+  "train_images": 3000,
+  "validation_images": 540,
+  "training": {
+    "maximum_epochs": 20,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "backbone_learning_rate": 1e-05,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "loss": "BCEWithLogitsLoss",
+    "precision": "FP32",
+    "classification_threshold": 0.5,
+    "scheduler": {
+      "factor": 0.5,
+      "patience": 1,
+      "threshold": 0.0001,
+      "threshold_mode": "abs",
+      "min_lr": [
+        1e-07,
+        1e-05
+      ]
+    },
+    "early_stopping_patience": 6,
+    "early_stopping_min_delta": 0.0001
+  },
+  "selection": "lowest validation BCE; threshold fixed at 0.5",
+  "pretrained": true,
+  "probe": "same fixed 64 training charts; diagnostic only, not checkpoint selection",
+  "test_recent_evaluated": false,
+  "rationale": "Original and S1 CNNs had weak validation results and sparse training-probe embeddings. Test a different pretrained representation with a direct 512-value head. This also changes preprocessing and optimization; it is not an isolated pretraining ablation."
+}

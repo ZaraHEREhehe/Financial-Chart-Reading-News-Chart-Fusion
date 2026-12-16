@@ -1,0 +1,100 @@
+{
+  "status": "R1_VALIDATION_TRIAL_COMPLETE",
+  "trial": "R1_resnet18_last_stage",
+  "exploratory": true,
+  "epochs_completed": 10,
+  "maximum_epochs": 20,
+  "stop_reason": "early_stopping",
+  "best_validation_epoch": 4,
+  "selection_rule": "absolute lowest validation BCE; fixed 0.5 prediction threshold",
+  "original_validation_metrics": {
+    "validation_BCE": 0.6922661745989764,
+    "validation_accuracy": 0.5203703703703704,
+    "validation_F1_up": 0.330749354005168,
+    "validation_ROC_AUC": 0.5172755281690141
+  },
+  "S1_validation_metrics": {
+    "validation_BCE": 0.6952734876562048,
+    "validation_accuracy": 0.4888888888888889,
+    "validation_F1_up": 0.6023054755043228,
+    "validation_ROC_AUC": 0.5006945972711268
+  },
+  "R1_validation_metrics": {
+    "validation_BCE": 0.6909900382713036,
+    "validation_accuracy": 0.5259259259259259,
+    "validation_F1_up": 0.41818181818181815,
+    "validation_ROC_AUC": 0.5305622799295775
+  },
+  "R1_has_lower_BCE_than_both_previous_CNNs": true,
+  "best_previous_BCE_minus_R1_BCE": 0.001276136327672872,
+  "comparison_scope": "descriptive validation comparison after exploratory tuning; no significance or test-improvement claim",
+  "R1_fixed_64_training_probe": {
+    "probe_training_accuracy": 0.59375,
+    "probe_training_BCE": 0.6422898471355438,
+    "probe_zero_embeddings": 0,
+    "probe_active_embedding_units": 512,
+    "probe_varying_embedding_units": 512,
+    "probe_mean_embedding_std": 0.3215290904045105,
+    "probe_probability_std": 0.06886868178844452
+  },
+  "probe_scope": "training-only; varying units use std > 1e-6 across the 64 supplied charts; not a selection criterion",
+  "embedding_dim": 512,
+  "pretrained": true,
+  "weights": "ResNet18_Weights.IMAGENET1K_V1",
+  "ImageNet_weights_file_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "frozen_parameter_and_BN_buffer_tensors_verified_unchanged": 105,
+  "last_stage_and_classifier_weight_updates_verified": true,
+  "train_images": 3000,
+  "validation_images": 540,
+  "test_recent_evaluated_here": false,
+  "original_benchmark_preserved": true,
+  "original_checkpoint_sha256": "60627efcba070963d6910062a7f42041275caf7762d7aa8759c6045aaabc3ec4",
+  "S1_checkpoint_sha256": "7d62a2a735e81861db25281b836de774dc8e25ee904b68c740102248d35b8be0",
+  "plan_sha256": "39f2724f6815c55bd07bd2b52a876556936809f95a0ce3eeba5437090b11d527",
+  "initial_state_sha256": "2e7708d6569a7ae20e6a972495f33268dbc167a9aa9c32d07f05cdc2ebe90e47",
+  "best_model_state_sha256": "e1cec4aa9b8607ada31094c9026d4bade9d387cb170137fbbce127e6b2ee7596",
+  "best_checkpoint_sha256": "09676118550537f9b60858cb0e4794d8ccd1b3dc3c68bc41f342d3f95498548e",
+  "model_source_sha256": "25b0a3deeb52de05fc797ac4b177606bebb11d94ddf0c32d5e37ed1f5287f6d1",
+  "dataset_fingerprint": "b38b7e06360420288e2cd52b74289243c248703500c8b013b654f29564581880",
+  "manifest_sha256": "8468c1d771cb6054d241d2a33d52c0f53ad2e87e11d846fc1f7c5ba83e3e13dd",
+  "training": {
+    "maximum_epochs": 20,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "backbone_learning_rate": 1e-05,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "loss": "BCEWithLogitsLoss",
+    "precision": "FP32",
+    "classification_threshold": 0.5,
+    "scheduler": {
+      "factor": 0.5,
+      "patience": 1,
+      "threshold": 0.0001,
+      "threshold_mode": "abs",
+      "min_lr": [
+        1e-07,
+        1e-05
+      ]
+    },
+    "early_stopping_patience": 6,
+    "early_stopping_min_delta": 0.0001
+  },
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "gpu_count": 2,
+    "seed": 42,
+    "precision": "FP32",
+    "cudnn_deterministic": true,
+    "strict_deterministic_algorithms": false,
+    "data_workers": 0
+  },
+  "epoch_seconds_including_train_validation_probe_and_state_copy": 454.4998448340011,
+  "timing_scope": "excludes setup, checkpoint writes and packaging",
+  "causal_limit": "architecture, pretraining, preprocessing and optimization changed together; this does not isolate each effect",
+  "completed_utc": "2026-11-21T17:36:50.507938+00:00",
+  "next": "Review this validation-only comparison, then settle the final candidate and evaluation protocol before basket embedding export."
+}

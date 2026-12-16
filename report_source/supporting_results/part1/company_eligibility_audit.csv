@@ -1,0 +1,499 @@
+symbol,missing_days,unexpected_days,bad_numeric_rows,nonpositive_price_rows,bad_volume_rows,bad_high_low_rows,bad_range_rows,company,sector,eligible
+A,0,0,0,0,0,0,0,Agilent Technologies,Health Care,True
+AAPL,0,0,0,0,0,0,0,Apple Inc.,Information Technology,True
+ABBV,754,0,0,0,0,0,0,AbbVie,Health Care,False
+ABNB,2754,0,0,0,0,0,0,Airbnb,Consumer Discretionary,False
+ABT,0,0,0,0,0,0,0,Abbott Laboratories,Health Care,True
+ACGL,0,0,0,0,0,0,0,Arch Capital Group,Financials,True
+ACN,0,0,0,0,0,0,0,Accenture,Information Technology,True
+ADBE,0,0,0,0,0,0,0,Adobe Inc.,Information Technology,True
+ADI,0,0,0,0,0,0,0,Analog Devices,Information Technology,True
+ADM,0,0,0,0,0,0,0,Archer Daniels Midland,Consumer Staples,True
+ADP,0,0,0,0,0,0,0,Automatic Data Processing,Industrials,True
+ADSK,0,0,0,0,0,0,0,Autodesk,Information Technology,True
+AEE,0,0,0,0,0,0,0,Ameren,Utilities,True
+AEP,0,0,0,0,0,0,0,American Electric Power,Utilities,True
+AES,0,0,0,0,0,0,0,AES Corporation,Utilities,True
+AFL,0,0,0,0,0,0,0,Aflac,Financials,True
+AIG,0,0,0,0,0,0,0,American International Group,Financials,True
+AIZ,0,0,0,0,0,0,0,Assurant,Financials,True
+AJG,0,0,0,0,0,0,0,Arthur J. Gallagher & Co.,Financials,True
+AKAM,0,0,0,0,0,0,0,Akamai Technologies,Information Technology,True
+ALB,0,0,0,0,0,0,0,Albemarle Corporation,Materials,True
+ALGN,0,0,0,0,0,0,0,Align Technology,Health Care,True
+ALL,0,0,0,0,0,0,0,Allstate,Financials,True
+ALLE,976,0,0,0,0,0,0,Allegion,Industrials,False
+AMAT,0,0,0,0,0,0,0,Applied Materials,Information Technology,True
+AMCR,596,0,0,0,1371,1723,0,Amcor,Materials,False
+AMD,0,0,0,0,1,1,0,Advanced Micro Devices,Information Technology,False
+AME,0,0,0,0,0,0,0,Ametek,Industrials,True
+AMGN,0,0,0,0,0,0,0,Amgen,Health Care,True
+AMP,0,0,0,0,0,0,0,Ameriprise Financial,Financials,True
+AMT,0,0,0,0,0,0,0,American Tower,Real Estate,True
+AMZN,0,0,0,0,0,0,0,Amazon,Consumer Discretionary,True
+ANET,1113,0,0,0,0,0,0,Arista Networks,Information Technology,False
+AON,0,0,0,0,0,0,0,Aon plc,Financials,True
+AOS,0,0,0,0,0,0,0,A. O. Smith,Industrials,True
+APA,0,0,0,0,0,0,0,APA Corporation,Energy,True
+APD,0,0,0,0,0,0,0,Air Products,Materials,True
+APH,0,0,0,0,0,0,0,Amphenol,Information Technology,True
+APO,312,0,0,0,0,0,0,Apollo Global Management,Financials,False
+APP,2839,0,0,0,0,0,0,AppLovin,Communication Services,False
+APTV,474,0,0,0,0,0,0,Aptiv,Consumer Discretionary,False
+ARE,0,0,0,0,0,0,0,Alexandria Real Estate Equities,Real Estate,True
+ARES,1089,0,0,0,0,0,0,Ares Management,Financials,False
+ATO,0,0,0,0,0,0,0,Atmos Energy,Utilities,True
+AVGO,0,0,0,0,0,0,0,Broadcom,Information Technology,True
+AVY,0,0,0,0,0,0,0,Avery Dennison,Materials,True
+AWK,0,0,0,0,0,0,0,American Water Works,Utilities,True
+AXON,0,0,0,0,0,0,0,Axon Enterprise,Industrials,True
+AXP,0,0,0,0,0,0,0,American Express,Financials,True
+AZO,0,0,0,0,0,0,0,AutoZone,Consumer Discretionary,True
+BA,0,0,0,0,0,0,0,Boeing,Industrials,True
+BAC,0,0,0,0,0,0,0,Bank of America,Financials,True
+BALL,0,0,0,0,0,0,0,Ball Corporation,Materials,True
+BAX,0,0,0,0,0,0,0,Baxter International,Health Care,True
+BBY,0,0,0,0,0,0,0,Best Buy,Consumer Discretionary,True
+BDX,0,0,0,0,0,0,0,Becton Dickinson,Health Care,True
+BE,2154,0,0,0,0,0,0,Bloom Energy,Industrials,False
+BEN,0,0,0,0,0,0,0,Franklin Resources,Financials,True
+BF-B,0,0,0,0,0,0,0,Brown–Forman,Consumer Staples,True
+BG,0,0,0,0,0,0,0,Bunge Global,Consumer Staples,True
+BIIB,0,0,0,0,0,2,0,Biogen,Health Care,False
+BKNG,0,0,0,0,0,0,0,Booking Holdings,Consumer Discretionary,True
+BKR,0,0,0,0,1,1,0,Baker Hughes,Energy,False
+BLK,0,0,0,0,0,0,0,BlackRock,Financials,True
+BMY,0,0,0,0,0,0,0,Bristol Myers Squibb,Health Care,True
+BNY,0,0,0,0,0,0,0,BNY Mellon,Financials,True
+BR,0,0,0,0,0,0,0,Broadridge Financial Solutions,Industrials,True
+BRK-B,0,0,0,0,0,0,0,Berkshire Hathaway,Financials,True
+BRO,0,0,0,0,0,0,0,Brown & Brown,Financials,True
+BSX,0,0,0,0,0,0,0,Boston Scientific,Health Care,True
+BX,0,0,0,0,0,0,0,Blackstone Inc.,Financials,True
+BXP,0,0,0,0,0,0,0,"BXP, Inc.",Real Estate,True
+C,0,0,0,0,0,0,0,Citigroup,Financials,True
+CAH,0,0,0,0,0,0,0,Cardinal Health,Health Care,True
+CARR,2569,0,0,0,0,1,0,Carrier Global,Industrials,False
+CASY,0,0,0,0,0,0,0,Casey's,Consumer Staples,True
+CAT,0,0,0,0,0,0,0,Caterpillar Inc.,Industrials,True
+CB,0,0,0,0,0,1,0,Chubb Limited,Financials,False
+CBOE,112,0,0,0,0,0,0,Cboe Global Markets,Financials,False
+CBRE,0,0,0,0,0,0,0,CBRE Group,Real Estate,True
+CCI,0,0,0,0,1,1,0,Crown Castle,Real Estate,False
+CCL,0,0,0,0,0,0,0,Carnival Corporation,Consumer Discretionary,True
+CDNS,0,0,0,0,0,0,0,Cadence Design Systems,Information Technology,True
+CDW,876,0,0,0,0,0,0,CDW Corporation,Information Technology,False
+CEG,3032,0,0,0,0,0,0,Constellation Energy,Utilities,False
+CF,0,0,0,0,0,0,0,CF Industries,Materials,True
+CFG,1189,0,0,0,0,0,0,Citizens Financial Group,Financials,False
+CHD,0,0,0,0,1,1,0,Church & Dwight,Consumer Staples,False
+CHRW,0,0,0,0,0,0,0,C.H. Robinson,Industrials,True
+CHTR,1,0,0,0,18,45,0,Charter Communications,Communication Services,False
+CI,0,0,0,0,0,0,0,Cigna,Health Care,True
+CIEN,0,0,0,0,0,0,0,Ciena,Information Technology,True
+CINF,0,0,0,0,0,0,0,Cincinnati Financial,Financials,True
+CL,0,0,0,0,0,0,0,Colgate-Palmolive,Consumer Staples,True
+CLX,0,0,0,0,0,0,0,Clorox,Consumer Staples,True
+CMCSA,0,0,0,0,0,0,0,Comcast,Communication Services,True
+CME,0,0,0,0,0,0,0,CME Group,Financials,True
+CMG,0,0,0,0,0,0,0,Chipotle Mexican Grill,Consumer Discretionary,True
+CMI,0,0,0,0,0,0,0,Cummins,Industrials,True
+CMS,0,0,0,0,0,0,0,CMS Energy,Utilities,True
+CNC,0,0,0,0,1,0,0,Centene Corporation,Health Care,False
+CNP,0,0,0,0,0,0,0,CenterPoint Energy,Utilities,True
+COF,0,0,0,0,0,0,0,Capital One,Financials,True
+COHR,0,0,0,0,0,0,0,Coherent Corp.,Information Technology,True
+COIN,2838,0,0,0,0,0,0,Coinbase,Financials,False
+COO,0,0,0,0,0,0,0,Cooper Companies (The),Health Care,True
+COP,0,0,0,0,0,0,0,ConocoPhillips,Energy,True
+COR,0,0,0,0,0,0,0,Cencora,Health Care,True
+COST,0,0,0,0,0,0,0,Costco,Consumer Staples,True
+CPAY,240,0,0,0,0,0,0,Corpay,Financials,False
+CPRT,0,0,0,0,0,0,0,Copart,Industrials,True
+CPT,0,0,0,0,0,0,0,Camden Property Trust,Real Estate,True
+CRH,0,0,0,0,0,0,0,CRH plc,Materials,True
+CRL,0,0,0,0,0,0,0,Charles River Laboratories,Health Care,True
+CRM,0,0,0,0,0,0,0,Salesforce,Information Technology,True
+CRWD,2375,0,0,0,0,0,0,CrowdStrike,Information Technology,False
+CSCO,0,0,0,0,0,0,0,Cisco,Information Technology,True
+CSGP,0,0,0,0,0,0,0,CoStar Group,Real Estate,True
+CSX,0,0,0,0,0,0,0,CSX Corporation,Industrials,True
+CTAS,0,0,0,0,0,0,0,Cintas,Industrials,True
+CTSH,0,0,0,0,0,0,0,Cognizant,Information Technology,True
+CVNA,1842,0,0,0,0,0,0,Carvana,Consumer Discretionary,False
+CVS,0,0,0,0,0,0,0,CVS Health,Health Care,True
+CVX,0,0,0,0,0,0,0,Chevron Corporation,Energy,True
+D,0,0,0,0,0,0,0,Dominion Energy,Utilities,True
+DAL,0,0,0,0,0,0,0,Delta Air Lines,Industrials,True
+DASH,2753,0,0,0,0,0,0,DoorDash,Consumer Discretionary,False
+DD,0,0,0,0,0,0,0,DuPont,Industrials,True
+DDOG,2444,0,0,0,0,0,0,Datadog,Information Technology,False
+DE,0,0,0,0,0,0,0,Deere & Company,Industrials,True
+DECK,0,0,0,0,0,0,0,Deckers Brands,Consumer Discretionary,True
+DELL,1667,0,0,0,0,0,0,Dell Technologies,Information Technology,False
+DG,0,0,0,0,0,0,0,Dollar General,Consumer Staples,True
+DGX,0,0,0,0,0,0,0,Quest Diagnostics,Health Care,True
+DHI,0,0,0,0,0,0,0,D. R. Horton,Consumer Discretionary,True
+DHR,0,0,0,0,0,0,0,Danaher Corporation,Health Care,True
+DIS,0,0,0,0,0,0,0,Walt Disney Company (The),Communication Services,True
+DLR,0,0,0,0,0,0,0,Digital Realty,Real Estate,True
+DLTR,0,0,0,0,0,0,0,Dollar Tree,Consumer Staples,True
+DOC,0,0,0,0,1,1,0,Healthpeak Properties,Real Estate,False
+DOV,0,0,0,0,0,0,0,Dover Corporation,Industrials,True
+DOW,2317,0,0,0,0,0,0,Dow Inc.,Materials,False
+DPZ,0,0,0,0,0,0,0,Domino's,Consumer Discretionary,True
+DRI,0,0,0,0,0,0,0,Darden Restaurants,Consumer Discretionary,True
+DTE,0,0,0,0,0,0,0,DTE Energy,Utilities,True
+DUK,0,0,0,0,0,0,0,Duke Energy,Utilities,True
+DVA,0,0,0,0,0,0,0,DaVita,Health Care,True
+DVN,0,0,0,0,0,0,0,Devon Energy,Energy,True
+DXCM,0,0,0,0,1,1,0,Dexcom,Health Care,False
+EBAY,0,0,0,0,0,0,0,eBay Inc.,Consumer Discretionary,True
+ECHO,0,0,0,0,0,0,0,EchoStar,Communication Services,True
+ECL,0,0,0,0,0,0,0,Ecolab,Materials,True
+ED,0,0,0,0,0,0,0,Consolidated Edison,Utilities,True
+EFX,0,0,0,0,0,0,0,Equifax,Industrials,True
+EG,0,0,0,0,0,0,0,Everest Group,Financials,True
+EIX,0,0,0,0,0,0,0,Edison International,Utilities,True
+EL,0,0,0,0,0,0,0,Estée Lauder Companies (The),Consumer Staples,True
+ELV,0,0,0,0,0,0,0,Elevance Health,Health Care,True
+EME,0,0,0,0,0,0,0,Emcor,Industrials,True
+EMR,0,0,0,0,0,0,0,Emerson Electric,Industrials,True
+EOG,0,0,0,0,0,0,0,EOG Resources,Energy,True
+EQIX,0,0,0,0,0,0,0,Equinix,Real Estate,True
+EQT,0,0,0,0,0,0,0,EQT Corporation,Energy,True
+ERIE,0,0,0,0,1,1,0,Erie Indemnity,Financials,False
+ES,0,0,0,0,0,0,0,Eversource Energy,Utilities,True
+ESS,0,0,0,0,0,0,0,Essex Property Trust,Real Estate,True
+ETN,0,0,0,0,0,0,0,Eaton Corporation,Industrials,True
+ETR,0,0,0,0,0,0,0,Entergy,Utilities,True
+EVRG,0,0,0,0,0,0,0,Evergy,Utilities,True
+EW,0,0,0,0,0,0,0,Edwards Lifesciences,Health Care,True
+EXC,0,0,0,0,0,0,0,Exelon,Utilities,True
+EXE,2795,0,0,0,0,0,0,Expand Energy,Energy,False
+EXPD,0,0,0,0,0,0,0,Expeditors International,Industrials,True
+EXPE,0,0,0,0,0,0,0,Expedia Group,Consumer Discretionary,True
+EXR,0,0,0,0,0,0,0,Extra Space Storage,Real Estate,True
+F,0,0,0,0,0,0,0,Ford Motor Company,Consumer Discretionary,True
+FANG,701,0,0,0,0,0,0,Diamondback Energy,Energy,False
+FAST,0,0,0,0,0,0,0,Fastenal,Industrials,True
+FCX,0,0,0,0,0,0,0,Freeport-McMoRan,Materials,True
+FDS,0,0,0,0,0,0,0,FactSet,Financials,True
+FDX,0,0,0,0,0,0,0,FedEx,Industrials,True
+FE,0,0,0,0,0,0,0,FirstEnergy,Utilities,True
+FERG,1,0,0,0,2079,2593,0,Ferguson Enterprises,Industrials,False
+FFIV,0,0,0,0,0,0,0,"F5, Inc.",Information Technology,True
+FICO,0,0,0,0,0,0,0,Fair Isaac,Information Technology,True
+FIS,0,0,0,0,0,0,0,Fidelity National Information Services,Financials,True
+FISV,0,0,0,0,0,0,0,Fiserv,Financials,True
+FITB,0,0,0,0,0,0,0,Fifth Third Bancorp,Financials,True
+FIX,0,0,0,0,0,0,0,Comfort Systems USA,Industrials,True
+FLEX,0,0,0,0,0,0,0,Flex Ltd.,Information Technology,True
+FOX,2312,0,0,0,0,0,0,Fox Corporation (Class B),Communication Services,False
+FOXA,2311,0,0,0,0,1,0,Fox Corporation (Class A),Communication Services,False
+FRT,0,0,0,0,0,0,0,Federal Realty Investment Trust,Real Estate,True
+FSLR,0,0,0,0,0,0,0,First Solar,Information Technology,True
+FTNT,0,0,0,0,0,0,0,Fortinet,Information Technology,True
+FTV,1636,0,0,0,0,0,0,Fortive,Industrials,False
+GD,0,0,0,0,0,0,0,General Dynamics,Industrials,True
+GDDY,1318,0,0,0,1,1,0,GoDaddy,Information Technology,False
+GE,0,0,0,0,0,0,0,GE Aerospace,Industrials,True
+GEHC,3261,0,0,0,0,0,0,GE HealthCare,Health Care,False
+GEN,0,0,0,0,1,1,0,Gen Digital,Information Technology,False
+GEV,3581,0,0,0,0,0,0,GE Vernova,Industrials,False
+GILD,0,0,0,0,0,0,0,Gilead Sciences,Health Care,True
+GIS,0,0,0,0,0,0,0,General Mills,Consumer Staples,True
+GL,0,0,0,0,0,0,0,Globe Life,Financials,True
+GLW,0,0,0,0,0,0,0,Corning Inc.,Information Technology,True
+GM,222,0,0,0,0,0,0,General Motors,Consumer Discretionary,False
+GNRC,27,0,0,0,0,0,0,Generac,Industrials,False
+GOOG,0,0,0,0,0,0,0,Alphabet Inc. (Class C),Communication Services,True
+GOOGL,0,0,0,0,0,0,0,Alphabet Inc. (Class A),Communication Services,True
+GPC,0,0,0,0,0,0,0,Genuine Parts Company,Consumer Discretionary,True
+GPN,0,0,0,0,0,0,0,Global Payments,Financials,True
+GRMN,0,0,0,0,0,0,0,Garmin,Consumer Discretionary,True
+GS,0,0,0,0,0,0,0,Goldman Sachs,Financials,True
+GWW,0,0,0,0,0,0,0,W. W. Grainger,Industrials,True
+HAL,0,0,0,0,0,0,0,Halliburton,Energy,True
+HAS,0,0,0,0,0,0,0,Hasbro,Consumer Discretionary,True
+HBAN,0,0,0,0,0,0,0,Huntington Bancshares,Financials,True
+HCA,298,0,0,0,0,0,0,HCA Healthcare,Health Care,False
+HD,0,0,0,0,0,0,0,Home Depot (The),Consumer Discretionary,True
+HIG,0,0,0,0,0,0,0,Hartford (The),Financials,True
+HII,306,0,0,0,0,0,0,Huntington Ingalls Industries,Industrials,False
+HLT,993,0,0,0,0,0,0,Hilton Worldwide,Consumer Discretionary,False
+HON,0,0,0,0,0,0,0,Honeywell Technologies,Industrials,True
+HOOD,2912,0,0,0,0,0,0,Robinhood Markets,Financials,False
+HPE,1458,0,0,0,0,0,0,Hewlett Packard Enterprise,Information Technology,False
+HPQ,0,0,0,0,0,0,0,HP Inc.,Information Technology,True
+HRL,0,0,0,0,0,0,0,Hormel Foods,Consumer Staples,True
+HSIC,0,0,0,0,0,0,0,Henry Schein,Health Care,True
+HST,0,0,0,0,0,0,0,Host Hotels & Resorts,Real Estate,True
+HSY,0,0,0,0,0,0,0,Hershey Company (The),Consumer Staples,True
+HUBB,0,0,0,0,1,0,1,Hubbell Incorporated,Industrials,False
+HUM,0,0,0,0,0,0,0,Humana,Health Care,True
+HWM,1720,0,0,0,35,0,0,Howmet Aerospace,Industrials,False
+IBKR,0,0,0,0,2,2,0,Interactive Brokers,Financials,False
+IBM,0,0,0,0,0,0,0,IBM,Information Technology,True
+ICE,0,0,0,0,0,0,0,Intercontinental Exchange,Financials,True
+IDXX,0,0,0,0,0,0,0,Idexx Laboratories,Health Care,True
+IEX,0,0,0,0,0,0,0,IDEX Corporation,Industrials,True
+IFF,0,0,0,0,0,0,0,International Flavors & Fragrances,Materials,True
+ILMN,0,0,0,0,0,0,0,"Illumina, Inc.",Health Care,True
+INCY,0,0,0,0,0,0,0,Incyte,Health Care,True
+INTC,0,0,0,0,0,0,0,Intel,Information Technology,True
+INTU,0,0,0,0,0,0,0,Intuit,Information Technology,True
+INVH,1782,0,0,0,0,0,0,Invitation Homes,Real Estate,False
+IP,0,0,0,0,0,0,0,International Paper,Materials,True
+IQV,842,0,0,0,0,0,0,IQVIA,Health Care,False
+IR,1852,0,0,0,0,0,0,Ingersoll Rand,Industrials,False
+IRM,0,0,0,0,0,0,0,Iron Mountain,Real Estate,True
+ISRG,0,0,0,0,0,0,0,Intuitive Surgical,Health Care,True
+IT,0,0,0,0,0,0,0,Gartner,Information Technology,True
+ITW,0,0,0,0,0,0,0,Illinois Tool Works,Industrials,True
+IVZ,0,0,0,0,0,0,0,Invesco,Financials,True
+J,0,0,0,0,0,0,0,Jacobs Solutions,Industrials,True
+JBHT,0,0,0,0,0,0,0,J.B. Hunt,Industrials,True
+JBL,0,0,0,0,0,0,0,Jabil,Information Technology,True
+JCI,0,0,0,0,0,0,0,Johnson Controls,Industrials,True
+JKHY,0,0,0,0,0,0,0,Jack Henry & Associates,Financials,True
+JNJ,0,0,0,0,0,0,0,Johnson & Johnson,Health Care,True
+JPM,0,0,0,0,0,0,0,JPMorgan Chase,Financials,True
+KDP,0,0,0,0,0,0,0,Keurig Dr Pepper,Consumer Staples,True
+KEY,0,0,0,0,0,0,0,KeyCorp,Financials,True
+KEYS,1207,0,0,0,0,0,0,Keysight Technologies,Information Technology,False
+KHC,1384,0,0,0,0,0,0,Kraft Heinz,Consumer Staples,False
+KIM,0,0,0,0,0,0,0,Kimco Realty,Real Estate,True
+KKR,133,0,0,0,0,0,0,KKR & Co.,Financials,False
+KLAC,0,0,0,0,0,0,0,KLA Corporation,Information Technology,True
+KMB,0,0,0,0,0,0,0,Kimberly-Clark,Consumer Staples,True
+KMI,280,0,0,0,0,0,0,Kinder Morgan,Energy,False
+KO,0,0,0,0,0,0,0,Coca-Cola Company (The),Consumer Staples,True
+KR,0,0,0,0,0,0,0,Kroger,Consumer Staples,True
+KVUE,3356,0,0,0,0,0,0,Kenvue,Consumer Staples,False
+L,0,0,0,0,0,0,0,Loews Corporation,Financials,True
+LDOS,0,0,0,0,0,0,0,Leidos,Industrials,True
+LEN,0,0,0,0,0,0,0,Lennar,Consumer Discretionary,True
+LH,0,0,0,0,0,0,0,Labcorp,Health Care,True
+LHX,0,0,0,0,0,0,0,L3Harris,Industrials,True
+LII,0,0,0,0,0,0,0,Lennox International,Industrials,True
+LIN,0,0,0,0,0,0,0,Linde plc,Materials,True
+LITE,1397,0,0,0,0,2,0,Lumentum,Information Technology,False
+LLY,0,0,0,0,0,0,0,Lilly (Eli),Health Care,True
+LMT,0,0,0,0,0,0,0,Lockheed Martin,Industrials,True
+LNT,0,0,0,0,0,0,0,Alliant Energy,Utilities,True
+LOW,0,0,0,0,0,0,0,Lowe's,Consumer Discretionary,True
+LRCX,0,0,0,0,0,0,0,Lam Research,Information Technology,True
+LULU,0,0,0,0,0,0,0,Lululemon Athletica,Consumer Discretionary,True
+LUV,0,0,0,0,0,0,0,Southwest Airlines,Industrials,True
+LVS,0,0,0,0,0,0,0,Las Vegas Sands,Consumer Discretionary,True
+LYB,79,0,0,0,0,0,0,LyondellBasell,Materials,False
+LYV,0,0,0,0,0,0,0,Live Nation Entertainment,Communication Services,True
+MA,0,0,0,0,0,0,0,Mastercard,Financials,True
+MAA,0,0,0,0,0,0,0,Mid-America Apartment Communities,Real Estate,True
+MAR,0,0,0,0,0,0,0,Marriott International,Consumer Discretionary,True
+MAS,0,0,0,0,0,0,0,Masco,Industrials,True
+MCD,0,0,0,0,0,0,0,McDonald's,Consumer Discretionary,True
+MCHP,0,0,0,0,0,0,0,Microchip Technology,Information Technology,True
+MCK,0,0,0,0,0,0,0,McKesson,Health Care,True
+MCO,0,0,0,0,0,0,0,Moody's Corporation,Financials,True
+MDLZ,0,0,0,0,0,0,0,Mondelez International,Consumer Staples,True
+MDT,0,0,0,0,0,0,0,Medtronic,Health Care,True
+MET,0,0,0,0,0,0,0,MetLife,Financials,True
+META,599,0,0,0,0,0,0,Meta Platforms,Communication Services,False
+MGM,0,0,0,0,0,0,0,MGM Resorts,Consumer Discretionary,True
+MKC,0,0,0,0,0,0,0,McCormick & Company,Consumer Staples,True
+MLM,0,0,0,0,0,0,0,Martin Marietta Materials,Materials,True
+MMM,0,0,0,0,0,0,0,3M,Industrials,True
+MNST,0,0,0,0,0,0,0,Monster Beverage,Consumer Staples,True
+MO,0,0,0,0,0,0,0,Altria,Consumer Staples,True
+MOS,0,0,0,0,0,0,0,Mosaic Company (The),Materials,True
+MPC,372,0,0,0,0,0,0,Marathon Petroleum,Energy,False
+MPWR,0,0,0,0,0,0,0,Monolithic Power Systems,Information Technology,True
+MRK,0,0,0,0,0,0,0,Merck & Co.,Health Care,True
+MRNA,2248,0,0,0,0,0,0,Moderna,Health Care,False
+MRSH,0,0,0,0,0,0,0,Marsh McLennan,Financials,True
+MRVL,0,0,0,0,0,0,0,Marvell Technology,Information Technology,True
+MS,0,0,0,0,0,0,0,Morgan Stanley,Financials,True
+MSCI,0,0,0,0,0,0,0,MSCI,Financials,True
+MSFT,0,0,0,0,0,0,0,Microsoft,Information Technology,True
+MSI,0,0,0,0,0,0,0,Motorola Solutions,Information Technology,True
+MTB,0,0,0,0,0,0,0,M&T Bank,Financials,True
+MTD,0,0,0,0,0,0,0,Mettler Toledo,Health Care,True
+MU,0,0,0,0,0,0,0,Micron Technology,Information Technology,True
+NCLH,766,0,0,0,0,0,0,Norwegian Cruise Line Holdings,Consumer Discretionary,False
+NDAQ,0,0,0,0,0,0,0,"Nasdaq, Inc.",Financials,True
+NDSN,0,0,0,0,0,0,0,Nordson Corporation,Industrials,True
+NEE,0,0,0,0,0,0,0,NextEra Energy,Utilities,True
+NEM,0,0,0,0,0,0,0,Newmont,Materials,True
+NFLX,0,0,0,0,0,0,0,Netflix,Communication Services,True
+NI,0,0,0,0,0,0,0,NiSource,Utilities,True
+NKE,0,0,0,0,0,0,0,"Nike, Inc.",Consumer Discretionary,True
+NOC,0,0,0,0,0,0,0,Northrop Grumman,Industrials,True
+NOW,628,0,0,0,0,0,0,ServiceNow,Information Technology,False
+NRG,0,0,0,0,0,0,0,NRG Energy,Utilities,True
+NSC,0,0,0,0,0,0,0,Norfolk Southern,Industrials,True
+NTAP,0,0,0,0,0,0,0,NetApp,Information Technology,True
+NTRS,0,0,0,0,0,0,0,Northern Trust,Financials,True
+NUE,0,0,0,0,0,0,0,Nucor,Materials,True
+NVDA,0,0,0,0,0,0,0,Nvidia,Information Technology,True
+NVR,0,0,0,0,0,0,0,"NVR, Inc.",Consumer Discretionary,True
+NWS,870,0,0,0,0,0,0,News Corp (Class B),Communication Services,False
+NWSA,870,0,0,0,0,0,0,News Corp (Class A),Communication Services,False
+NXPI,149,0,0,0,0,0,0,NXP Semiconductors,Information Technology,False
+O,0,0,0,0,0,0,0,Realty Income,Real Estate,True
+ODFL,0,0,0,0,0,0,0,Old Dominion,Industrials,True
+OKE,0,0,0,0,0,0,0,Oneok,Energy,True
+OMC,0,0,0,0,0,0,0,Omnicom Group,Communication Services,True
+ON,0,0,0,0,0,0,0,ON Semiconductor,Information Technology,True
+ORCL,0,0,0,0,0,0,0,Oracle Corporation,Information Technology,True
+ORLY,0,0,0,0,0,0,0,O'Reilly Automotive,Consumer Discretionary,True
+OTIS,2569,0,0,0,0,0,0,Otis Worldwide,Industrials,False
+OXY,0,0,0,0,0,0,0,Occidental Petroleum,Energy,True
+P,1449,0,0,0,1,1,0,Everpure,Information Technology,False
+PANW,642,0,0,0,0,0,0,Palo Alto Networks,Information Technology,False
+PAYX,0,0,0,0,0,0,0,Paychex,Industrials,True
+PCAR,0,0,0,0,0,0,0,Paccar,Industrials,True
+PCG,0,0,0,0,0,0,0,PG&E Corporation,Utilities,True
+PEG,0,0,0,0,0,0,0,Public Service Enterprise Group,Utilities,True
+PEP,0,0,0,0,0,0,0,PepsiCo,Consumer Staples,True
+PFE,0,0,0,0,0,0,0,Pfizer,Health Care,True
+PFG,0,0,0,0,2,2,0,Principal Financial Group,Financials,False
+PG,0,0,0,0,0,0,0,Procter & Gamble,Consumer Staples,True
+PGR,0,0,0,0,0,0,0,Progressive Corporation,Financials,True
+PH,0,0,0,0,0,0,0,Parker Hannifin,Industrials,True
+PHM,0,0,0,0,0,0,0,PulteGroup,Consumer Discretionary,True
+PKG,0,0,0,0,0,0,0,Packaging Corporation of America,Materials,True
+PLD,0,0,0,0,0,0,0,Prologis,Real Estate,True
+PLTR,2704,0,0,0,0,0,0,Palantir Technologies,Information Technology,False
+PM,0,0,0,0,0,0,0,Philip Morris International,Consumer Staples,True
+PNC,0,0,0,0,0,0,0,PNC Financial Services,Financials,True
+PNR,0,0,0,0,0,0,0,Pentair,Industrials,True
+PNW,0,0,0,0,0,0,0,Pinnacle West Capital,Utilities,True
+PODD,0,0,0,0,0,0,0,Insulet Corporation,Health Care,True
+PPG,0,0,0,0,0,0,0,PPG Industries,Materials,True
+PPL,0,0,0,0,0,0,0,PPL Corporation,Utilities,True
+PRU,0,0,0,0,0,0,0,Prudential Financial,Financials,True
+PSA,0,0,0,0,0,0,0,Public Storage,Real Estate,True
+PSX,573,0,0,0,0,0,0,Phillips 66,Energy,False
+PTC,0,0,0,0,0,0,0,PTC Inc.,Information Technology,True
+PWR,0,0,0,0,0,0,0,Quanta Services,Industrials,True
+PYPL,1384,0,0,0,0,0,0,PayPal,Financials,False
+QCOM,0,0,0,0,0,0,0,Qualcomm,Information Technology,True
+RCL,0,0,0,0,0,0,0,Royal Caribbean Group,Consumer Discretionary,True
+RDDT,3577,0,0,0,0,0,0,Reddit,Communication Services,False
+REG,0,0,0,0,0,0,0,Regency Centers,Real Estate,True
+REGN,0,0,0,0,0,1,0,Regeneron Pharmaceuticals,Health Care,False
+RF,0,0,0,0,0,0,0,Regions Financial Corporation,Financials,True
+RJF,0,0,0,0,0,0,0,Raymond James Financial,Financials,True
+RL,0,0,0,0,0,0,0,Ralph Lauren Corporation,Consumer Discretionary,True
+RMD,0,0,0,0,0,0,0,ResMed,Health Care,True
+ROK,0,0,0,0,0,0,0,Rockwell Automation,Industrials,True
+ROL,0,0,0,0,0,0,0,"Rollins, Inc.",Industrials,True
+ROP,0,0,0,0,0,0,0,Roper Technologies,Information Technology,True
+ROST,0,0,0,0,0,0,0,Ross Stores,Consumer Discretionary,True
+RSG,0,0,0,0,0,0,0,Republic Services,Industrials,True
+RTX,0,0,0,0,0,0,0,RTX Corporation,Industrials,True
+RVTY,0,0,0,0,0,0,0,Revvity,Health Care,True
+SBAC,0,0,0,0,1,1,0,SBA Communications,Real Estate,False
+SBUX,0,0,0,0,0,0,0,Starbucks,Consumer Discretionary,True
+SCHW,0,0,0,0,0,0,0,Charles Schwab Corporation,Financials,True
+SHW,0,0,0,0,0,0,0,Sherwin-Williams,Materials,True
+SJM,0,0,0,0,0,0,0,J.M. Smucker Company (The),Consumer Staples,True
+SKYD,0,0,0,0,0,0,0,Skydance,Communication Services,True
+SLB,0,0,0,0,0,0,0,Schlumberger,Energy,True
+SMCI,0,0,0,0,0,1,0,Supermicro,Information Technology,False
+SNA,0,0,0,0,0,0,0,Snap-on,Industrials,True
+SNPS,0,0,0,0,0,0,0,Synopsys,Information Technology,True
+SO,0,0,0,0,0,0,0,Southern Company,Utilities,True
+SOLV,3580,0,0,0,0,0,0,Solventum,Health Care,False
+SPG,0,0,0,0,0,0,0,Simon Property Group,Real Estate,True
+SPGI,0,0,0,0,0,1,0,S&P Global,Financials,False
+SRE,0,0,0,0,0,0,0,Sempra,Utilities,True
+STE,0,0,0,0,0,0,0,Steris,Health Care,True
+STLD,0,0,0,0,0,0,0,Steel Dynamics,Materials,True
+STT,0,0,0,0,0,0,0,State Street Corporation,Financials,True
+STX,0,0,0,0,0,0,0,Seagate Technology,Information Technology,True
+STZ,0,0,0,0,0,0,0,Constellation Brands,Consumer Staples,True
+SW,0,0,0,0,2409,3277,0,Smurfit Westrock,Materials,False
+SWK,0,0,0,0,0,0,0,Stanley Black & Decker,Industrials,True
+SWKS,0,0,0,0,0,0,0,Skyworks Solutions,Information Technology,True
+SYF,1151,0,0,0,0,0,0,Synchrony Financial,Financials,False
+SYK,0,0,0,0,0,0,0,Stryker Corporation,Health Care,True
+SYY,0,0,0,0,0,0,0,Sysco,Consumer Staples,True
+T,0,0,0,0,0,0,0,AT&T,Communication Services,True
+TDG,0,0,0,0,0,0,0,TransDigm Group,Industrials,True
+TDY,0,0,0,0,0,0,0,Teledyne Technologies,Information Technology,True
+TECH,0,0,0,0,0,0,0,Bio-Techne,Health Care,True
+TEL,0,0,0,0,0,0,0,TE Connectivity,Information Technology,True
+TER,0,0,0,0,0,0,0,Teradyne,Information Technology,True
+TFC,0,0,0,0,0,0,0,Truist Financial,Financials,True
+TGT,0,0,0,0,0,0,0,Target Corporation,Consumer Staples,True
+TJX,0,0,0,0,0,0,0,TJX Companies,Consumer Discretionary,True
+TKO,0,0,0,0,0,0,0,TKO Group Holdings,Communication Services,True
+TMO,0,0,0,0,0,0,0,Thermo Fisher Scientific,Health Care,True
+TMUS,0,0,0,0,0,0,0,T-Mobile US,Communication Services,True
+TPL,0,0,0,0,0,0,0,Texas Pacific Land Corporation,Energy,True
+TPR,0,0,0,0,0,0,0,"Tapestry, Inc.",Consumer Discretionary,True
+TRGP,234,0,0,0,0,0,0,Targa Resources,Energy,False
+TRMB,0,0,0,0,0,0,0,Trimble Inc.,Information Technology,True
+TROW,0,0,0,0,0,0,0,T. Rowe Price,Financials,True
+TRV,0,0,0,0,0,0,0,Travelers Companies (The),Financials,True
+TSCO,0,0,0,0,0,0,0,Tractor Supply,Consumer Discretionary,True
+TSLA,122,0,0,0,0,0,0,"Tesla, Inc.",Consumer Discretionary,False
+TSN,0,0,0,0,0,0,0,Tyson Foods,Consumer Staples,True
+TT,0,0,0,0,0,0,0,Trane Technologies,Industrials,True
+TTWO,0,0,0,0,0,0,0,Take-Two Interactive,Communication Services,True
+TWLO,1629,0,0,0,0,0,0,Twilio,Information Technology,False
+TXN,0,0,0,0,0,0,0,Texas Instruments,Information Technology,True
+TXT,0,0,0,0,0,0,0,Textron,Industrials,True
+TYL,0,0,0,0,0,0,0,Tyler Technologies,Information Technology,True
+UAL,0,0,0,0,0,0,0,United Airlines Holdings,Industrials,True
+UBER,2353,0,0,0,0,0,0,Uber,Industrials,False
+UDR,0,0,0,0,0,0,0,"UDR, Inc.",Real Estate,True
+UHS,0,0,0,0,0,0,0,Universal Health Services,Health Care,True
+ULTA,0,0,0,0,0,0,0,Ulta Beauty,Consumer Discretionary,True
+UNH,0,0,0,0,0,0,0,UnitedHealth Group,Health Care,True
+UNP,0,0,0,0,0,0,0,Union Pacific Corporation,Industrials,True
+UPS,0,0,0,0,0,0,0,United Parcel Service,Industrials,True
+URI,0,0,0,0,0,0,0,United Rentals,Industrials,True
+USB,0,0,0,0,0,0,0,U.S. Bancorp,Financials,True
+V,0,0,0,0,0,0,0,Visa Inc.,Financials,True
+VEEV,953,0,0,0,0,0,0,Veeva Systems,Health Care,False
+VICI,2013,0,0,0,0,0,0,Vici Properties,Real Estate,False
+VLO,0,0,0,0,0,0,0,Valero Energy,Energy,True
+VLTO,3461,0,0,0,0,0,0,Veralto,Industrials,False
+VMC,0,0,0,0,0,0,0,Vulcan Materials Company,Materials,True
+VMRK,0,0,0,0,0,0,0,Vivmark Residential,Real Estate,True
+VRSK,0,0,0,0,0,0,0,Verisk Analytics,Industrials,True
+VRSN,0,0,0,0,0,0,0,Verisign,Information Technology,True
+VRT,2160,0,0,0,12,60,0,Vertiv,Industrials,False
+VRTX,0,0,0,0,1,2,0,Vertex Pharmaceuticals,Health Care,False
+VST,1701,0,0,0,1,3,0,Vistra Corp.,Utilities,False
+VTR,0,0,0,0,0,0,0,Ventas,Real Estate,True
+VTRS,0,0,0,0,0,0,0,Viatris,Health Care,True
+VZ,0,0,0,0,0,0,0,Verizon,Communication Services,True
+WAB,0,0,0,0,0,0,0,Wabtec,Industrials,True
+WAT,0,0,0,0,0,0,0,Waters Corporation,Health Care,True
+WDAY,701,0,0,0,0,0,0,"Workday, Inc.",Information Technology,False
+WDC,0,0,0,0,0,0,0,Western Digital,Information Technology,True
+WEC,0,0,0,0,0,0,0,WEC Energy Group,Utilities,True
+WELL,0,0,0,0,0,0,0,Welltower,Real Estate,True
+WFC,0,0,0,0,0,0,0,Wells Fargo,Financials,True
+WM,0,0,0,0,0,0,0,Waste Management,Industrials,True
+WMB,0,0,0,0,0,0,0,Williams Companies,Energy,True
+WMT,0,0,0,0,0,0,0,Walmart,Consumer Staples,True
+WRB,0,0,0,0,0,0,0,W. R. Berkley Corporation,Financials,True
+WSM,0,0,0,0,0,0,0,"Williams-Sonoma, Inc.",Consumer Discretionary,True
+WST,0,0,0,0,0,0,0,West Pharmaceutical Services,Health Care,True
+WTW,0,0,0,0,1,1,0,Willis Towers Watson,Financials,False
+WY,0,0,0,0,0,0,0,Weyerhaeuser,Real Estate,True
+WYNN,0,0,0,0,0,0,0,Wynn Resorts,Consumer Discretionary,True
+XEL,0,0,0,0,1,1,0,Xcel Energy,Utilities,False
+XOM,0,0,0,0,0,0,0,ExxonMobil,Energy,True
+XYL,449,0,0,0,0,0,0,Xylem Inc.,Industrials,False
+XYZ,1481,0,0,0,0,0,0,"Block, Inc.",Financials,False
+YUM,0,0,0,0,0,0,0,Yum! Brands,Consumer Discretionary,True
+ZBH,0,0,0,0,0,0,0,Zimmer Biomet,Health Care,True
+ZBRA,0,0,0,0,0,0,0,Zebra Technologies,Information Technology,True
+ZTS,775,0,0,0,0,0,0,Zoetis,Health Care,False

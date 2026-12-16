@@ -1,0 +1,13 @@
+date,PNG_hash_pass,embedding_max_abs_difference,fresh_news_pass,fresh_lag_pass,five_returns_pass,market_probability_replay_pass
+2019-01-02,True,6.020069122314453e-06,True,True,True,True
+2019-04-16,True,3.725290298461914e-06,True,True,True,True
+2019-07-30,True,3.933906555175781e-06,True,True,True,True
+2019-11-08,True,6.884336471557617e-06,True,True,True,True
+2020-02-26,True,5.4836273193359375e-06,True,True,True,True
+2020-06-09,True,4.351139068603516e-06,True,True,True,True
+2020-09-21,True,5.662441253662109e-06,True,True,True,True
+2023-01-04,True,4.5299530029296875e-06,True,True,True,True
+2023-04-20,True,5.245208740234375e-06,True,True,True,True
+2023-08-03,True,5.7220458984375e-06,True,True,True,True
+2023-11-14,True,4.172325134277344e-06,True,True,True,True
+2024-03-01,True,5.781650543212891e-06,True,True,True,True

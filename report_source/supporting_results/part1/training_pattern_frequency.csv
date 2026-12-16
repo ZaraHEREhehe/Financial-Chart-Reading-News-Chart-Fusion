@@ -1,0 +1,9 @@
+class_id,pattern,training_box_instances,training_images_with_pattern
+0,Doji,10040,2907
+1,Hammer,2828,1833
+2,Shooting Star,1917,1409
+3,Marubozu,3093,1879
+4,Bullish Engulfing,3453,2102
+5,Bearish Engulfing,3344,2062
+6,Morning Star,764,690
+7,Evening Star,709,658

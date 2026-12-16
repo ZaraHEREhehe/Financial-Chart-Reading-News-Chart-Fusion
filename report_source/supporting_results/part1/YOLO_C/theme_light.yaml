@@ -1,0 +1,13 @@
+path: /kaggle/working/part1_yolo_final_checks/dataset_paths
+train: /kaggle/input/datasets/zaranoorqazi/part1-dataset/images/train
+val: /kaggle/input/datasets/zaranoorqazi/part1-dataset/images/validation
+test: /kaggle/working/part1_yolo_final_checks/test_theme_light.txt
+names:
+  0: Doji
+  1: Hammer
+  2: Shooting Star
+  3: Marubozu
+  4: Bullish Engulfing
+  5: Bearish Engulfing
+  6: Morning Star
+  7: Evening Star

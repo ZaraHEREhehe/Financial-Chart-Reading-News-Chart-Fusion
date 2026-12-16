@@ -1,0 +1,22 @@
+# Notebook dependencies; recorded Kaggle Python 3.13 (latest clean run: 3.13.18).
+# Keep matching CUDA torch/torchvision builds for optional T4 reproduction.
+# Historical GPU builds: torch 2.11.0+cu130, torchvision 0.26.0+cu130.
+# No installation is needed when the existing runtime already matches.
+numpy==2.1.3
+pandas==2.3.3
+scikit-learn==1.6.1
+matplotlib==3.10.0
+Pillow==13.0.0
+emoji==2.15.0
+langdetect==1.0.9
+langid==1.1.6
+torch==2.11.0
+torchvision==0.26.0
+ultralytics==8.4.210
+PyYAML>=6.0,<7
+joblib>=1.2,<2
+threadpoolctl>=3.5,<4
+ipython>=8
+# Matplotlib is used directly; mplfinance is not required.
+# Albumentations is not required; the controlled YOLO runs disable its implicit transforms.
+# LaTeX report compilation uses XeLaTeX, a separate system tool (not a pip dependency).

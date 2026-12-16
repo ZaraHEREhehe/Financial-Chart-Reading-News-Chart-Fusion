@@ -1,0 +1,77 @@
+{
+  "status": "R4_VALIDATION_TRIAL_COMPLETE",
+  "exploratory": true,
+  "epochs_completed": 10,
+  "best_validation_epoch": 4,
+  "stop_reason": "early_stopping",
+  "validation_metrics": {
+    "validation_BCE": 0.6891036810698332,
+    "validation_accuracy": 0.524074074074074,
+    "validation_F1_up": 0.4808080808080808,
+    "validation_ROC_AUC": 0.5496671434859155
+  },
+  "R1_validation_metrics": {
+    "validation_BCE": 0.6909900382713036,
+    "validation_accuracy": 0.5259259259259259,
+    "validation_F1_up": 0.41818181818181815,
+    "validation_ROC_AUC": 0.5305622799295775
+  },
+  "R4_BCE_below_R1": true,
+  "accuracy_change_percentage_points": -0.18518518518518823,
+  "train_images": 6000,
+  "original_train_retained": 3000,
+  "additional_train_images": 3000,
+  "validation_images": 540,
+  "initial_state_sha256": "2e7708d6569a7ae20e6a972495f33268dbc167a9aa9c32d07f05cdc2ebe90e47",
+  "same_R1_model_and_training_recipe": true,
+  "frozen_tensors_and_BN_buffers_verified": 105,
+  "dataset_fingerprint": "4f50fcfb913605e331b2629c929e587dd359a4aa7413abb26e59828cfd902e54",
+  "parent_dataset_fingerprint": "b38b7e06360420288e2cd52b74289243c248703500c8b013b654f29564581880",
+  "plan_sha256": "b028b9ee75ba129c4db3cb22d78840191e0137f11817fa351209265adaff7b9e",
+  "checkpoint_sha256": "e5f0a7e3da39d9994839dc3bb084450749aeec2f5e884106b139cbdf2600690d",
+  "model_state_sha256": "1998f0f4128dd9b6f7c79340a650f4c4f6e43d2b97f86394b5d6fa948061e6ee",
+  "model_source_sha256": "25b0a3deeb52de05fc797ac4b177606bebb11d94ddf0c32d5e37ed1f5287f6d1",
+  "training": {
+    "maximum_epochs": 20,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "backbone_learning_rate": 1e-05,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "loss": "BCEWithLogitsLoss",
+    "precision": "FP32",
+    "classification_threshold": 0.5,
+    "scheduler": {
+      "factor": 0.5,
+      "patience": 1,
+      "threshold": 0.0001,
+      "threshold_mode": "abs",
+      "min_lr": [
+        1e-07,
+        1e-05
+      ]
+    },
+    "early_stopping_patience": 6,
+    "early_stopping_min_delta": 0.0001
+  },
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "gpu_count": 2,
+    "seed": 42,
+    "precision": "FP32",
+    "cudnn_deterministic": true,
+    "strict_deterministic_algorithms": false,
+    "data_workers": 0
+  },
+  "embedding_dim": 512,
+  "completed_epoch_seconds_including_train_validation_probe_state_copy": 861.7562130580045,
+  "timing_scope": "excludes setup, drawing, checkpoint writes, export and interrupted partial epochs",
+  "comparison_limit": "same original weight tensors, architecture and epoch-based recipe; 6000 images increase updates per epoch and compute, so this is not a fixed-compute ablation",
+  "test_recent_evaluated": false,
+  "Set_B_or_basket_fitted": false,
+  "basket_and_original_outputs_preserved": true,
+  "if_retained": "Refit the majority/logistic baselines on the 6000-row training set, complete test/recent evaluation and date-bootstrap CIs, timing/size, and a separate R4 basket embedding export. Matching 512 dimensions does not make old R1 embeddings interchangeable."
+}

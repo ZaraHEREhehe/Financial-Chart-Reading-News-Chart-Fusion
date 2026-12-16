@@ -1,0 +1,34 @@
+CS4045 REPORT SOURCE
+
+The title page is separate. The main body is nine pages. References and appendices
+are additional. No navigation table, headers, footers or printed page numbers
+are used. PDF bookmarks provide section navigation.
+
+Keep figures/ beside report.tex. Compile with XeLaTeX twice:
+  xelatex -interaction=nonstopmode -halt-on-error report.tex
+  xelatex -interaction=nonstopmode -halt-on-error report.tex
+The font is Liberation Serif. If unavailable, select an installed serif and
+inspect every page for reflow before submitting. Submit the LaTeX-compiled
+report.pdf; the Word copy is an editable companion.
+
+Zara mainly worked on Part1 and Hareem verified it; Hareem mainly worked on Part2
+and Zara verified it. Hareem's student ID is [student ID omitted].
+
+Architecture diagrams use flat pastel fills. Original chart-image, training-curve
+and failure evidence is retained. FigureC4 is the existing fixed confidence0.25,
+matching-IoU0.50 class-aware diagnostic matrix, not a new AP measurement.
+
+supporting_results/ contains exact original/recovered metrics and additional
+EDA tables. Merge it into results/ as appropriate; keep the full embeddings and
+original submission input bundles. supporting_checkpoints/ supplies the saved
+R4 baseline files missing from the earlier inspected checkpoint ZIP.
+
+revision_evidence/ records prediction-only train/validation replay, stopword-display
+counts, source/runtime checks and inspected-file inventories. Display filtering
+never changes model inputs. No weights, thresholds, labels or selections changed.
+The original evidence ledger and exact original plans are retained.
+
+Read Revision_Items_1_to_19.csv and Assignment_Crosscheck.csv for the requirement
+mapping. verification_cells.md and verify_submission.py specify the remaining
+fresh CPU RunAll / exact final-ZIP checks. Those checks are TODO,
+not silently marked complete. The final combined project ZIP has not been inspected.

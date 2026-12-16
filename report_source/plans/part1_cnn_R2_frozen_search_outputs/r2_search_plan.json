@@ -1,0 +1,41 @@
+{
+  "trial": "R2_frozen_ImageNet_backbone_L2_heads",
+  "exploratory": true,
+  "seed": 42,
+  "dataset_fingerprint": "b38b7e06360420288e2cd52b74289243c248703500c8b013b654f29564581880",
+  "manifest_sha256": "8468c1d771cb6054d241d2a33d52c0f53ad2e87e11d846fc1f7c5ba83e3e13dd",
+  "feature_rows_sha256": "890fd6241a09330dc69ef13d4371c3ff6f26c98b24197c1b21b703d1408482c0",
+  "source_image_audit_sha256": "99e6a614d6eef1b86fdabc4208bfd49becdc6aa6d06e3b2113e22940d0aae340",
+  "ImageNet_weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "backbone_sha256": "83f828d6641059af3df3fc450f47029db556b11a20c341345a59b7286a910ec5",
+  "model_source_sha256": "932a8ebcf413b9008a20b0cb91bf4cee0543bb09bd695a38eb98cf2898b8cd4b",
+  "train_images": 3000,
+  "validation_images": 540,
+  "input_size": 224,
+  "embedding_dim": 512,
+  "preprocessing": "whole RGB224 PIL BILINEAR; float32 /255; ImageNet mean[.485,.456,.406]/std[.229,.224,.225]",
+  "augmentation": "none beyond original rendered styles",
+  "feature_batch_size": 32,
+  "feature_precision": "FP32",
+  "backbone_policy": "Fresh ImageNet backbone and all BatchNorm statistics fully frozen; R1 fine-tuned weights are not reused.",
+  "head": {
+    "method": "training-only StandardScaler plus L2 logistic linear head, folded into final CNN Linear(512,1)",
+    "C_values": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "penalty": "l2",
+    "solver": "lbfgs",
+    "max_iter": 2000,
+    "tol": 1e-06,
+    "class_weight": null,
+    "fit_intercept": true,
+    "prediction_layer_parameters": 513,
+    "classification_threshold": 0.5
+  },
+  "selection": "lowest validation BCE computed from the folded FP32 CNN head; smaller C breaks exact ties",
+  "test_recent_evaluated": false,
+  "Set_B_or_basket_fitted": false,
+  "comparison_limit": "R1 versus R2 changes backbone freezing and head fitting/scaling. Within R2 only C changes."
+}

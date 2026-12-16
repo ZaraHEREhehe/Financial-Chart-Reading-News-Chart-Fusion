@@ -1,0 +1,20 @@
+item,requirement,what_changed,remaining_or_limit
+1,Contributions,General main-work / cross-verification statement in report and README.,Resolved: [student ID omitted]; no contribution text on the title page
+2,Pastel architecture diagrams,"Five pastel pipelines and larger demo reference pages include recorded dimensions, settings, selection and key results.",None
+3,Figure C4 background column,Recorded native background count8226; fixed0.25/IoU0.50 diagnostic plot regenerated from existing checked CSV. AP unchanged.,Native internal CM cutoff was not separately serialized; no longer inferred or used for the replacement.
+4,Figure5 arrow routing,News path routed outside PCA box; chart branch enters concatenation below its own preprocessing.,None
+5,Clean-environment Run All,"Static/saved-output audit: Part1 71/71; Part2 44/45, cell66 unexecuted. Default training/reproduction risks stated.",[TODO: fresh CPU Run All using submitted inputs; save cell66 output; verify optional-source inputs]
+6,Price EDA counts,Exact selected-ticker missing/invalid/constant-run counts and19 jumps added from original audit CSVs.,None
+7,Pattern imbalance,30/29/28 window opportunities and strict multi-candle conjunctions explained as plausible rule-level reasons.,None
+8,Survivorship bias,Directly states that omission of failed/removed companies can make historical results look better.,No bias-corrected experiment is claimed.
+9,Run B shift/scale,Explains geometry/order preservation in principle and cropping/visibility risk under larger settings.,No individual-transform causal claim.
+10,Theme and period comparison,Full R4 test/recent theme scores plus YOLO test/recent comparison; different-subset limitation stated.,None
+11,Trial conclusions,H64/D50/LR3e4 each answers its one-factor question using validation F1; original BiLSTM retained.,None
+12,Five news features,"Separate rationale for each mean probability, log-count and no-news flag.",None
+13,Overfitting support,"Train/validation accuracy, F1, AUC and loss derived by prediction-only frozen replay; validation probabilities verified within1e-10.","No refit; descriptive ranking gap, no proven cause."
+14,Tweet/news and label noise,Expanded transfer-to-daily-means discussion and genuine examples; label ambiguity/noise limits qualified.,No measured noise rate or isolated causal effect.
+15,Original C per-class table,"C native precision, recall, AP and4399 test boxes included; C original winner/Y1 extension clearly separate.",None
+16,Stopword-filtered words,Original retained; additional training-only counts use exported stopword list with negation retained; no model text changed.,None
+17,References and URL,"[7] fixed data, [8] torchvision, [9] sklearn cited inline; [2] URL uses literal LaTeX url command.",None
+18,Navigation table,Contents/quick-navigation table removed; title page separate; all header/footer/page-number decorations removed.,None
+19,Submission check,"Observed notebooks, weights, CSVs and exact3745×512float32 matrix/index checked; missing old R4 baseline copies supplied. Final ZIP audit code included.","[TODO: exact final ZIP inspection, optional-training inputs ]"

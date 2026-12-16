@@ -1,0 +1,71 @@
+{
+  "trial": "R2B_lower_C_cached_feature_followup",
+  "exploratory": true,
+  "seed": 42,
+  "source_R2_file_hashes": {
+    "C_0.01_head.joblib": "5c437bfc846a2db9725961903a24973bbe397c92663daf17d028b852e3c87360",
+    "C_0.01_result.json": "ee3a0d6bea71692e34fcb5f051b1564d04fff70ed72fa4e70c34d37839eff5ba",
+    "C_0.1_head.joblib": "577fd9356a11a91b733e8e596f639292ef0cd28f8d31fa4e508ae7758439b667",
+    "C_0.1_result.json": "61e37e78064ca85d93baf1a531df3763902ddc489062ce9d719af5c086b201d0",
+    "C_1_head.joblib": "e3fdb1ab56148c2a004944ae89c43d4cab1b37881d698bda33b802050d0cf21d",
+    "C_1_result.json": "fe4a5869ad2b127b2bc0264e4b8c3bc5b69e88760e766e53af08fe0828a16ffa",
+    "README.md": "30874a9e936d32af3ae5734b0c6d46cd9e52c334f2f09e437687bd7e58b8596d",
+    "feature_rows.csv": "890fd6241a09330dc69ef13d4371c3ff6f26c98b24197c1b21b703d1408482c0",
+    "r2_best.pt": "f7e837e07ffc850f1480e879f5791e93aac6dc50511502fe99d07915a46dbfbf",
+    "r2_feature_progress.json": "040dd69492057cd5584257622b820c76e268e432a8b85d49940b1a8832ae98ec",
+    "r2_features.npy": "d926d4b02b46648e31b034e131a1fe074f6beb115859e811fc565e702c639413",
+    "r2_head_search_curves.png": "4f3dbe1db0f528e4970685653508c14b3e271cf9d3759da4dd79a8a34043a220",
+    "r2_head_search_results.csv": "4d0bdd7f0524a76f865beccf73c16a839f6d7a60d78f9b77e1bb83506f1a6986",
+    "r2_model.py": "932a8ebcf413b9008a20b0cb91bf4cee0543bb09bd695a38eb98cf2898b8cd4b",
+    "r2_search_plan.json": "74dca463070ae5ed8ae3303ef8b0ef1a1c3cdd4279c8dc1a63f11f42a7b73aa3",
+    "r2_search_summary.json": "cd8072c1663d5d7b6a6362e4c8603074c17b95bfeefbf7f52bbc0387a4f89f57",
+    "r2_validation_comparison.csv": "ec790cc6e3b8a22d898d5c3b1d32c69c9a69d267ebbe3bc4c85f7f7aac75f2b3",
+    "r2_validation_predictions.csv": "dfe63d4ec4cd48a4d2a09b03be66117bc8d10c3df5b9fcad1133108b54f40be1",
+    "reference/r1_training_plan.json": "39f2724f6815c55bd07bd2b52a876556936809f95a0ce3eeba5437090b11d527",
+    "reference/r1_training_summary.json": "0163f3b9e02d86775e43387f22fe90dc2476e39b41b60df6e70f5df32bad799d",
+    "reference/r1_validation_comparison.csv": "17ede5f52a6bc5934a426e81c21ec81d60e2d7f628cc4a32d1ccd5de3a86dd5a",
+    "source_image_audit.csv": "99e6a614d6eef1b86fdabc4208bfd49becdc6aa6d06e3b2113e22940d0aae340"
+  },
+  "source_R2_plan_sha256": "74dca463070ae5ed8ae3303ef8b0ef1a1c3cdd4279c8dc1a63f11f42a7b73aa3",
+  "dataset_fingerprint": "b38b7e06360420288e2cd52b74289243c248703500c8b013b654f29564581880",
+  "source_backbone_sha256": "83f828d6641059af3df3fc450f47029db556b11a20c341345a59b7286a910ec5",
+  "new_C_values": [
+    0.0001,
+    0.001
+  ],
+  "existing_C_values": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "head_controls": {
+    "penalty": "l2",
+    "solver": "lbfgs",
+    "max_iter": 2000,
+    "tol": 1e-06,
+    "fit_intercept": true,
+    "class_weight": null,
+    "random_state": 42,
+    "threshold": 0.5,
+    "scaler": "reuse verified training-only R2 StandardScaler"
+  },
+  "selection": "lowest validation BCE of folded FP32 CPU heads across all five C values; smaller C breaks exact ties",
+  "CNN_replacement_rule": "R1 stays selected unless the best candidate has lower validation BCE than R1",
+  "train_images": 3000,
+  "validation_images": 540,
+  "embedding_dim": 512,
+  "feature_extraction_performed": false,
+  "backbone_updates": false,
+  "test_recent_evaluated": false,
+  "Set_B_or_basket_fitted": false,
+  "verification_scope": "cached-feature head predictions and saved model-state reload; no new full image-path replay",
+  "environment": {
+    "device": "CPU",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "sklearn": "1.6.1",
+    "numpy": "2.1.3",
+    "CPU_threads": 4,
+    "machine": "x86_64"
+  }
+}

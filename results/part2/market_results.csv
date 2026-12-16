@@ -1,0 +1,37 @@
+split,model,metric,estimate,lower_95,upper_95,valid_draws,requested_draws,note
+test,majority,accuracy,0.5476190476190477,0.503968253968254,0.5892857142857143,2000,2000,paired day bootstrap percentile interval
+test,majority,F1_up,0.7076923076923077,0.6701846965699209,0.7415730337078652,2000,2000,paired day bootstrap percentile interval
+test,majority,ROC_AUC,,,,0,2000,n/a: majority ROC-AUC
+test,price_only,accuracy,0.5476190476190477,0.503968253968254,0.5892857142857143,2000,2000,paired day bootstrap percentile interval
+test,price_only,F1_up,0.7076923076923077,0.6701846965699209,0.7415730337078652,2000,2000,paired day bootstrap percentile interval
+test,price_only,ROC_AUC,0.5126017035341979,0.4627555366342075,0.5651513470936214,2000,2000,paired day bootstrap percentile interval
+test,news_only,accuracy,0.5476190476190477,0.503968253968254,0.5892857142857143,2000,2000,paired day bootstrap percentile interval
+test,news_only,F1_up,0.7076923076923077,0.6701846965699209,0.7415730337078652,2000,2000,paired day bootstrap percentile interval
+test,news_only,ROC_AUC,0.5278890160183065,0.4777467668993969,0.5771737188672108,2000,2000,paired day bootstrap percentile interval
+test,chart_only,accuracy,0.5476190476190477,0.503968253968254,0.5892857142857143,2000,2000,paired day bootstrap percentile interval
+test,chart_only,F1_up,0.7076923076923077,0.6701846965699209,0.7415730337078652,2000,2000,paired day bootstrap percentile interval
+test,chart_only,ROC_AUC,0.4741927281973048,0.4220022381246871,0.5259038570986997,2000,2000,paired day bootstrap percentile interval
+test,fusion,accuracy,0.5476190476190477,0.503968253968254,0.5892857142857143,2000,2000,paired day bootstrap percentile interval
+test,fusion,F1_up,0.7076923076923077,0.6701846965699209,0.7415730337078652,2000,2000,paired day bootstrap percentile interval
+test,fusion,ROC_AUC,0.4845061022120518,0.4323471642444788,0.5360527113241256,2000,2000,paired day bootstrap percentile interval
+test,news_only_lag1,accuracy,0.5476190476190477,0.503968253968254,0.5892857142857143,2000,2000,paired day bootstrap percentile interval
+test,news_only_lag1,F1_up,0.7076923076923077,0.6701846965699209,0.7415730337078652,2000,2000,paired day bootstrap percentile interval
+test,news_only_lag1,ROC_AUC,0.5329583015509789,0.4815131123279819,0.5851290876412375,2000,2000,paired day bootstrap percentile interval
+recent,majority,accuracy,0.541095890410959,0.4897260273972603,0.5993150684931506,2000,2000,paired day bootstrap percentile interval
+recent,majority,F1_up,0.7022222222222222,0.6574712643678161,0.7494646680942184,2000,2000,paired day bootstrap percentile interval
+recent,majority,ROC_AUC,,,,0,2000,n/a: majority ROC-AUC
+recent,price_only,accuracy,0.541095890410959,0.4897260273972603,0.5993150684931506,2000,2000,paired day bootstrap percentile interval
+recent,price_only,F1_up,0.7022222222222222,0.6574712643678161,0.7494646680942184,2000,2000,paired day bootstrap percentile interval
+recent,price_only,ROC_AUC,0.5332514641979973,0.4664298492001594,0.6025981163483832,2000,2000,paired day bootstrap percentile interval
+recent,news_only,accuracy,0.541095890410959,0.4897260273972603,0.5993150684931506,2000,2000,paired day bootstrap percentile interval
+recent,news_only,F1_up,0.7022222222222222,0.6574712643678161,0.7494646680942184,2000,2000,paired day bootstrap percentile interval
+recent,news_only,ROC_AUC,0.4798318533912715,0.4138685264901809,0.5450626840167627,2000,2000,paired day bootstrap percentile interval
+recent,chart_only,accuracy,0.541095890410959,0.4897260273972603,0.5993150684931506,2000,2000,paired day bootstrap percentile interval
+recent,chart_only,F1_up,0.7022222222222222,0.6574712643678161,0.7494646680942184,2000,2000,paired day bootstrap percentile interval
+recent,chart_only,ROC_AUC,0.50585679198942,0.4379261970074422,0.5731933048694515,2000,2000,paired day bootstrap percentile interval
+recent,fusion,accuracy,0.541095890410959,0.4897260273972603,0.5993150684931506,2000,2000,paired day bootstrap percentile interval
+recent,fusion,F1_up,0.7022222222222222,0.6574712643678161,0.7494646680942184,2000,2000,paired day bootstrap percentile interval
+recent,fusion,ROC_AUC,0.5071320612129226,0.4391911392852382,0.5748116107113911,2000,2000,paired day bootstrap percentile interval
+recent,news_only_lag1,accuracy,0.541095890410959,0.4897260273972603,0.5993150684931506,2000,2000,paired day bootstrap percentile interval
+recent,news_only_lag1,F1_up,0.7022222222222222,0.6574712643678161,0.7494646680942184,2000,2000,paired day bootstrap percentile interval
+recent,news_only_lag1,ROC_AUC,0.5,0.4353296459808181,0.5690393171649184,2000,2000,paired day bootstrap percentile interval

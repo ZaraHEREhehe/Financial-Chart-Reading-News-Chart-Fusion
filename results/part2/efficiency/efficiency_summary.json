@@ -1,0 +1,49 @@
+{
+  "status": "PART2_EFFICIENCY_COMPLETE",
+  "models": [
+    "majority",
+    "price_only",
+    "news_only",
+    "chart_only",
+    "fusion",
+    "news_only_lag1"
+  ],
+  "inference_device": "CPU",
+  "dates": 12,
+  "repeats_per_date": 3,
+  "total_daily_trials": 36,
+  "original_chart_pixels_verified": true,
+  "fresh_news_and_chart_replay_verified": true,
+  "upstream_inference_included": true,
+  "timing_type": "sum of measured single-day components; not direct whole-process latency",
+  "headline_count_main_distribution": {
+    "count": 12.0,
+    "mean": 11.0,
+    "std": 8.38830354503438,
+    "min": 1.0,
+    "25%": 5.0,
+    "50%": 9.0,
+    "75%": 16.0,
+    "max": 30.0
+  },
+  "timing_scope_caveat": "Warm single-day CPU sample from prepared OHLCV and cleaned texts. Includes render/PNG I/O, preprocessing, CNN, sentiment tokenization/forward/aggregation and downstream transform/classifier as applicable. Excludes initial data/model loading and bulk cleaning.",
+  "hardware_caveat": "CPU inference times and historical T4 training times are labeled separately; do not compare or add them as one uniform hardware benchmark.",
+  "source_model_sha256": {
+    "sentiment": "96833e283de26892592580e7c22a9d54cc3b960c618be43e2cdab7162710b0c4",
+    "sentiment_source": "b31b5d3c8b5078bb24dd3abe0b3b0b7f432d8ba653b890abb683f596e5f56d9b",
+    "CNN": "e5f0a7e3da39d9994839dc3bb084450749aeec2f5e884106b139cbdf2600690d",
+    "CNN_source": "25b0a3deeb52de05fc797ac4b177606bebb11d94ddf0c32d5e37ed1f5287f6d1",
+    "renderer": "5c301ad9d4430003309eb63df9766608468adb809f770d9fa0f8247c6a0cb6bd",
+    "headlines": "e9c912583b27e9351e1b0364188d6a462601fa01dbf8a955304d38e96eda6260"
+  },
+  "market_model_sha256": {
+    "price_only": "e674901607073a20972f4ed44f6ec9b19afdf5cf68d1bb7c1b830f86d03dc30a",
+    "news_only": "4a7b32205f99daf1c28e3938b6ecec83e5654b8383c3ec5b7fd629cc85cf8703",
+    "chart_only": "6868e25f285a120d9676d80e3b4030994a548cc39ed57db51c5d4e244260928c",
+    "fusion": "931df7e6fd759fc98a9cfb26d4956456a1000e4b83f40527c8425ce3bb159150",
+    "news_only_lag1": "6932f7d3103ec8b90cbe97da332ad0e2bd4804211324487999aa90caa4a887a3"
+  },
+  "training_performed": false,
+  "settings_changed": false,
+  "next": "Review efficiency and genuine sentiment error examples; consolidate records, complete required diagrams, and clean the final Part 2 notebook. Combined report and final submission checks remain."
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "file": "part1_vision(2).ipynb",
+    "code_cells": 71,
+    "executed_code_cells": 71,
+    "saved_error_outputs": 0,
+    "sha256": "ae09585a99a320f0fe9c041035e35e1d078099d1e911b6f9543087bcc099fc59",
+    "new_clean_Run_All": false
+  },
+  {
+    "file": "part2_nlp_fusion(4).ipynb",
+    "code_cells": 45,
+    "executed_code_cells": 44,
+    "saved_error_outputs": 0,
+    "sha256": "7cc6204fc79293f86b8ff9a8a42f6bfe47b9d15ea25bf4b52c05ce6e81fe706a",
+    "new_clean_Run_All": false
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "checkpoint_sha256": "e5f0a7e3da39d9994839dc3bb084450749aeec2f5e884106b139cbdf2600690d",
+  "location": "part2_submission_inputs.zip/part1_final/inputs/frozen/R4/r4_best.pt; also retained in Part1 finalization artifacts",
+  "embedding": "512 pooled R4 values; original binary head unused",
+  "news_input": "selected BiLSTM daily mean probabilities + log1p headline count + no-headline flag",
+  "fusion": "saved joblib includes fitted chart/news scalers, PCA32, component scaling and classifier"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "COMPLETE",
+  "run": "A",
+  "epochs_completed": 50,
+  "best_validation_epoch": 21,
+  "best_validation_mAP50_95": 0.77288,
+  "training_seconds_including_validation": 3340.098975934,
+  "gpu": "Tesla T4",
+  "completed_utc": "2026-11-21T10:19:23.224142+00:00",
+  "model": "YOLOv8n",
+  "pretrained": false,
+  "augmentation": "none",
+  "test_or_recent_evaluated": false
+}

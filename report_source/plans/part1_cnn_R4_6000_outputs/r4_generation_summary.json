@@ -1,0 +1,10 @@
+{
+  "status": "R4_6000_IMAGES_READY",
+  "data_plan_sha256": "cac38e7c115b69ac3beec93e1efc48a4c27d063e2211597390723888039ee92e",
+  "original_train": 3000,
+  "additional_train": 3000,
+  "validation": 540,
+  "drawn_this_call": 3000,
+  "reused_this_call": 0,
+  "seconds_this_call": 561.943308504
+}

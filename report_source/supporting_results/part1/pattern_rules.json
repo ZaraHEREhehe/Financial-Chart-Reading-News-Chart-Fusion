@@ -1,0 +1,31 @@
+{
+  "names": {
+    "0": "Doji",
+    "1": "Hammer",
+    "2": "Shooting Star",
+    "3": "Marubozu",
+    "4": "Bullish Engulfing",
+    "5": "Bearish Engulfing",
+    "6": "Morning Star",
+    "7": "Evening Star"
+  },
+  "thresholds": {
+    "minimum_absolute_range": 1e-08,
+    "minimum_relative_range": 1e-06,
+    "doji_max_body_fraction": 0.1,
+    "hammer_star_min_body_fraction": 0.05,
+    "hammer_star_max_body_fraction": 0.35,
+    "long_wick_min_body_multiple": 2.0,
+    "long_wick_min_range_fraction": 0.6,
+    "opposite_wick_max_range_fraction": 0.1,
+    "marubozu_min_body_fraction": 0.9,
+    "star_outer_min_body_fraction": 0.5,
+    "star_middle_max_body_fraction": 0.3,
+    "star_middle_max_first_body_multiple": 0.5,
+    "trend_required": false,
+    "star_gap_required": false
+  },
+  "overlap_policy": "Keep all matching classes and spans",
+  "coordinates": "640x640 pixels; origin top-left; boxes include full candle highs and lows",
+  "source": "Student-defined shape rules documented in notebook Section 7"
+}

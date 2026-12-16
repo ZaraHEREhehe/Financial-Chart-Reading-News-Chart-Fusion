@@ -1,0 +1,38 @@
+{
+  "runtime_sklearn": "1.8.0",
+  "runtime_numpy": "2.3.5",
+  "checks": [
+    {
+      "model": "price_only",
+      "max_abs_validation_probability_difference": 0.0,
+      "threshold": 0.5,
+      "refit": false
+    },
+    {
+      "model": "news_only",
+      "max_abs_validation_probability_difference": 0.0,
+      "threshold": 0.5,
+      "refit": false
+    },
+    {
+      "model": "chart_only",
+      "max_abs_validation_probability_difference": 0.0,
+      "threshold": 0.5,
+      "refit": false
+    },
+    {
+      "model": "fusion",
+      "max_abs_validation_probability_difference": 0.0,
+      "threshold": 0.5,
+      "refit": false
+    },
+    {
+      "model": "news_only_lag1",
+      "max_abs_validation_probability_difference": 0.0,
+      "threshold": 0.5,
+      "refit": false
+    }
+  ],
+  "source": "frozen joblib bundles and saved market samples; prediction only; validation probabilities checked against original CSV",
+  "refitted": false
+}

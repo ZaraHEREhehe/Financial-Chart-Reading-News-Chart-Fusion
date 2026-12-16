@@ -1,0 +1,14 @@
+{
+  "selected_tickers": 20,
+  "selected_trading_dates": 3774,
+  "selected_missing_ticker_days": 0,
+  "selected_bad_volume_rows": 0,
+  "selected_bad_high_low_rows": 0,
+  "selected_nonpositive_price_rows": 0,
+  "selected_bad_numeric_rows": 0,
+  "max_identical_OHLC_run": 1,
+  "selected_adjacent_identical_OHLC_rows": 0,
+  "large_move_rows": 19,
+  "rows_removed_for_return_magnitude": 0,
+  "constant_definition": "adjacent identical OHLC tuples; unchanged closes alone are not treated as placeholder runs"
+}

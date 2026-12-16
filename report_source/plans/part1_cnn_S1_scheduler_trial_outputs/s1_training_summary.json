@@ -1,0 +1,86 @@
+{
+  "status": "S1_VALIDATION_TRIAL_COMPLETE",
+  "trial": "S1_no_regularization_scheduler",
+  "exploratory": true,
+  "epochs_completed": 16,
+  "maximum_epochs": 40,
+  "stop_reason": "early_stopping",
+  "best_validation_epoch": 6,
+  "selection_rule": "absolute lowest validation BCE; fixed 0.5 prediction threshold",
+  "original_validation_metrics": {
+    "validation_BCE": 0.6922661745989764,
+    "validation_accuracy": 0.5203703703703704,
+    "validation_F1_up": 0.330749354005168,
+    "validation_ROC_AUC": 0.5172755281690141
+  },
+  "S1_validation_metrics": {
+    "validation_BCE": 0.6952734876562048,
+    "validation_accuracy": 0.4888888888888889,
+    "validation_F1_up": 0.6023054755043228,
+    "validation_ROC_AUC": 0.5006945972711268
+  },
+  "original_BCE_minus_S1_BCE": -0.0030073130572283446,
+  "S1_accuracy_minus_original_accuracy_percentage_points": -3.1481481481481497,
+  "comparison_scope": "descriptive validation comparison; no claim of statistical significance or test improvement",
+  "original_fixed_64_training_probe": {
+    "probe_training_accuracy": 0.5,
+    "probe_training_BCE": 0.6936737895011902,
+    "probe_zero_embeddings": 46,
+    "probe_active_embedding_units": 2
+  },
+  "S1_fixed_64_training_probe": {
+    "probe_training_accuracy": 0.53125,
+    "probe_training_BCE": 0.6944718658924103,
+    "probe_zero_embeddings": 0,
+    "probe_active_embedding_units": 3
+  },
+  "probe_scope": "training-only diagnostic, not a selection criterion or generalization estimate",
+  "train_images": 3000,
+  "validation_images": 540,
+  "test_recent_evaluated_here": false,
+  "original_benchmark_preserved": true,
+  "original_checkpoint_sha256": "60627efcba070963d6910062a7f42041275caf7762d7aa8759c6045aaabc3ec4",
+  "plan_sha256": "32640988d50128c144d0310160e5b4e949ae94d0694706284c50d25ae352be1d",
+  "initial_state_sha256": "f7b69d1b87ebe6d7279e85fbfb727e1edd21bdbd5a78ef5310ae6f545198ebbb",
+  "best_model_state_sha256": "bb112331e1d1d91c2dd1c4e64485925b971aaef142767ee6194265701fec87f1",
+  "best_checkpoint_sha256": "7d62a2a735e81861db25281b836de774dc8e25ee904b68c740102248d35b8be0",
+  "model_source_sha256": "79364c834ea22188020a26222acaa07109a624536677b8f3a830b30bb060dd3e",
+  "dataset_fingerprint": "b38b7e06360420288e2cd52b74289243c248703500c8b013b654f29564581880",
+  "manifest_sha256": "8468c1d771cb6054d241d2a33d52c0f53ad2e87e11d846fc1f7c5ba83e3e13dd",
+  "training": {
+    "maximum_epochs": 40,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "dropout": 0.0,
+    "optimizer": "AdamW",
+    "loss": "BCEWithLogitsLoss",
+    "precision": "FP32",
+    "classification_threshold": 0.5,
+    "scheduler": {
+      "factor": 0.5,
+      "patience": 2,
+      "threshold": 0.0001,
+      "threshold_mode": "abs",
+      "min_lr": 1e-06
+    },
+    "early_stopping_patience": 10,
+    "early_stopping_min_delta": 0.0001
+  },
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "gpu_count": 2,
+    "seed": 42,
+    "precision": "FP32",
+    "cudnn_deterministic": true,
+    "strict_deterministic_algorithms": false,
+    "data_workers": 0
+  },
+  "epoch_seconds_including_train_validation_probe_and_state_copy": 803.6391520629913,
+  "timing_scope": "excludes setup, checkpoint writes and packaging",
+  "causal_limit": "dropout, weight decay, scheduler and epoch budget changed together; their effects are not isolated",
+  "completed_utc": "2026-11-21T17:13:19.903189+00:00",
+  "next": "Review validation curves and embedding activity before choosing another exploratory experiment. Do not select using test or recent."
+}

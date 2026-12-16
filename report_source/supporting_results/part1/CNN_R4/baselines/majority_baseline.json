@@ -1,0 +1,6 @@
+{
+  "predicted_class": 1,
+  "train_images": 6000,
+  "fit_split": "Set A 2010-2017 only",
+  "tie_break_class": 0
+}

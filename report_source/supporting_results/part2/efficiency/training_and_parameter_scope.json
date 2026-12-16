@@ -1,0 +1,17 @@
+{
+  "BiLSTM_training_seconds": 30.66121730599997,
+  "source": "part2_sentiment_final_evaluation_outputs.zip/sentiment_results.csv; original completed 8-epoch run; best epoch 5",
+  "R4_training_seconds": 861.7562130580045,
+  "R4_source": "part1_finalization_Y1_R4_outputs.zip/inputs/frozen/R4/r4_training_summary.json; original completed 10-epoch run; best epoch 4",
+  "R4_training_scope": "excludes setup, drawing, checkpoint writes, export and interrupted partial epochs",
+  "R4_gpu": "Tesla T4",
+  "BiLSTM_gpu": "Tesla T4, from original_training_config.json",
+  "training_sum_caveat": "Recorded upstream GPU run times plus downstream CPU selected fit/preprocessing; not one uniformly measured training benchmark. Does not include ImageNet pretraining, prior trials, dataset preparation, or whole grid-search cost.",
+  "project_total_caveat": "Shared upstream models are reused, so do not add per-model upstream training times to obtain total project compute.",
+  "grid_classifier_fit_seconds_total": 0.09051307400068254,
+  "CNN_encoder_parameters_used": 11176512,
+  "CNN_full_loaded_parameters": 11177025,
+  "unused_original_CNN_binary_head_parameters": 513,
+  "parameter_scope": "All neural weights used at inference plus logistic coefficients/intercept; scalers/PCA fitted-state entries are a separate column. Unused original binary CNN head excluded from predictor parameter count but present in original checkpoint file.",
+  "storage_scope": "Actual saved checkpoint/joblib sizes; includes file metadata and unused CNN head; excludes vocab/config/source files. Not an estimate of RAM."
+}

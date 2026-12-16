@@ -1,0 +1,46 @@
+{
+  "rule": "highest validation mAP50-95; selected before test evaluation",
+  "selected_run": "C",
+  "validation_results": [
+    {
+      "run": "A",
+      "best_validation_epoch": 21,
+      "best_validation_mAP50_95": 0.77288,
+      "training_seconds_including_validation": 3340.098975934,
+      "training_gpu": "Tesla T4",
+      "weights_sha256": "84aa154b19c3b1c84ff4f9e3cbef07b0dfa3885af492233e4e17463a8ec215b0"
+    },
+    {
+      "run": "B",
+      "best_validation_epoch": 49,
+      "best_validation_mAP50_95": 0.68492,
+      "training_seconds_including_validation": 3333.246640042,
+      "training_gpu": "Tesla T4",
+      "weights_sha256": "02dc2b2aecd8b37e50da738203543e09be9b9831b633b4ccb72442f24f4f2499"
+    },
+    {
+      "run": "C",
+      "best_validation_epoch": 37,
+      "best_validation_mAP50_95": 0.83347,
+      "training_seconds_including_validation": 3319.612492238999,
+      "training_gpu": "Tesla T4",
+      "weights_sha256": "07ef81ebbe36e74288e420f0e96b66c6f16deb676421e889351dcd5e4457fb46"
+    }
+  ],
+  "dataset_fingerprint": "b38b7e06360420288e2cd52b74289243c248703500c8b013b654f29564581880",
+  "ultralytics": "8.4.210",
+  "evaluation_torch": "2.11.0+cu130",
+  "evaluation_gpu": "Tesla T4",
+  "metric_backend": "Ultralytics native AP; save_json=False",
+  "precision": "FP32",
+  "evaluation_imgsz": 640,
+  "evaluation_batch": 16,
+  "confidence_floor_for_AP": 0.001,
+  "nms_iou": 0.7,
+  "max_detections": 300,
+  "native_confusion_matrix_confidence": 0.001,
+  "native_confusion_matrix_match_iou": 0.5,
+  "later_example_confidence": 0.25,
+  "later_error_match_iou": 0.5,
+  "later_robustness": "resize to 480x480, JPEG quality 30, evaluate at imgsz 640"
+}

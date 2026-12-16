@@ -1,0 +1,4 @@
+model,split,accuracy_percent,CI95_low_percent,CI95_high_percent,comparison_with_50_percent,resamples,distinct_dates
+Majority class,test,49.074074074074076,38.88888888888889,58.7037037037037,interval includes 50%; difference not established,2000,45
+Logistic: five returns,test,49.81481481481482,40.74074074074074,58.333333333333336,interval includes 50%; difference not established,2000,45
+ResNet18_R4,test,55.00000000000001,50.74074074074074,59.25925925925925,above 50%,2000,45

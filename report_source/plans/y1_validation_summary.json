@@ -1,0 +1,64 @@
+{
+  "status": "Y1_VALIDATION_COMPLETE",
+  "trial": "Y1_yolov8s_C",
+  "exploratory": true,
+  "epochs_completed": 50,
+  "best_validation_epoch": 42,
+  "best_training_validation_mAP50_95": 0.83603,
+  "historical_C_best_validation_mAP50_95": 0.83347,
+  "selection_rule": "maximum native epoch validation mAP50-95; last tied epoch, matching native best.pt replacement",
+  "reloaded_validation_results": [
+    {
+      "model": "C_yolov8n",
+      "split": "validation",
+      "images": 540,
+      "precision": 0.7917131589991898,
+      "recall": 0.8176062199816833,
+      "mAP50": 0.8682274180563598,
+      "mAP50_95": 0.8334772111749119,
+      "parameters_before_fusion": 3012408,
+      "checkpoint_sha256": "07ef81ebbe36e74288e420f0e96b66c6f16deb676421e889351dcd5e4457fb46"
+    },
+    {
+      "model": "Y1_yolov8s",
+      "split": "validation",
+      "images": 540,
+      "precision": 0.8087790939687823,
+      "recall": 0.8095772642015981,
+      "mAP50": 0.8628048118325577,
+      "mAP50_95": 0.835944480908671,
+      "parameters_before_fusion": 11138696,
+      "checkpoint_sha256": "f9e060c685fa15a548fda25c9a558a0470be0f6e29c358c06fc440d2dab647db"
+    }
+  ],
+  "Y1_minus_C_reloaded_mAP50_95_percentage_points": 0.24672697337591032,
+  "Y1_higher_reloaded_validation_mAP50_95": true,
+  "plan_sha256": "2b8cc9d804071f7939bc31cdc146ddf49e25f7bbf1ed38d22b4205614640afcb",
+  "dataset_fingerprint": "b38b7e06360420288e2cd52b74289243c248703500c8b013b654f29564581880",
+  "train_images": 3000,
+  "validation_images": 540,
+  "model": "yolov8s.yaml",
+  "pretrained": false,
+  "augmentation": "exact original C profile; Albumentations removed",
+  "checkpoint_sha256": "f9e060c685fa15a548fda25c9a558a0470be0f6e29c358c06fc440d2dab647db",
+  "resumed": false,
+  "native_resume_limit": "Native checkpoints serialize EMA/optimizer in half precision. Resumed training is recorded and may differ from an uninterrupted run.",
+  "timing_segments": [
+    {
+      "started_utc": "2026-11-22T06:15:07.124170+00:00",
+      "status": "COMPLETE",
+      "resumed_from_completed_epoch": 0,
+      "elapsed_seconds": 7721.142296801001
+    }
+  ],
+  "known_training_seconds_including_validation": 7721.142296801001,
+  "timing_complete": true,
+  "ultralytics": "8.4.210",
+  "torch": "2.11.0+cu130",
+  "gpu": "Tesla T4",
+  "test_recent_evaluated": false,
+  "original_runs_preserved": true,
+  "basket_charts_preserved": true,
+  "comparison_limit": "Extra exploratory model-capacity trial, not a replacement for A/B/C. Historical and reloaded metrics are reported separately; saved half-precision checkpoint validation can differ slightly from epoch-time EMA validation.",
+  "completed_utc": "2026-11-22T08:24:44.039566+00:00"
+}

@@ -1,0 +1,52 @@
+{
+  "trial": "S1_no_regularization_scheduler",
+  "exploratory": true,
+  "seed": 42,
+  "dataset_fingerprint": "b38b7e06360420288e2cd52b74289243c248703500c8b013b654f29564581880",
+  "manifest_sha256": "8468c1d771cb6054d241d2a33d52c0f53ad2e87e11d846fc1f7c5ba83e3e13dd",
+  "train_ids_sha256": "f846cdb287cff09addd5c0be396f7fa887e8776090ab3043fdb3e57785425fb0",
+  "validation_ids_sha256": "ab8dbc946d6deafc53981080e79959442c58d420628712fd216200abfe52f447",
+  "source_diagnostic_plan_sha256": "2d9e6502ca897022e7e3dc4a8422ab82b1ac2760186c55a4a43c639a0c709ee2",
+  "original_checkpoint_sha256": "60627efcba070963d6910062a7f42041275caf7762d7aa8759c6045aaabc3ec4",
+  "initial_state_sha256": "f7b69d1b87ebe6d7279e85fbfb727e1edd21bdbd5a78ef5310ae6f545198ebbb",
+  "model": "Original SmallChartCNN architecture with dropout disabled; fresh initialization, not diagnostic weights",
+  "model_source_sha256": "79364c834ea22188020a26222acaa07109a624536677b8f3a830b30bb060dd3e",
+  "embedding_dim": 128,
+  "input_size": 320,
+  "preprocessing": {
+    "resize": [
+      320,
+      320
+    ],
+    "resample": "PIL BILINEAR",
+    "convert": "RGB",
+    "pixel_scale": "divide by 255; float32 CHW"
+  },
+  "train_images": 3000,
+  "validation_images": 540,
+  "training": {
+    "maximum_epochs": 40,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "dropout": 0.0,
+    "optimizer": "AdamW",
+    "loss": "BCEWithLogitsLoss",
+    "precision": "FP32",
+    "classification_threshold": 0.5,
+    "scheduler": {
+      "factor": 0.5,
+      "patience": 2,
+      "threshold": 0.0001,
+      "threshold_mode": "abs",
+      "min_lr": 1e-06
+    },
+    "early_stopping_patience": 10,
+    "early_stopping_min_delta": 0.0001
+  },
+  "selection": "lowest validation BCE; threshold fixed at 0.5",
+  "probe": "same fixed 64 training examples; diagnostic only, not checkpoint selection",
+  "test_recent_evaluated": false,
+  "pretrained": false,
+  "rationale": "The architecture memorized 64 training pairs at LR 0.001 with dropout/weight decay off. Test those conditions on all training data and allow LR reductions when validation stalls. This bundled experiment does not isolate each change's causal effect."
+}
